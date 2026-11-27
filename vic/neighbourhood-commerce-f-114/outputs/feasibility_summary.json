@@ -1,0 +1,72 @@
+{
+  "assumptions": {
+    "days": 360,
+    "wage_per_fte": 62000,
+    "other_fixed": 28000,
+    "other_per_m2": 85,
+    "fitout_equipment": 60000,
+    "planning_professional": 25000,
+    "contingency": 0.15,
+    "stock_weeks": 3,
+    "working_capital_rate": 0.08,
+    "land_m2": 400,
+    "land_cost_m2": 450,
+    "build_cost_m2": 3000,
+    "opportunity_rate": 0.05,
+    "household_topup_spend_year": 1800,
+    "capture_rate": 0.25
+  },
+  "note": "Planning-grade scenario model; not a valuation or forecast.",
+  "base_case_leased": [
+    {
+      "format": "50 m2 micro-store",
+      "revenue": 388800.0,
+      "ebitda": -11010.0,
+      "ebitda_margin": -0.03,
+      "break_even_revenue": 425500.0,
+      "required_households": 864.0,
+      "capex": 201250.0,
+      "payback_years": NaN
+    },
+    {
+      "format": "80 m2 convenience",
+      "revenue": 712800.0,
+      "ebitda": 37040.0,
+      "ebitda_margin": 0.05,
+      "break_even_revenue": 589333.33,
+      "required_households": 1584.0,
+      "capex": 244950.0,
+      "payback_years": 6.61
+    },
+    {
+      "format": "120 m2 neighbourhood grocery",
+      "revenue": 1310400.0,
+      "ebitda": 113608.0,
+      "ebitda_margin": 0.09,
+      "break_even_revenue": 889629.63,
+      "required_households": 2912.0,
+      "capex": 304750.0,
+      "payback_years": 2.68
+    },
+    {
+      "format": "150 m2 convenience + cafe",
+      "revenue": 1843200.0,
+      "ebitda": 278074.0,
+      "ebitda_margin": 0.15,
+      "break_even_revenue": 974218.75,
+      "required_households": 4096.0,
+      "capex": 391000.0,
+      "payback_years": 1.41
+    },
+    {
+      "format": "240 m2 larger convenience",
+      "revenue": 2721600.0,
+      "ebitda": 357848.0,
+      "ebitda_margin": 0.13,
+      "break_even_revenue": 1443571.43,
+      "required_households": 6048.0,
+      "capex": 484150.0,
+      "payback_years": 1.35
+    }
+  ]
+}

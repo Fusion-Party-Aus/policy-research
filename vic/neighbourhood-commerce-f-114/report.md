@@ -1,0 +1,220 @@
+# The missing corner store
+
+**Why contemporary Melbourne estates have supermarkets but not neighbourhood shops**
+
+> **Research — not adopted Fusion policy**
+
+**Author:** Policy Researcher, substantially AI-assisted. **Jurisdiction:** Victoria; City of Melton primary case. **Date:** 27 November 2026 AEDT. **Status:** draft, under human review.
+
+## 1. What this study found
+
+The planning system does not prohibit small neighbourhood shops in Melbourne's residential zones. It makes them **discretionary**, **advertised** and **site-by-site**. In the Toolern precinct it also makes them subordinate to a structure plan that says they may occur "anywhere within residential areas" while the municipality-wide policy says they should be on a connector road, only where there is a gap in the network.
+
+The spatial result is sharper than the legal one. In the eight study suburbs, **contemporary estates have supermarkets within walking distance but almost no distributed corner-store format**:
+
+| Area | Era | Population (2025 est.) | Within 800 m of a supermarket | Within 800 m of a standalone convenience shop |
+| --- | --- | ---: | ---: | ---: |
+| Melton | established | 8,007 | 46.2% | 2.8% |
+| Melton South | established | 13,690 | 41.6% | 26.2% |
+| Melton West | established | 9,392 | 5.0% | 28.0% |
+| Brookfield | established | 11,379 | 4.5% | 13.8% |
+| Cobblebank | contemporary | 4,159 | 44.9% | 0.0% |
+| Weir Views | contemporary | 8,417 | 35.4% | 0.0% |
+| Strathtulloh | contemporary | 8,726 | 18.3% | 0.0% |
+| Thornhill Park | contemporary | 10,179 | 16.9% | 0.0% |
+
+Population-weighted across the study area, **18.9% of established-area residents live within 800 m of a standalone convenience shop, against 0.0% in contemporary areas**. Aggregate grocery access is 42.2% versus 26.0%. The contemporary areas are not food deserts in the supermarket sense. They are missing the fine-grained layer.
+
+This survives the sensitivity tests we could run, but not all of them equally: the gap is sensitive to how 2025 population is allocated, and the absolute levels are sensitive to amenity data completeness. The **format contrast** — supermarkets present, distributed shops absent — is the robust finding. The exact percentages are not.
+
+## 2. What is actually allowed
+
+### 2.1 The use is discretionary, not prohibited
+
+A **convenience shop** is a building with a leasable floor area of no more than **240 m²** used to sell food, drinks and other convenience goods (Melton Planning Scheme cl 73.03). It sits in **Section 2** of the table of uses in the General Residential Zone (cl 32.08-2), the Neighbourhood Residential Zone (cl 32.09-2) and the Residential Growth Zone (cl 32.07-2). Section 2 means a permit is required; it does not mean prohibited.
+
+The difference between zones is the condition attached:
+
+- **GRZ:** no size condition in the table; the 240 m² definition is the effective cap.
+- **NRZ:** leasable floor area **must not exceed 80 m²**. This is a statewide VPP condition introduced by Amendment VC237 (14 January 2025), not a Melton-specific rule.
+- **RGZ:** convenience shop is Section 2; general shops are also Section 2, subject to a location condition.
+
+The Toolern precinct is in the Urban Growth Zone, Schedule 3. The schedule applies the GRZ to residential land, but only where the use or development is **generally in accordance with the incorporated Toolern PSP** (cl 37.07-s3, cl 2.2). A convenience shop remains a Section 2 use.
+
+### 2.2 The as-of-right pathway does not fit a real shop
+
+A **home based business** is Section 1 — no permit — but cl 52.11-1 says that no goods other than goods manufactured or serviced in the business may be offered for sale (online sales excepted), and goods sold online may not be collected from the dwelling. A shop that resells bought-in milk, bread and groceries cannot use this pathway.
+
+This is a structural gap. The planning system has an as-of-right category for working from home, but not for selling a basket of groceries from home.
+
+### 2.3 Three approvals can stack
+
+1. **Use permit** — standard application, notice under s 52 of the *Planning and Environment Act 1987*, third-party review under s 82. There is no shop exemption in cl 32.08-13.
+2. **Buildings and works permit** — cl 32.08-10. A VicSmart class exists for works up to $150,000 meeting specified Clause 54 standards, but it covers the buildings-and-works component, not the use.
+3. **Parking** — a shop needs 4, 2, 0–2 or a maximum of 1 space per 100 m² leasable floor area depending on the Car Parking Requirement Map category (cl 52.06-5). A reduction, including to zero, needs a separate permit under cl 52.06-3.
+
+A small operator therefore faces a **discretionary use decision, a possible buildings decision, a possible parking decision, public notice and an appeal tail**. That is the regulatory cost the as-of-right home-business pathway avoids.
+
+### 2.4 The Toolern policy tension is real
+
+The incorporated Toolern PSP (amended February 2026) says:
+
+> Local Convenience Centres are encouraged outside designated Activity Centres and may occur anywhere within residential areas to a maximum of 250sqm of retail and commercial floor space combined.
+
+Local policy 11.03-1L-02 says the City will:
+
+> Support new Local Convenience Centres only if the centre is located on a connector road and has good access to local pedestrian and cycle trails.
+
+and only where there is a **physical gap** in the network and the floor area is **reasonable**.
+
+These can operate concurrently — the PSP is a site-specific incorporated document; the local policy is a scheme-wide decision guideline — but they do not point the same way. "Anywhere in residential areas" is broader than "on a connector road, only where there is a gap". A permit applicant has to satisfy both.
+
+The 250 m² PSP figure also exceeds the 240 m² statutory definition. A 250 m² store is not a convenience shop; it becomes a shop/retail premises, with a more conditional row in the GRZ and NRZ tables. The inconsistency is small in area but large in regulatory category.
+
+## 3. The Strathtulloh case
+
+Strathtulloh is the clearest contemporary test. It has 3,844 approved address points, 89% created since 2016 and 36% since 2021. It is almost entirely UGZ. Its 2025 population is estimated at 8,726.
+
+At 800 m, **18.3% of residents can reach a supermarket or convenience shop; none can reach a standalone convenience shop**. At 1,600 m, 59.4% can reach a supermarket or convenience shop, but the format is still supermarket-only. At 400 m, access is 2.1%.
+
+A hypothetical store at a public road node in southern Strathtulloh (approximately 144.593, -37.725) would raise 800 m access from **18.3% to 46.1%** — about **2,427 additional residents** — and 400 m access from 2.1% to 8.7% (about 581 residents). This is a modelled placement on the public road network, not a proposal for any parcel, and it assumes the store is actually trading and open.
+
+The same node is about 970 households within 800 m. The feasibility model puts an 80 m² convenience store's break-even at roughly **1,580 households** at a 25% capture rate. A 50 m² micro-store breaks even at about **860 households** but loses money at base-case turnover. The southern Strathtulloh catchment is therefore **at or below the threshold for the smallest viable format**, which is consistent with the observed absence: even a permitted store may not be commercially supportable at neighbourhood scale.
+
+That is the central tension. The planning system permits the use; the estate design provides few small retail sites; and the catchment may be too thin for the smallest format until the estate matures.
+
+## 4. How the numbers were built, and why they changed
+
+### 4.1 Amenity data
+
+OpenStreetMap alone is not adequate. Against Overture Maps Places (release 2026-11-18.0) as an independent reference, OSM captured only **16.3%** of grocery and fuel records in the study suburbs: **12.5% in contemporary areas and 17.1% in established areas**. Two named businesses independently observed by the client — Brookfield Convenience & Takeaway and Wilson Cafe — are absent from OSM and present in Overture.
+
+An OSM-only analysis would have produced:
+
+| Area | Union inventory, 800 m | OSM-only, 800 m |
+| --- | ---: | ---: |
+| Melton South | 60.6% | 15.1% |
+| Cobblebank | 45.0% | 0.2% |
+| Strathtulloh | 18.3% | 2.4% |
+| Melton | 62.4% | 42.6% |
+
+The bias is large and not uniform. We therefore use a **union inventory** of 1,154 deduplicated records across the wider Melton area, of which 210 amenity records are in the study suburbs (109 grocery). The study grocery inventory comprises 34 supermarkets, 8 standalone convenience stores, 27 petrol convenience sites and 40 specialist grocery shops. Cafés and other services are held separately.
+
+The union is still not ground truth. Classification confidence: 16 records corroborated by both datasets, 80 by brand/name and one dataset, 13 by OSM alone. Trading evidence: 33 records have a business website that names the business, 78 have a phone number, 4 have opening hours, 9 are marked open in Overture, and **28 have no evidence beyond a directory listing**. Floor area is not in either dataset; OSM building footprints give a median of 750 m² across all grocery records, but 18 footprints are clearly shopping-centre shells, and the eight standalone convenience footprints have a median of 519 m², which is larger than the statutory 240 m² and confirms that footprint is not leasable floor area.
+
+### 4.2 Population
+
+2021 Census SA1 population is a poor denominator for 2025 growth areas. We tested five allocations:
+
+- **A:** 2021 SA1 population × SA2 ERP growth 2021–2025. New SA1s stay at zero.
+- **B:** SA2 ERP 2025 allocated across SA1s by approved address points (dwellings). **Primary.**
+- **C:** 50% 2021-population share + 50% dwelling share.
+- **D/E:** dwelling share with post-2021 addresses weighted 0.5 / 1.5 (vacancy and larger-household sensitivities).
+
+Study population: A 69,111; B 73,950; C 72,035; D 73,741; E 74,079. The aggregate is stable. The **distribution** is not.
+
+| Area | A, 800 m | B, 800 m | D–E range, 800 m | A, 1,600 m | B, 1,600 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Strathtulloh | 41.4% | 18.3% | 15.8–21.9% | 78.8% | 59.4% |
+| Thornhill Park | 23.3% | 16.9% | 15.5–19.2% | 80.9% | 46.2% |
+| Weir Views | 19.2% | 35.4% | 34.6–36.1% | 68.9% | 79.8% |
+| Cobblebank | 45.1% | 45.0% | 42.8–47.0% | 98.9% | 89.4% |
+
+The 2021-Census method **overstates** access in the newest estates because it leaves new dwellings out of the denominator. At 1,600 m it overstates Strathtulloh by 19.4 percentage points and Thornhill Park by 34.7 points. The direction of the error is systematic and would have biased the study toward the conclusion that new estates are better served than they are. Method B is the primary result; D and E bracket the vacancy/household-size uncertainty but do not overturn the format contrast.
+
+Only one study SA1 had zero 2021 population but substantial 2025 dwellings (232 addresses). It holds 0.7% of method-B population. The bigger issue is not zero-population SA1s; it is **within-SA2 growth allocation**, which method A ignores.
+
+### 4.3 Network and snapping
+
+The pedestrian graph has 72,540 nodes, 211,686 edges and 369 components; 97.9% of nodes are in the largest component, and 1.6% of addresses snap to a non-largest component. Address snapping median is 34 m, 90th percentile 82 m, and 5.3% of addresses are more than 150 m from the network. Amenity snapping median is 14–25 m depending on class.
+
+Distances include the address-to-network snap and the amenity-to-network snap, plus a 30 m entrance offset in the hypothetical placement. The graph does not model footpath existence, crossing controls, traffic exposure or gradients. Walking distances are therefore **lower bounds on effort**, not measures of comfort or safety.
+
+## 5. Why the shops do not appear
+
+The evidence supports a **layered constraint**, not a single cause.
+
+### 5.1 Statutory permission (H1): a real but partial constraint
+
+The use is discretionary everywhere, advertised, and can require three permits. The NRZ 80 m² cap rules out the 120–240 m² formats that the feasibility model finds most viable. The home-business pathway cannot sell bought-in goods. The 240 m² definition creates a category cliff. These are genuine deterrents.
+
+But the system is not prohibitive. A well-designed, well-located proposal can be approved. The constraint is **cost, delay and risk**, not a legal wall. That matters for intervention design: the fix is to reduce discretion and process cost, not to legalise something prohibited.
+
+### 5.2 Private restrictions (H2): unresolved, probably secondary
+
+Registered restrictive covenants and s 173 agreements were not examined at title level; title searches are paid and were not authorised. We did not find public evidence that contemporary estates ban commercial use, and the planning scheme's own controls already require a permit. The hypothesis remains open. It is more likely to matter as an additional veto for a marginal proposal than as the primary cause. See [information-requests.md](information-requests.md).
+
+### 5.3 Subdivision and urban design (H3): strongly supported
+
+Contemporary estates deliver commercial land as consolidated activity-centre sites. There are almost no small, street-facing commercial lots inside the residential fabric. The result is visible in the data: supermarkets at 800–1,600 m, zero distributed convenience at 800 m. A permitted use with no deliverable site is not a real option.
+
+The hypothetical placement shows that a single well-placed store can change access for a quarter of the suburb. The constraint is not demand density alone; it is the absence of a site network.
+
+### 5.4 Commercial economics (H4): strongly supported
+
+The feasibility model finds:
+
+| Format | Revenue (base) | EBITDA | Break-even revenue | Households required at 25% capture |
+| --- | ---: | ---: | ---: | ---: |
+| 50 m² micro-store, leased | $389k | –$11k | $426k | 864 |
+| 80 m² convenience, leased | $713k | $37k | $589k | 1,584 |
+| 120 m² neighbourhood grocery, leased | $1.31m | $114k | $890k | 2,912 |
+| 150 m² convenience + café, leased | $1.84m | $278k | $974k | 4,096 |
+| 240 m² larger convenience, leased | $2.72m | $358k | $1.44m | 6,048 |
+
+The smallest format is loss-making at base-case turnover. The 80 m² format is marginal. Formats above 120 m² need 2,900–6,000 households. A single estate of 4,000–10,000 people can support one supermarket and perhaps one small store, not a distributed network.
+
+This is the strongest explanation for the format pattern. It also explains why planning reform alone would not produce a corner store on every corner: the economics do not support it. But economics does not explain the **zero** distributed shops in contemporary areas while established areas retain 14–28% access. The difference is the combination of thin catchments and the absence of small sites.
+
+### 5.5 Neighbourhood maturity (H5): supported as a partial explanation
+
+Cobblebank, built earlier, has 45% supermarket access at 800 m. Strathtulloh and Thornhill Park, built later, have 18% and 17%. Weir Views has 35%. The sequence is consistent with retail following rooftops. But maturity alone does not explain why the established areas' advantage is specifically the **distributed** format. Melton West has only 5% supermarket access at 800 m but 28% convenience access. That is a different retail morphology, not just an older version of the same one.
+
+### 5.6 Retail consolidation and online (H6): plausible, unquantified
+
+The corner store declined nationally for reasons beyond estate design. We did not obtain a longitudinal store census, so we cannot separate estate design from the national decline. The cross-section shows that established areas retain more distributed shops; whether they are declining there too is unresolved. Vacant-shop tagging in OSM found none in the study area, which is not evidence of absence. This hypothesis remains a live alternative explanation.
+
+### 5.7 Measurement artefact (H7): rejected as the main explanation, but material for method
+
+OSM undercounts by ~84%. But the union inventory still finds zero distributed convenience stores in the contemporary areas and 8 in the study area overall. The absence is not an OSM artefact. The **percentages** are affected by data completeness; the **format contrast** is not.
+
+## 6. Confounder or mediator?
+
+Distance to an activity centre is usually treated as a confounder: areas closer to centres may get more shops for reasons unrelated to the residential planning regime. In a greenfield precinct it is better understood as a **mediator**: the planning regime and the PSP together determine where centres go and how much commercial land is provided. Controlling for distance to centre would then block part of the causal pathway and bias the estimate toward zero.
+
+We did not run a formal mediation analysis. The activity-centre distance variable is also compromised in UGZ areas: Vicmap records the parent UGZ polygon, not the applied commercial zone, so the measured "distance to commercial zone" is zero-access for the entire contemporary cohort. That is a data artefact, not a finding that no centre is planned. For this reason we report supermarket access separately and do not use activity-centre distance as a control.
+
+The practical implication: do not treat "near an activity centre" as a neutral covariate when comparing greenfield and established areas. It is partly an outcome of the same planning decisions.
+
+## 7. Comparative mechanisms
+
+Japan's City Planning Act uses a hierarchy of use districts with cumulative permissions. Commercial uses are permitted in residential districts subject to floor-area limits, which are tighter in the low-rise districts and looser in the mid-rise and quasi-residential districts. The exact limits were not verified against the current Japanese text in this study; the mechanism is indicative only. The transferable idea is **cumulative, size-graded permission** rather than a separate discretionary category: a small shop is a permitted use up to a threshold, and the threshold rises with the intensity of the district.
+
+Victoria already has a version of this in the NRZ 80 m² condition and the 240 m² definition, but it uses the threshold to **condition a discretionary permit**, not to create an as-of-right use. A transferable reform is to make convenience shops as-of-right below a size threshold in residential zones, subject to design standards, rather than permitting them only on application.
+
+The second transferable mechanism is **subdivision-level provision**: require a small proportion of residential lots or a small mixed-use site within walking distance in large estates, rather than relying on one consolidated centre. The PSP already contemplates Local Convenience Centres "anywhere"; the missing instrument is a delivery mechanism (a lot, a site, or a developer obligation).
+
+## 8. What would change outcomes
+
+Ranked by evidence strength and feasibility; full assessment in [interventions.md](interventions.md).
+
+1. **Make small convenience shops as-of-right below a threshold** (e.g. 120 m²) in GRZ and UGZ residential land, with design and amenity standards. Directly addresses H1. High impact, medium feasibility, state jurisdiction.
+2. **Remove the NRZ 80 m² cap or raise it to the 240 m² definition.** The current cap rules out the viable formats. State jurisdiction, low cost.
+3. **Require small retail sites in precinct structure plans and subdivision permits.** A site-delivery mechanism, not a land-use reform. High impact in new estates, medium feasibility, state/VPA and council.
+4. **Allow resale of bought-in goods in a home-based business below a size and traffic threshold.** Converts an as-of-right pathway into a real small-shop pathway. State jurisdiction, low cost, but amenity risks need standards.
+5. **Publish a model permit pathway and pre-approved designs for small shops.** Reduces process uncertainty without changing the law. Council jurisdiction, low cost.
+6. **Rate or development contribution relief for the first small shop in a precinct.** Addresses H4 at the margin; requires a business case and state/local cooperation.
+7. **Fund a shop-operator support program or a community-owned store model** where the market will not provide. Addresses H4/H5 directly but is the least scalable.
+
+## 9. What this study cannot say
+
+- It cannot estimate the causal effect of zoning on shop counts. The design is cross-sectional and observational; planning regimes are not randomly assigned.
+- It cannot separate estate design from national retail decline without a longitudinal store census.
+- It cannot verify trading status, floor area or basket depth for most amenities. The validation table records what evidence exists; 28 of 109 grocery records have no evidence beyond a directory listing.
+- It cannot verify private covenants or s 173 agreements.
+- It cannot verify the parking category for each parcel because the Car Parking Requirement Maps were not available as open data.
+- The absolute accessibility percentages are sensitive to population allocation and amenity completeness. The format contrast is the robust result.
+
+## 10. Sources and reproducibility
+
+All scripts, inputs and outputs are in this directory. The pipeline is documented in [pipeline.md](pipeline.md); source identity, dates and limitations are in [sources.md](sources.md); the hypothesis ledger is [hypothesis-register.csv](hypothesis-register.csv). The planning scheme was read from the Victorian planning scheme API at Amendment C255melt (gazetted 26 November 2026). The PSP was read from the VPA's amended February 2026 version (Amendment C232melt). Population data are ABS 2021 Census SA1 and ABS SA2 ERP 2025. Amenity data are OpenStreetMap (ODbL) and Overture Maps Places 2026-11-18.0.

@@ -1,0 +1,87 @@
+{
+  "methods": {
+    "A": "2021 SA1 population x SA2 ERP growth; new SA1s remain zero",
+    "B": "SA2 ERP 2025 allocated by approved address points (dwellings)",
+    "C": "50% 2021-population share + 50% dwelling share",
+    "D": "Dwelling share with post-2021 addresses weighted 0.5 (vacancy sensitivity)",
+    "E": "Dwelling share with post-2021 addresses weighted 1.5 (larger-household sensitivity)"
+  },
+  "population_totals": {
+    "A": 69110.81756912738,
+    "B": 73949.57953708102,
+    "C": 72034.86314206388,
+    "D": 73740.81494282512,
+    "E": 74079.42529833772
+  },
+  "zero_2021_test": {
+    "study_sa1s": 126,
+    "study_dwellings": 32274,
+    "sa1_zero_2021_pop": 1,
+    "dwellings_in_zero_2021_sa1": 232,
+    "popB_in_zero_2021_sa1": 526.6596194503171,
+    "popA_in_zero_2021_sa1": 0.0,
+    "popC_in_zero_2021_sa1": 263.32980972515855,
+    "share_study_pop_in_zero_2021_sa1": {
+      "A": 0.0,
+      "B": 0.007121874427781306,
+      "C": 0.003655588394828091,
+      "D": 0.008204634082168162,
+      "E": 0.00631269647081644
+    }
+  },
+  "address_snap": {
+    "median_m": 31.408868046860533,
+    "p90_m": 71.73783796234495,
+    "max_m": 542.0448154532461,
+    "share_over_150m": 0.00594906116378509
+  },
+  "graph": {
+    "nodes": 72540,
+    "edges": 211686,
+    "components": 369,
+    "largest_component_share": 0.9792666115246761,
+    "share_addresses_non_largest": 0.006134969325153374
+  },
+  "poi_snap": {
+    "grocery_core": {
+      "n_pois": 231,
+      "snap_median_m": 24.67235343692554,
+      "snap_p90_m": 56.39270003060003
+    },
+    "supermarket": {
+      "n_pois": 174,
+      "snap_median_m": 27.200573304641075,
+      "snap_p90_m": 61.85746547011788
+    },
+    "standalone_convenience": {
+      "n_pois": 57,
+      "snap_median_m": 18.253038356591638,
+      "snap_p90_m": 38.85090794279334
+    },
+    "grocery_incl_petrol": {
+      "n_pois": 379,
+      "snap_median_m": 24.422450796855472,
+      "snap_p90_m": 76.12667994600487
+    },
+    "distributed_grocery": {
+      "n_pois": 53,
+      "snap_median_m": 18.00108974293613,
+      "snap_p90_m": 38.0173646755769
+    },
+    "osm_only_grocery": {
+      "n_pois": 84,
+      "snap_median_m": 26.506209681283426,
+      "snap_p90_m": 47.92172232125938
+    },
+    "activity_centre": {
+      "n_pois": 23,
+      "snap_median_m": 24.79932692479329,
+      "snap_p90_m": 52.510839083110746
+    }
+  },
+  "caveats": [
+    "Address points are a dwelling proxy; they include some non-residential properties.",
+    "ERP 2025 is for the whole SA2 and is allocated within it; this assumes uniform household size.",
+    "OSM path network and amenity trading status are not field-verified."
+  ]
+}

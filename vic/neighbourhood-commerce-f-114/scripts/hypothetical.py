@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Before/after accessibility for a hypothetical small shop in southern Strathtulloh.
+
+Candidate sites are public road-network nodes, not private parcels. The exercise
+estimates how many residents would cross a 400 m or 800 m walking threshold if a
+store were placed at each candidate. It does not imply that any landowner intends
+to develop.
+
+Usage: python scripts/hypothetical.py
+"""
+from __future__ import annotations
+
+import json
+import os
+
+import geopandas as gpd
+import networkx as nx
+import numpy as np
+import osmnx as ox
+import pandas as pd
+from shapely.geometry import Point
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, "data", "raw")
+OUT = os.path.join(ROOT, "outputs")
+
+
+def main() -> None:
+    addr = pd.read_csv(os.path.join(OUT, "address_access.csv"))
+    strat = addr[addr.suburb == "STRATHTULLOH"].copy()
+    if strat.empty:
+        raise SystemExit("No Strathtulloh addresses in address_access.csv")
+
+    G = ox.project_graph(ox.load_graphml(os.path.join(RAW, "walk_graph_all.graphml")))
+    inv = pd.read_csv(os.path.join(OUT, "amenity_inventory.csv"))
+    inv = inv[(inv.lat.notna()) & inv.use_class.isin(["supermarket", "standalone_convenience"])].copy()
+    inv_g = gpd.GeoDataFrame(inv, geometry=gpd.points_from_xy(inv.lon, inv.lat), crs=4326).to_crs(G.graph["crs"])
+    shop_nodes, _ = ox.distance.nearest_nodes(G, inv_g.geometry.x.values, inv_g.geometry.y.values, return_dist=True)
+
+    # Southern Strathtulloh: below the median latitude of its addresses.
+    south_limit = strat.lat.median()
+    sal = gpd.read_file(os.path.join(RAW, "sal", "SAL_2021_AUST_GDA2020.shp"),
+                        bbox=(144.47, -37.78, 144.83, -37.50)).to_crs(4326)
+    poly = sal[sal.SAL_NAME21 == "Strathtulloh"].geometry.union_all()
+    poly = gpd.GeoSeries([poly], crs=4326).to_crs(G.graph["crs"]).iloc[0]
+
+    nodes = ox.graph_to_gdfs(G, edges=False)
+    nodes = nodes[nodes.within(poly)]
+    # Project the latitude cut into the graph CRS.
+    cut = gpd.GeoSeries([Point(144.6, south_limit)], crs=4326).to_crs(G.graph["crs"]).iloc[0].y
+    nodes = nodes[nodes.geometry.y < cut]
+
+    # Prefer intersections and avoid siting on top of an existing shop.
+    deg = dict(G.degree())
+    shop_pts = gpd.GeoSeries(inv_g.geometry.values, crs=G.graph["crs"])
+    cand = []
+    for n, row in nodes.iterrows():
+        if deg.get(n, 0) < 3:
+            continue
+        if shop_pts.distance(row.geometry).min() < 500:
+            continue
+        cand.append(n)
+    if not cand:
+        raise SystemExit("No candidate nodes")
+
+    # Rank by straight-line population within 800 m as a cheap prefilter.
+    addr_g = gpd.GeoDataFrame(strat, geometry=gpd.points_from_xy(strat.lon, strat.lat), crs=4326).to_crs(G.graph["crs"])
+    scored = []
+    for n in cand:
+        p = nodes.loc[n].geometry
+        near = addr_g[addr_g.geometry.distance(p) <= 800]
+        scored.append((float(near.wB.sum()), n))
+    scored.sort(reverse=True)
+    shortlist = [n for _, n in scored[:12]]
+
+    # Baseline distances are route distances already in address_access.csv.
+    base = strat.d_grocery_core.values
+    weights = strat.wB.values
+
+    rows = []
+    for n in shortlist:
+        dist = nx.single_source_dijkstra_path_length(G, n, weight="length")
+        cand_dist = np.array([dist.get(x, np.inf) + 30 for x in strat.node])  # 30 m entrance offset
+        new = np.minimum(base, cand_dist)
+        row = {"node": n, "x": float(nodes.loc[n].geometry.x), "y": float(nodes.loc[n].geometry.y)}
+        for t in (400, 800):
+            row[f"baseline_share_{t}m"] = float(weights[base <= t].sum() / weights.sum())
+            row[f"after_share_{t}m"] = float(weights[new <= t].sum() / weights.sum())
+            row[f"additional_residents_{t}m"] = float(weights[(base > t) & (new <= t)].sum())
+            row[f"additional_pct_{t}m"] = float(weights[(base > t) & (new <= t)].sum() / weights.sum() * 100)
+        rows.append(row)
+
+    df = pd.DataFrame(rows).sort_values("additional_residents_800m", ascending=False)
+    df.to_csv(os.path.join(OUT, "hypothetical_strathtulloh.csv"), index=False)
+    best = df.iloc[0].to_dict()
+    with open(os.path.join(OUT, "hypothetical_summary.json"), "w") as fh:
+        json.dump({"best_candidate": best, "candidates_tested": len(shortlist),
+                   "note": "Public road node, indicative only; no landowner intent implied."}, fh, indent=2)
+    print(df.round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

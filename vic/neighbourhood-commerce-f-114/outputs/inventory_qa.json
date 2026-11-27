@@ -1,0 +1,32 @@
+{
+  "osm_timestamp": "2026-07-24T11:04:51Z",
+  "overture_release": "2026-11-18.0",
+  "retrieved_at_utc": "2026-11-27T10:36:15.968943+00:00",
+  "osm_raw_features": 255,
+  "overture_relevant_features": 1034,
+  "union_records_before_study_filter": 1154,
+  "study_records": 210,
+  "study_counts_by_class": {
+    "cafe_takeaway": 65,
+    "specialist_grocery": 40,
+    "supermarket": 34,
+    "petrol_convenience": 27,
+    "other_service": 21,
+    "other": 15,
+    "standalone_convenience": 8
+  },
+  "osm_recall_overall_study": 0.16304347826086957,
+  "osm_recall_by_era": {
+    "contemporary": 0.125,
+    "established": 0.17105263157894737
+  },
+  "named_field_checks": {
+    "Brookfield Convenience & Takeaway": true,
+    "Wilson Cafe": true
+  },
+  "caveats": [
+    "Overture is an independent commercial dataset, not ground truth.",
+    "Operating status is null for most records; trading was not field-verified.",
+    "Floor area is not present in either source."
+  ]
+}

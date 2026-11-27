@@ -47,3 +47,9 @@ Use this folder for new shared working papers, cross-branch reviews or explicitl
 - [Policy challenge, contradictions and cross-examination (F-109)](policy-challenge-f-109/README.md) — Critical review of Stage 2 inquiries (Melton bus access and tenancy sustainment), cross-examination of policy-led and problem-led horizons, audit of corpus-wide contradictions, and 27-finding severity register with rating corrections.
 
 
+
+## Neighbourhood commerce and complete neighbourhoods
+
+> **Research — not adopted Fusion policy**
+
+- [The missing corner store (F-114)](neighbourhood-commerce-f-114/README.md) — statutory analysis, triangulated amenity inventory, population-weighted pedestrian access, commercial feasibility and ranked interventions for the City of Melton, with Strathtulloh as the primary case study.

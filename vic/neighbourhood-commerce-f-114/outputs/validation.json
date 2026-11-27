@@ -1,0 +1,61 @@
+{
+  "all_pass": true,
+  "n_checks": 11,
+  "checks": [
+    {
+      "check": "access_by_suburb_has_8_suburbs",
+      "pass": true,
+      "value": 8
+    },
+    {
+      "check": "access_columns_present",
+      "pass": true,
+      "value": 25
+    },
+    {
+      "check": "no_missing_grocery_values",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "check": "population_B_matches_area",
+      "pass": true,
+      "value": 73949.58
+    },
+    {
+      "check": "inventory_study_count_matches",
+      "pass": true,
+      "value": 210
+    },
+    {
+      "check": "field_check_brookfield",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "field_check_wilson",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "osm_recall_below_50pct",
+      "pass": true,
+      "value": 0.316
+    },
+    {
+      "check": "hypothetical_gain_positive",
+      "pass": true,
+      "value": 2426.7
+    },
+    {
+      "check": "feasibility_30_scenarios",
+      "pass": true,
+      "value": 30
+    },
+    {
+      "check": "validation_covers_grocery",
+      "pass": true,
+      "value": 109
+    }
+  ]
+}
