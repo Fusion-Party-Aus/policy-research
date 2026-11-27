@@ -1,72 +1,87 @@
 {
   "assumptions": {
     "days": 360,
-    "wage_per_fte": 62000,
+    "loaded_fte_cost": 78000,
+    "loaded_fte_range": [
+      70000,
+      88000
+    ],
+    "owner_remuneration": 75000,
+    "shrinkage_rate": 0.025,
     "other_fixed": 28000,
     "other_per_m2": 85,
     "fitout_equipment": 60000,
     "planning_professional": 25000,
     "contingency": 0.15,
-    "stock_weeks": 3,
-    "working_capital_rate": 0.08,
+    "opening_stock_weeks": 3,
+    "cash_buffer_weeks": 4,
+    "capital_charge_leased": 0.12,
+    "capital_charge_owner": 0.06,
     "land_m2": 400,
     "land_cost_m2": 450,
     "build_cost_m2": 3000,
-    "opportunity_rate": 0.05,
     "household_topup_spend_year": 1800,
-    "capture_rate": 0.25
+    "capture_rate": 0.25,
+    "legacy_fte_cost": 62000
   },
-  "note": "Planning-grade scenario model; not a valuation or forecast.",
+  "formats": [
+    "50 m2 micro-store",
+    "80 m2 convenience",
+    "120 m2 neighbourhood grocery",
+    "150 m2 convenience + cafe",
+    "240 m2 larger convenience"
+  ],
+  "note": "Planning-grade scenario model; not a valuation or forecast. Household requirements are shown for scenario revenue, cash break-even and economic break-even.",
   "base_case_leased": [
     {
       "format": "50 m2 micro-store",
       "revenue": 388800.0,
-      "ebitda": -11010.0,
-      "ebitda_margin": -0.03,
-      "break_even_revenue": 425500.0,
-      "required_households": 864.0,
-      "capex": 201250.0,
-      "payback_years": NaN
+      "ebitda": -71130.0,
+      "economic_profit": -98808.0,
+      "households_at_scenario_revenue": 864.0,
+      "households_at_cash_break_even": 1439.0,
+      "households_at_economic_break_even": 1662.0,
+      "legacy_households_at_break_even": 1129.0
     },
     {
       "format": "80 m2 convenience",
       "revenue": 712800.0,
-      "ebitda": 37040.0,
-      "ebitda_margin": 0.05,
-      "break_even_revenue": 589333.33,
-      "required_households": 1584.0,
-      "capex": 244950.0,
-      "payback_years": 6.61
+      "ebitda": -9580.0,
+      "economic_profit": -44326.0,
+      "households_at_scenario_revenue": 1584.0,
+      "households_at_cash_break_even": 1661.0,
+      "households_at_economic_break_even": 1942.0,
+      "legacy_households_at_break_even": 1310.0
     },
     {
       "format": "120 m2 neighbourhood grocery",
       "revenue": 1310400.0,
-      "ebitda": 113608.0,
-      "ebitda_margin": 0.09,
-      "break_even_revenue": 889629.63,
-      "required_households": 2912.0,
-      "capex": 304750.0,
-      "payback_years": 2.68
+      "ebitda": 39248.0,
+      "economic_profit": -6546.0,
+      "households_at_scenario_revenue": 2912.0,
+      "households_at_cash_break_even": 2556.0,
+      "households_at_economic_break_even": 2971.0,
+      "legacy_households_at_break_even": 1977.0
     },
     {
       "format": "150 m2 convenience + cafe",
       "revenue": 1843200.0,
-      "ebitda": 278074.0,
-      "ebitda_margin": 0.15,
-      "break_even_revenue": 974218.75,
-      "required_households": 4096.0,
-      "capex": 391000.0,
-      "payback_years": 1.41
+      "ebitda": 175994.0,
+      "economic_profit": 117002.0,
+      "households_at_scenario_revenue": 4096.0,
+      "households_at_cash_break_even": 2770.0,
+      "households_at_economic_break_even": 3215.0,
+      "legacy_households_at_break_even": 2165.0
     },
     {
       "format": "240 m2 larger convenience",
       "revenue": 2721600.0,
-      "ebitda": 357848.0,
-      "ebitda_margin": 0.13,
-      "break_even_revenue": 1443571.43,
-      "required_households": 6048.0,
-      "capex": 484150.0,
-      "payback_years": 1.35
+      "ebitda": 217808.0,
+      "economic_profit": 141748.0,
+      "households_at_scenario_revenue": 6048.0,
+      "households_at_cash_break_even": 4150.0,
+      "households_at_economic_break_even": 4813.0,
+      "legacy_households_at_break_even": 3208.0
     }
   ]
 }

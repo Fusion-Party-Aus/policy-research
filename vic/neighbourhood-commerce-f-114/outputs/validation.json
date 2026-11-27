@@ -1,6 +1,6 @@
 {
   "all_pass": true,
-  "n_checks": 11,
+  "n_checks": 14,
   "checks": [
     {
       "check": "access_by_suburb_has_8_suburbs",
@@ -51,6 +51,21 @@
       "check": "feasibility_30_scenarios",
       "pass": true,
       "value": 30
+    },
+    {
+      "check": "sensitivity_375",
+      "pass": true,
+      "value": 375
+    },
+    {
+      "check": "coverage_scenario_present",
+      "pass": true,
+      "value": 1
+    },
+    {
+      "check": "financial_tests_pass",
+      "pass": true,
+      "value": 23
     },
     {
       "check": "validation_covers_grocery",

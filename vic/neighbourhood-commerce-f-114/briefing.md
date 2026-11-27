@@ -13,13 +13,14 @@ New residential estates in Melbourne's west are being built with supermarkets bu
 - **Legal:** a convenience shop (≤240 m² leasable area) is a Section 2, permit-required use in the General Residential, Neighbourhood Residential and Residential Growth Zones. It is not prohibited. The home-based business pathway is as-of-right but cannot resell bought-in goods. The NRZ imposes an 80 m² cap (VPP Amendment VC237, January 2025).
 - **Spatial:** 18.9% of established-area residents live within 800 m of a standalone convenience shop, against 0.0% in the contemporary cohort. Aggregate grocery access is 42.2% versus 26.0%. Contemporary access is almost entirely supermarket-based.
 - **Hypothetical placement:** one store at a public road node in southern Strathtulloh would raise 800 m access from 18.3% to 46.1% — about 2,427 additional residents.
-- **Commercial:** a 50 m² store is loss-making at base case; an 80 m² store is marginal (5% EBITDA, ~1,580 households); 120 m²+ needs 2,900–6,000 households. The best hypothetical site in southern Strathtulloh has ~1,610 households within 800 m — close to the threshold.
+- **Commercial (corrected):** the 80 m² leased store breaks even at ~1,310 households under the original cost assumptions, ~1,661 with award-loaded labour and shrinkage, and ~1,942 after owner remuneration and a capital charge. The best hypothetical site in southern Strathtulloh has ~1,610 households within 800 m — at cash break-even under a thin roster, below economic break-even. If the 24-hour weekly coverage gap is paid, cash break-even rises to ~2,060. 120 m²+ formats need ~2,500–4,800 households.
 - **Process:** a small shop can require a use permit, a buildings-and-works permit and a parking-reduction permit, with public notice and third-party appeal rights. There is no shop exemption from notice or review.
 - **Toolern policy tension:** the incorporated PSP says Local Convenience Centres may occur "anywhere within residential areas" up to 250 m²; the municipality-wide local policy says they should be on a connector road, only where there is a gap. The 250 m² figure also exceeds the 240 m² statutory definition.
 
 ## What is uncertain
 
 - We could not obtain Council planning permit records, title covenants, s 173 agreements or the food-premises register. The permit and private-restriction hypotheses remain open.
+- We did not audit the cadastre for small commercial lots, so the site-supply mechanism is inferred from planning documents and the spatial pattern, not measured directly.
 - OSM alone captures only ~16% of grocery records in the study area, and less in new estates. The results use a union of OSM and Overture, but neither is ground truth. Trading status was not field-verified.
 - The study is cross-sectional. It cannot estimate the causal effect of zoning on shop numbers. Population allocation changes the absolute percentages; the format contrast is the robust finding.
 - Activity-centre distance is invalid in UGZ areas because applied commercial zones are not separately mapped.

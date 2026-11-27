@@ -10,7 +10,7 @@ A small convenience shop is **not prohibited** in Melbourne's residential zones.
 
 The spatial result is sharper than the legal one. In eight City of Melton suburbs, **18.9% of established-area residents live within 800 m of a standalone convenience shop, against 0.0% in the contemporary cohort**. Contemporary areas do have supermarkets within 800 m — 45% of Cobblebank, 35% of Weir Views, 18% of Strathtulloh — but almost no distributed corner-store format. Aggregate grocery access is 42.2% versus 26.0%.
 
-A single hypothetical store at a public road node in southern Strathtulloh would raise 800 m access from **18.3% to 46.1%** (about 2,427 additional residents). But the commercial model puts an 80 m² store's break-even at ~1,580 households, and the best hypothetical site in southern Strathtulloh has ~1,610 households within 800 m — at the threshold. The constraint is a stack: discretionary permission, few small sites, and thin catchments.
+A single hypothetical store at a public road node in southern Strathtulloh would raise 800 m access from **18.3% to 46.1%** (about 2,427 additional residents). The corrected commercial model puts an 80 m² leased store's cash break-even at ~1,310 households under the original cost assumptions, ~1,661 with award-loaded labour and shrinkage, and ~1,942 after owner remuneration and a capital charge. The best hypothetical site in southern Strathtulloh has ~1,610 households within 800 m. The site is cash-marginal but not economically viable without lower rent or a larger catchment. The constraint is a stack: discretionary permission, few small sites, and thin catchments.
 
 ## Read in this order
 
@@ -22,7 +22,8 @@ A single hypothetical store at a public road node in southern Strathtulloh would
 | [decision-tree.md](decision-tree.md) | Statutory approval pathway, permitted/discretionary/prohibited uses |
 | [feasibility.md](feasibility.md) | Five store formats, leased and owner-occupied, break-even and sensitivity |
 | [interventions.md](interventions.md) | Eight interventions ranked by evidence, feasibility, jurisdiction, impact and uncertainty |
-| [review.md](review.md) | Adversarial review: what would make the findings wrong |
+| [review.md](review.md) | First adversarial review: what would make the findings wrong |
+| [review-2.md](review-2.md) | Second adversarial review: financial model correction, VicSmart reconciliation and moderated causal confidence |
 | [pipeline.md](pipeline.md) | Reproducible geospatial pipeline, data sources and run order |
 | [sources.md](sources.md) | Source identity, dates, clauses, URLs and limitations |
 | [protocol.md](protocol.md) | Research protocol written before analysis |
@@ -39,7 +40,10 @@ A single hypothetical store at a public road node in southern Strathtulloh would
 | [outputs/osm_completeness.csv](outputs/osm_completeness.csv) | OSM recall against Overture by suburb and era |
 | [outputs/area_profile.csv](outputs/area_profile.csv) | Address counts, post-2016/post-2021 shares and zone mix |
 | [outputs/hypothetical_strathtulloh.csv](outputs/hypothetical_strathtulloh.csv) | Before/after access for 12 candidate road nodes |
-| [outputs/feasibility_scenarios.csv](outputs/feasibility_scenarios.csv) | 30 commercial scenarios |
+| [outputs/feasibility_scenarios.csv](outputs/feasibility_scenarios.csv) | 30 commercial scenarios with scenario, cash and economic break-even |
+| [outputs/feasibility_sensitivity.csv](outputs/feasibility_sensitivity.csv) | 375-scenario sensitivity grid for the 80 m² leased store |
+| [outputs/feasibility_coverage.csv](outputs/feasibility_coverage.csv) | Coverage-consistent 80 m² leased scenario |
+| [outputs/feasibility_tests.json](outputs/feasibility_tests.json) | 23 automated financial reconciliation tests |
 | [outputs/qa_access.json](outputs/qa_access.json) | Population totals, zero-2021 test, snap and component diagnostics |
 | [outputs/inventory_qa.json](outputs/inventory_qa.json) | Inventory counts, timestamps, recall and caveats |
 

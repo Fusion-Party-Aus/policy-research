@@ -12,7 +12,9 @@ python scripts/build_inventory.py    # union + dedupe + completeness
 python scripts/build_access.py      # population allocation + network catchments
 python scripts/validate_amenities.py # trading/format/floor-area evidence
 python scripts/hypothetical.py      # before/after placement in Strathtulloh
-python scripts/feasibility.py       # commercial scenarios
+python scripts/feasibility.py       # commercial scenarios + sensitivity grid
+python scripts/test_feasibility.py  # 23 financial reconciliation tests
+python scripts/validate_outputs.py  # cross-output validation
 ```
 
 `fetch_osm.py` retries with exponential backoff because the public Overpass endpoint is frequently at capacity. If the graph download fails, retry; OSMnx caches the response under `data/raw/osmnx_cache/`.
@@ -81,7 +83,10 @@ Vicmap records the parent UGZ polygon, not the applied commercial zone, so the "
 | `outputs/area_profile.csv` | Address counts, post-2016/post-2021 address shares, zone mix |
 | `outputs/hypothetical_strathtulloh.csv` | Before/after access for 12 candidate road nodes |
 | `outputs/hypothetical_summary.json` | Best candidate and caveat |
-| `outputs/feasibility_scenarios.csv` | 30 scenarios (5 formats × 2 tenures × 3 turnover cases) |
+| `outputs/feasibility_scenarios.csv` | 30 scenarios (5 formats × 2 tenures × 3 turnover cases), with scenario, cash and economic household requirements |
+| `outputs/feasibility_sensitivity.csv` | 375 scenarios for the 80 m² leased store across capture, spend, margin and establishment cost |
+| `outputs/feasibility_coverage.csv` | Coverage-consistent 80 m² leased scenario |
+| `outputs/feasibility_tests.json` | 23 automated reconciliation checks |
 | `outputs/qa_access.json` | Population totals, zero-2021 test, snap and component diagnostics |
 
 ## 5. Validation and known limitations

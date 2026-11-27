@@ -14,7 +14,7 @@ This study looked at eight suburbs in the City of Melton: Melton, Melton South, 
 
 **A single well-placed shop would make a difference.** In southern Strathtulloh, a hypothetical store on a public road would lift 800-metre access from 18% to 46% — about 2,400 more residents within a short walk.
 
-**But the economics are thin.** A 50 square metre store loses money at a realistic turnover. An 80 square metre store is marginal: it needs about 1,600 households at a 25% capture rate. Larger formats need 3,000–6,000 households. The best hypothetical site in southern Strathtulloh has roughly 1,610 households within 800 metres — close to the break-even point. A shop there would be at the edge of viability even if approved.
+**But the economics are thin.** A 50 square metre store loses money at a realistic turnover. For an 80 square metre leased store, the corrected cash break-even is about 1,310 households under the original cost assumptions, about 1,660 once award wages and shrinkage are included, and about 1,940 once the owner is paid a market salary and capital earns a return. The best hypothetical site in southern Strathtulloh has roughly 1,610 households within 800 metres. It could cover its cash costs at maturity only if the staffing roster is thinner than the trading week, and it could not also pay the owner properly and earn a commercial return. Larger formats need 2,500–4,800 households.
 
 ## What this means
 
@@ -37,7 +37,7 @@ Planning reform alone will not put a shop on every corner. But the current setti
 
 ## What we cannot say
 
-We cannot prove that planning rules caused the difference. The study is a snapshot, not an experiment. We could not obtain planning permit records, title covenants or a field audit of every shop. The exact percentages depend on how population is allocated and how complete the business data are; the format contrast — supermarkets present, corner stores absent — is the more robust finding.
+We cannot prove that planning rules caused the difference. The study is a snapshot, not an experiment, and the financial model is a scenario: small changes in rent, basket, wages or capture change whether a store breaks even. We could not obtain planning permit records, title covenants or a field audit of every shop. The exact percentages depend on how population is allocated and how complete the business data are; the format contrast — supermarkets present, corner stores absent — is the more robust finding.
 
 What we can say is that the corner store is not illegal, not merely forgotten, and not equally possible everywhere. The rules, the subdivision pattern and the economics together make it rare in new neighbourhoods. Changing only one of them is unlikely to be enough.
 

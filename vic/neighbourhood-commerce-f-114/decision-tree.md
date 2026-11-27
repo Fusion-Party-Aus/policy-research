@@ -44,7 +44,7 @@ flowchart TD
     L --> S
     N --> S
     P --> S
-    S -->|New building or works| T[Permit under clause 32.08-10 / 32.09-10. VicSmart may apply if cost <= $150,000 and Clause 54 standards met.]
+    S -->|New building or works| T[Permit under clause 32.08-10 / 32.09-10. VicSmart generally unavailable for a combined new-shop application (cl 71.06-1).]
     S -->|Fit-out only, no building or works| U[No buildings-and-works permit, but the use permit still applies.]
 
     T --> V{Parking}

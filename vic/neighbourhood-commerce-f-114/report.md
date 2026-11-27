@@ -79,7 +79,9 @@ At 800 m, **18.3% of residents can reach a supermarket or convenience shop; none
 
 A hypothetical store at a public road node in southern Strathtulloh (approximately 144.593, -37.725) would raise 800 m access from **18.3% to 46.1%** — about **2,427 additional residents** — and 400 m access from 2.1% to 8.7% (about 581 residents). This is a modelled placement on the public road network, not a proposal for any parcel, and it assumes the store is actually trading and open.
 
-The same node has about 4,025 residents within 800 m — roughly **1,610 households** at 2.5 persons per household. The feasibility model puts an 80 m² convenience store's break-even at roughly **1,580 households** at a 25% capture rate. A 50 m² micro-store breaks even at about **860 households** but loses money at base-case turnover. The site is therefore **right at the threshold** for the smallest viable format, not comfortably above it. That is consistent with the observed absence: even a permitted store may not be commercially supportable at neighbourhood scale until the estate matures.
+The same node has about 4,025 residents within 800 m — roughly **1,610 households** at 2.5 persons per household. The corrected feasibility model separates three thresholds. Under the original cost assumptions, with only the household formula fixed, an 80 m² leased store breaks even at **1,310 households**. With shrinkage and award-loaded retail labour it breaks even at **1,661 households**. With owner remuneration and a capital charge it needs **1,942 households**.
+
+The catchment therefore sits **just above the corrected legacy cash break-even, just below the refined cash break-even, and well below economic break-even**. If the staffing coverage gap is closed with paid labour, the leased store needs **2,060 households** for cash break-even and **2,344** for economic break-even, because 1.8 FTE covers only 68 paid hours a week against a 92-hour trading week. The 1,310 and 1,661 figures assume the gap is absorbed by unpaid overtime or shorter hours. The site is cash-marginal at full maturity, not comfortably viable and not hopeless. That is consistent with the observed absence: a permitted store may cover its cash costs, but not also pay a market owner salary and a commercial return, without lower rent or a larger catchment.
 
 That is the central tension. The planning system permits the use; the estate design provides few small retail sites; and the catchment may be too thin for the smallest format until the estate matures.
 
@@ -148,27 +150,29 @@ An absence of applications would also be consistent with simple absence of deman
 
 Registered restrictive covenants and s 173 agreements were not examined at title level; title searches are paid and were not authorised. We did not find public evidence that contemporary estates ban commercial use, and the planning scheme's own controls already require a permit. The hypothesis remains open. It is more likely to matter as an additional veto for a marginal proposal than as the primary cause. See [information-requests.md](information-requests.md).
 
-### 5.3 Subdivision and urban design (H3): strongly supported
+### 5.3 Subdivision and urban design (H3): partially supported, with a direct-evidence gap
 
-Contemporary estates deliver commercial land as consolidated activity-centre sites. There are almost no small, street-facing commercial lots inside the residential fabric. The result is visible in the data: supermarkets at 800–1,600 m, zero distributed convenience at 800 m. A permitted use with no deliverable site is not a real option.
+Contemporary estates appear to deliver commercial land as consolidated activity-centre sites. The planning documents and the spatial pattern are consistent with few small, street-facing commercial lots inside the residential fabric, but we did not audit the cadastre to count them. The result is visible in the data: supermarkets at 800–1,600 m, zero distributed convenience at 800 m. A permitted use with no deliverable site is not a real option.
 
-The hypothetical placement shows that a single well-placed store can change access for a quarter of the suburb. The constraint is not demand density alone; it is the absence of a site network.
+The hypothetical placement shows that a single well-placed store can change access for a quarter of the suburb. The constraint is not demand density alone; it is plausibly the absence of a site network. We did not audit the cadastre for small commercial lots, so this remains a mechanism supported by the spatial pattern and the policy documents, not a measured site-supply effect.
 
-### 5.4 Commercial economics (H4): strongly supported
+### 5.4 Commercial economics (H4): supported, with wide sensitivity
 
 The feasibility model finds:
 
-| Format | Revenue (base) | EBITDA | Break-even revenue | Households required at 25% capture |
-| --- | ---: | ---: | ---: | ---: |
-| 50 m² micro-store, leased | $389k | –$11k | $426k | 864 |
-| 80 m² convenience, leased | $713k | $37k | $589k | 1,584 |
-| 120 m² neighbourhood grocery, leased | $1.31m | $114k | $890k | 2,912 |
-| 150 m² convenience + café, leased | $1.84m | $278k | $974k | 4,096 |
-| 240 m² larger convenience, leased | $2.72m | $358k | $1.44m | 6,048 |
+| Format (leased) | Revenue | EBITDA | Economic profit | HH at cash break-even | HH at economic break-even |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 50 m² micro-store | $389k | –$71k | –$99k | 1,439 | 1,662 |
+| 80 m² convenience | $713k | –$10k | –$44k | 1,661 | 1,942 |
+| 120 m² grocery | $1.31m | $39k | –$7k | 2,556 | 2,971 |
+| 150 m² + café | $1.84m | $176k | $117k | 2,770 | 3,215 |
+| 240 m² larger | $2.72m | $218k | $142k | 4,150 | 4,813 |
 
-The smallest format is loss-making at base-case turnover. The 80 m² format is marginal. Formats above 120 m² need 2,900–6,000 households. A single estate of 4,000–10,000 people can support one supermarket and perhaps one small store, not a distributed network.
+Under the original cost assumptions, the formula-corrected 80 m² cash break-even is 1,310 households; the refinements raise it to 1,661, or 2,060 if the staffing coverage gap is paid. The smallest format is loss-making after award-loaded labour. Formats at or above 120 m² need roughly 2,500–4,800 households to cover cash and capital costs. A single estate of 4,000–10,000 people can support one supermarket and perhaps one small store, not a distributed network.
 
-This is the strongest explanation for the format pattern. It also explains why planning reform alone would not produce a corner store on every corner: the economics do not support it. But economics does not explain the **zero** distributed shops in contemporary areas while established areas retain 14–28% access. The difference is the combination of thin catchments and the absence of small sites.
+The sensitivity grid shows the range: at a 1,610-household catchment, 40.8% of 375 scenarios are cash-viable and 26.9% are economically viable. The economics are a strong constraint, but not a uniform death sentence.
+
+This is the strongest explanation for the format pattern. It also explains why planning reform alone would not produce a corner store on every corner. But economics does not explain the **zero** distributed shops in contemporary areas while established areas retain 14–28% access. The difference is the combination of thin catchments and the absence of small sites.
 
 ### 5.5 Neighbourhood maturity (H5): supported as a partial explanation
 
@@ -178,9 +182,9 @@ Cobblebank, built earlier, has 45% supermarket access at 800 m. Strathtulloh and
 
 The corner store declined nationally for reasons beyond estate design. We did not obtain a longitudinal store census, so we cannot separate estate design from the national decline. The cross-section shows that established areas retain more distributed shops; whether they are declining there too is unresolved. Vacant-shop tagging in OSM found none in the study area, which is not evidence of absence. This hypothesis remains a live alternative explanation.
 
-### 5.7 Measurement artefact (H7): rejected as the main explanation, but material for method
+### 5.7 Measurement artefact (H7): not supported as the sole explanation, but material for method
 
-OSM undercounts by ~84%. But the union inventory still finds zero distributed convenience stores in the contemporary areas and 8 in the study area overall. The absence is not an OSM artefact. The **percentages** are affected by data completeness; the **format contrast** is not.
+OSM undercounts by ~84%. But the union inventory still finds zero distributed convenience stores in the contemporary areas and 8 in the study area overall. The absence is not solely an OSM artefact. The **percentages** are affected by data completeness, and Overture is not ground truth either; the **format contrast** is the more robust result, not a proven count.
 
 ### 5.8 Is the established layer itself shrinking?
 

@@ -112,6 +112,9 @@ The study is cross-sectional. It cannot show whether neighbourhood commerce has 
 | Trading status | 33 website-confirmed, 78 phone, 28 no evidence |
 | Floor area | Footprint coverage 109/109 but 18 are centre shells; not leasable area |
 | Causal language | Public summary and briefing use "consistent with", not "caused by" |
+| Financial formula | Scenario, cash and economic household requirements separated; 80 m² legacy break-even 1,310; 23/23 tests pass (see [review-2.md](review-2.md)) |
+| Owner-occupied capital | Charge on total capital employed (capex + working capital), not rent on land and building only |
+| VicSmart | Combined new-shop application is not VicSmart (cl 71.06-1) |
 
 ## 11. Reviewer checklist
 

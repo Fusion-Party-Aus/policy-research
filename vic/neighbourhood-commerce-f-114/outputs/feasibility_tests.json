@@ -1,0 +1,133 @@
+{
+  "all_pass": true,
+  "n_checks": 23,
+  "checks": [
+    {
+      "check": "scenario_rows_30",
+      "pass": true,
+      "detail": 30
+    },
+    {
+      "check": "sensitivity_rows_375",
+      "pass": true,
+      "detail": 375
+    },
+    {
+      "check": "no_missing_key_values",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "legacy_80m2_households_1310",
+      "pass": true,
+      "detail": 1309.6
+    },
+    {
+      "check": "household_identities",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "cash_break_even_zero_ebitda",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "check": "economic_break_even_zero_profit",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "check": "capital_employed_reconciles",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "check": "working_capital_reconciles",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "check": "owner_no_rent",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "check": "leased_no_owner_rem",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "check": "owner_charge_6pct",
+      "pass": true,
+      "detail": "6%"
+    },
+    {
+      "check": "leased_charge_12pct",
+      "pass": true,
+      "detail": "12%"
+    },
+    {
+      "check": "economic_ge_cash",
+      "pass": true,
+      "detail": 98590.79160839168
+    },
+    {
+      "check": "payback_only_when_profitable",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "net_margin_identity",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "check": "non_negative_core",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "check": "base_80_has_coverage_gap",
+      "pass": true,
+      "detail": 0.632
+    },
+    {
+      "check": "coverage_scenario_closes_gap",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "check": "coverage_cash_be_above_base",
+      "pass": true,
+      "detail": 2059.5
+    },
+    {
+      "check": "coverage_gap_hours_identity",
+      "pass": true,
+      "detail": 24.0
+    },
+    {
+      "check": "capture_monotonic",
+      "pass": true,
+      "detail": {
+        "0.15": 3011.0,
+        "0.2": 2259.0,
+        "0.25": 1807.0,
+        "0.3": 1506.0,
+        "0.35": 1291.0
+      }
+    },
+    {
+      "check": "spend_monotonic",
+      "pass": true,
+      "detail": {
+        "1200": 2791.0,
+        "1500": 2232.0,
+        "1800": 1860.0,
+        "2100": 1595.0,
+        "2400": 1395.0
+      }
+    }
+  ]
+}

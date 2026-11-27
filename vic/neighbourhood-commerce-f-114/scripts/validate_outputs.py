@@ -48,6 +48,12 @@ def main() -> None:
 
     feas = pd.read_csv(os.path.join(OUT, "feasibility_scenarios.csv"))
     checks.append({"check": "feasibility_30_scenarios", "pass": len(feas) == 30, "value": len(feas)})
+    sens = pd.read_csv(os.path.join(OUT, "feasibility_sensitivity.csv"))
+    checks.append({"check": "sensitivity_375", "pass": len(sens) == 375, "value": len(sens)})
+    cov = pd.read_csv(os.path.join(OUT, "feasibility_coverage.csv"))
+    checks.append({"check": "coverage_scenario_present", "pass": len(cov) == 1, "value": len(cov)})
+    ft = json.load(open(os.path.join(OUT, "feasibility_tests.json")))
+    checks.append({"check": "financial_tests_pass", "pass": bool(ft["all_pass"]), "value": ft["n_checks"]})
 
     val = pd.read_csv(os.path.join(OUT, "amenity_validation.csv"))
     checks.append({"check": "validation_covers_grocery", "pass": len(val) == 109, "value": len(val)})
