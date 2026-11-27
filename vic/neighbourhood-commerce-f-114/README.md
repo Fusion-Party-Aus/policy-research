@@ -10,7 +10,7 @@ A small convenience shop is **not prohibited** in Melbourne's residential zones.
 
 The spatial result is sharper than the legal one. In eight City of Melton suburbs, **18.9% of established-area residents live within 800 m of a standalone convenience shop, against 0.0% in the contemporary cohort**. Contemporary areas do have supermarkets within 800 m — 45% of Cobblebank, 35% of Weir Views, 18% of Strathtulloh — but almost no distributed corner-store format. Aggregate grocery access is 42.2% versus 26.0%.
 
-A single hypothetical store at a public road node in southern Strathtulloh would raise 800 m access from **18.3% to 46.1%** (about 2,427 additional residents). But the commercial model puts an 80 m² store's break-even at ~1,580 households, and southern Strathtulloh has ~970 within 800 m. The constraint is a stack: discretionary permission, few small sites, and thin catchments.
+A single hypothetical store at a public road node in southern Strathtulloh would raise 800 m access from **18.3% to 46.1%** (about 2,427 additional residents). But the commercial model puts an 80 m² store's break-even at ~1,580 households, and the best hypothetical site in southern Strathtulloh has ~1,610 households within 800 m — at the threshold. The constraint is a stack: discretionary permission, few small sites, and thin catchments.
 
 ## Read in this order
 

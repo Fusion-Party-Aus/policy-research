@@ -50,7 +50,7 @@ This is a structural gap. The planning system has an as-of-right category for wo
 ### 2.3 Three approvals can stack
 
 1. **Use permit** — standard application, notice under s 52 of the *Planning and Environment Act 1987*, third-party review under s 82. There is no shop exemption in cl 32.08-13.
-2. **Buildings and works permit** — cl 32.08-10. A VicSmart class exists for works up to $150,000 meeting specified Clause 54 standards, but it covers the buildings-and-works component, not the use.
+2. **Buildings and works permit** — cl 32.08-10. A VicSmart class exists for works up to $150,000 meeting specified Clause 54 standards, but cl 71.06-1 makes an application VicSmart only where a permit is required only under the specified VicSmart provisions. A new shop needs a use permit under cl 32.08-2, so a combined application is not VicSmart. A separate buildings-only application after the use is approved adds a second process rather than removing the discretionary use decision.
 3. **Parking** — a shop needs 4, 2, 0–2 or a maximum of 1 space per 100 m² leasable floor area depending on the Car Parking Requirement Map category (cl 52.06-5). A reduction, including to zero, needs a separate permit under cl 52.06-3.
 
 A small operator therefore faces a **discretionary use decision, a possible buildings decision, a possible parking decision, public notice and an appeal tail**. That is the regulatory cost the as-of-right home-business pathway avoids.
@@ -79,7 +79,7 @@ At 800 m, **18.3% of residents can reach a supermarket or convenience shop; none
 
 A hypothetical store at a public road node in southern Strathtulloh (approximately 144.593, -37.725) would raise 800 m access from **18.3% to 46.1%** — about **2,427 additional residents** — and 400 m access from 2.1% to 8.7% (about 581 residents). This is a modelled placement on the public road network, not a proposal for any parcel, and it assumes the store is actually trading and open.
 
-The same node is about 970 households within 800 m. The feasibility model puts an 80 m² convenience store's break-even at roughly **1,580 households** at a 25% capture rate. A 50 m² micro-store breaks even at about **860 households** but loses money at base-case turnover. The southern Strathtulloh catchment is therefore **at or below the threshold for the smallest viable format**, which is consistent with the observed absence: even a permitted store may not be commercially supportable at neighbourhood scale.
+The same node has about 4,025 residents within 800 m — roughly **1,610 households** at 2.5 persons per household. The feasibility model puts an 80 m² convenience store's break-even at roughly **1,580 households** at a 25% capture rate. A 50 m² micro-store breaks even at about **860 households** but loses money at base-case turnover. The site is therefore **right at the threshold** for the smallest viable format, not comfortably above it. That is consistent with the observed absence: even a permitted store may not be commercially supportable at neighbourhood scale until the estate matures.
 
 That is the central tension. The planning system permits the use; the estate design provides few small retail sites; and the catchment may be too thin for the smallest format until the estate matures.
 

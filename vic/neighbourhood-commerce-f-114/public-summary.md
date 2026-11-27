@@ -8,13 +8,13 @@ This study looked at eight suburbs in the City of Melton: Melton, Melton South, 
 
 ## What we found
 
-**The law does not ban the corner store.** A small convenience shop is a permitted use in residential zones, but it needs a planning permit. In the Neighbourhood Residential Zone it is capped at 80 square metres. The home-business pathway, which does not need a permit, cannot sell bought-in groceries. So a real corner store always needs a discretionary approval, public notice and the possibility of an appeal.
+**The law does not ban the corner store.** A small convenience shop is not prohibited in residential zones, but it needs a planning permit. In the Neighbourhood Residential Zone it is capped at 80 square metres. The home-business pathway, which does not need a permit, cannot sell bought-in groceries. So a real corner store always needs a discretionary approval, public notice and the possibility of an appeal.
 
 **Older suburbs have the small-shop layer; newer ones do not.** Across the study area, about 19% of residents in the older suburbs live within 800 metres of a standalone convenience shop. In the newer suburbs, the figure is effectively zero. Newer areas do have supermarkets within 800 metres — 45% of Cobblebank residents, 35% of Weir Views and 18% of Strathtulloh — but almost no distributed corner-store format.
 
 **A single well-placed shop would make a difference.** In southern Strathtulloh, a hypothetical store on a public road would lift 800-metre access from 18% to 46% — about 2,400 more residents within a short walk.
 
-**But the economics are thin.** A 50 square metre store loses money at a realistic turnover. An 80 square metre store is marginal: it needs about 1,600 households at a 25% capture rate. Larger formats need 3,000–6,000 households. Southern Strathtulloh has roughly 970 households within 800 metres. A shop there would be at the edge of viability even if approved.
+**But the economics are thin.** A 50 square metre store loses money at a realistic turnover. An 80 square metre store is marginal: it needs about 1,600 households at a 25% capture rate. Larger formats need 3,000–6,000 households. The best hypothetical site in southern Strathtulloh has roughly 1,610 households within 800 metres — close to the break-even point. A shop there would be at the edge of viability even if approved.
 
 ## What this means
 

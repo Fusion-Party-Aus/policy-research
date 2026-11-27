@@ -77,7 +77,7 @@ flowchart TD
 
 **General Residential Zone (cl 32.08-2)**
 
-- Convenience shop: Section 2, no size condition. The 240 m² definition is the effective cap.
+- Convenience shop: Section 2, no size condition. The 240 m² definition is the boundary between a convenience shop and a shop/retail premises.
 - Food and drink premises (other than convenience restaurant and take-away): Section 2.
 - Retail premises other than convenience shop, food and drink, market and plant nursery: Section 2 **only if** associated with a cl 53.23 significant residential development with affordable housing. Otherwise the residual "any other use" Section 2 entry applies; it is not prohibited, but the specific condition signals policy resistance.
 - Home based business: Section 1.
@@ -105,9 +105,9 @@ flowchart TD
 
 Clause 32.08-10 (and 32.09-10) requires a permit to construct a building or carry out works for a Section 2 use.
 
-A **VicSmart** class exists for buildings and works not associated with a dwelling, primary school or secondary school, with an estimated cost up to **$150,000**, where specified Clause 54 standards are met (side and rear setbacks, walls on boundaries, daylight, north-facing windows, overshadowing, overlooking, solar systems). VicSmart is a faster, notice-exempt process for the buildings-and-works component.
+A **VicSmart** class exists for buildings and works not associated with a dwelling, primary school or secondary school, with an estimated cost up to **$150,000**, where specified Clause 54 standards are met (side and rear setbacks, walls on boundaries, daylight, north-facing windows, overshadowing, overlooking, solar systems). VicSmart applications are exempt from notice and third-party review (cl 71.06-2).
 
-**But VicSmart does not make the use as-of-right.** The use permit remains a standard application. A combined application may still attract notice and review on the use. Practitioners sometimes assume that a small fit-out is a quick VicSmart approval; that is only the buildings-and-works half of the approval.
+**But a new shop will not usually qualify.** Clause 71.06-1 makes an application VicSmart only if a permit is required *only* under the provisions specified as VicSmart, and not under any other provision. A new convenience shop needs a use permit under cl 32.08-2, which is not a VicSmart provision. A combined use-and-buildings application is therefore not VicSmart. A separate buildings-only application might qualify after the use is approved, but that adds a second application rather than removing the discretionary use decision.
 
 ### Step 4 — Parking
 
