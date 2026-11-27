@@ -98,7 +98,7 @@ An OSM-only analysis would have produced:
 | Strathtulloh | 18.3% | 2.4% |
 | Melton | 62.4% | 42.6% |
 
-The bias is large and not uniform. We therefore use a **union inventory** of 1,154 deduplicated records across the wider Melton area, of which 210 amenity records are in the study suburbs (109 grocery). The study grocery inventory comprises 34 supermarkets, 8 standalone convenience stores, 27 petrol convenience sites and 40 specialist grocery shops. Cafés and other services are held separately.
+The bias is large and not uniform. We therefore use a **union inventory** of 1,154 deduplicated records across the wider Melton area, of which 210 amenity records are in the study suburbs (109 grocery). The study grocery inventory comprises 34 supermarkets, 8 standalone convenience stores, 27 petrol convenience sites and 40 specialist grocery shops. Cafés and other services are held separately. Amenities outside the study suburbs are retained in the accessibility calculation, so a shop just across a suburb boundary counts.
 
 The union is still not ground truth. Classification confidence: 16 records corroborated by both datasets, 80 by brand/name and one dataset, 13 by OSM alone. Trading evidence: 33 records have a business website that names the business, 78 have a phone number, 4 have opening hours, 9 are marked open in Overture, and **28 have no evidence beyond a directory listing**. Floor area is not in either dataset; OSM building footprints give a median of 750 m² across all grocery records, but 18 footprints are clearly shopping-centre shells, and the eight standalone convenience footprints have a median of 519 m², which is larger than the statutory 240 m² and confirms that footprint is not leasable floor area.
 
@@ -128,7 +128,9 @@ Only one study SA1 had zero 2021 population but substantial 2025 dwellings (232 
 
 The pedestrian graph has 72,540 nodes, 211,686 edges and 369 components; 97.9% of nodes are in the largest component, and 1.6% of addresses snap to a non-largest component. Address snapping median is 34 m, 90th percentile 82 m, and 5.3% of addresses are more than 150 m from the network. Amenity snapping median is 14–25 m depending on class.
 
-Distances include the address-to-network snap and the amenity-to-network snap, plus a 30 m entrance offset in the hypothetical placement. The graph does not model footpath existence, crossing controls, traffic exposure or gradients. Walking distances are therefore **lower bounds on effort**, not measures of comfort or safety.
+Distances include the address-to-network snap and the amenity-to-network snap, plus a 30 m entrance offset in the hypothetical placement. The graph does not model footpath existence, crossing controls, traffic exposure or gradients. Walking distances are therefore **lower bounds on effort**, not measures of comfort or safety. Small disconnected components are more likely to reflect missing footpath links than physically isolated islands; we retain them and report the off-network share rather than silently deleting them.
+
+Address points, not building footprints, are the dwelling proxy. A footprint-weighted method would give more weight to larger dwellings, which is the wrong direction for population, and OSM building coverage is uneven. Address creation dates are a completion proxy, not an occupancy certificate.
 
 ## 5. Why the shops do not appear
 
@@ -139,6 +141,8 @@ The evidence supports a **layered constraint**, not a single cause.
 The use is discretionary everywhere, advertised, and can require three permits. The NRZ 80 m² cap rules out the 120–240 m² formats that the feasibility model finds most viable. The home-business pathway cannot sell bought-in goods. The 240 m² definition creates a category cliff. These are genuine deterrents.
 
 But the system is not prohibitive. A well-designed, well-located proposal can be approved. The constraint is **cost, delay and risk**, not a legal wall. That matters for intervention design: the fix is to reduce discretion and process cost, not to legalise something prohibited.
+
+An absence of applications would also be consistent with simple absence of demand. We did not obtain permit records, so we cannot distinguish "no one applied" from "people applied and were refused or worn down". The two stories imply different interventions: the first points to demand support, the second to process reform.
 
 ### 5.2 Private restrictions (H2): unresolved, probably secondary
 
@@ -177,6 +181,12 @@ The corner store declined nationally for reasons beyond estate design. We did no
 ### 5.7 Measurement artefact (H7): rejected as the main explanation, but material for method
 
 OSM undercounts by ~84%. But the union inventory still finds zero distributed convenience stores in the contemporary areas and 8 in the study area overall. The absence is not an OSM artefact. The **percentages** are affected by data completeness; the **format contrast** is not.
+
+### 5.8 Is the established layer itself shrinking?
+
+The study is a snapshot, so it cannot show whether neighbourhood commerce has declined in established suburbs as well as being absent from new ones. The cross-section shows that Melton South, Melton West and Brookfield retain 14–28% distributed access at 800 m; it does not show whether that is stable, growing or falling.
+
+A longitudinal store count is needed. Possible sources are historical business directories, aerial imagery, Council rate records and food-premises registers. OSM history is not a reliable substitute because mapping completeness has grown over time and would create a false upward trend. Until that work is done, national retail consolidation remains a live alternative explanation (H6), not a dismissed one.
 
 ## 6. Confounder or mediator?
 

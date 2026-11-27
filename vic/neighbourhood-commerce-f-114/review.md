@@ -33,6 +33,7 @@ Method B (dwelling share) is better, but it has its own problems:
 - Equal weight per address ignores household size. New estates may have larger households; established areas may have older, smaller households. Method E (new addresses weighted 1.5) tests this and changes Strathtulloh 800 m access from 21.9% to 15.8%, but does not change the zero distributed result.
 - ERP is for the whole SA2. Allocating it uniformly within the SA2 assumes the same occupancy rate everywhere. In a rapidly growing SA2, new dwellings may be more vacant or more crowded than old ones.
 - `pfi_created` is an address/parcel creation date, not a completion certificate. A 2021 address may be a 2019 dwelling, or vice versa.
+- We did not implement a building-footprint-weighted population. Address points are finer than footprints and avoid weighting by dwelling size, but they do not capture occupancy. A footprint method would be a useful cross-check, not a superior primary method.
 
 **What would resolve it:** 2026 Census SA1 counts, VBA dwelling completions by postcode, and a field vacancy survey.
 
