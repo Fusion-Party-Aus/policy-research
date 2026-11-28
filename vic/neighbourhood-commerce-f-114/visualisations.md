@@ -10,7 +10,7 @@ This package turns the F-114 accessibility results into publication-quality maps
 outputs/visualisations/
   publication/   PNG at 300 dpi, PDF and SVG vector masters
   web/           PNG and WebP at up to 1600 px wide
-  mobile/        PNG and WebP at up to 760 px wide, with stacked mobile layouts for Figures 1–4
+  mobile/        PNG and WebP at mobile width; Figures 1–4 use dedicated stacked layouts, other figures use the web layout
   data/          GeoJSON layers and chart source CSV files
   manifest.json  Inputs, assumptions, outputs, checksums and licences
 ```
