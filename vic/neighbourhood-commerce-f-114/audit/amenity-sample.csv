@@ -1,0 +1,13 @@
+record_id,business,independent_status,confirmed_scope,still_unknown,source
+e21f6a5ba7e0,Coles Cobblebank,confirmed business,Operator address and trading hours,Exact door and accessible route,https://www.coles.com.au/find-stores/coles/vic/cobblebank-7761
+d9b8471446c2,Friendly Grocer Thornhill Park,confirmed business,Operator address hours and weekly catalogue,Size physical form and basket range,https://friendlygrocer.com.au/friendly-grocer-thornhill-park
+1d904a73842c,FoodWorks Melton,confirmed business,Operator lists High Street premises with butcher and deli,Exact primary door,https://shop.foodworks.com.au/
+615067bda46f,FoodWorks Melton Market Fresh,confirmed duplicate,Same address as FoodWorks Melton,Whether any alternate accessible door exists,https://shop.foodworks.com.au/
+OTR,OTR Melton South,confirmed fuel association,Operator lists fuel and groceries at one address,Independent site stock audit,https://www.otr.com.au/location/otr-melton-south/
+a9e170a6a2eb,ALDI Melton West,probable business,Operator locator supplied for High Street store,Number of entrances and corroboration of second point,https://www.aldi.com.au/storelocator/l/melton-west/533-high-street/g227
+4297ea5d8e52,ALDI Melton West secondary record,uncertain placement,Overlapping address with official-locator record,Whether it represents a second door or geometric error,https://www.aldi.com.au/storelocator/l/melton-west/533-high-street/g227
+01fb5ddc4779,Unnamed Melton convenience,uncertain classification,OSM-style listing alone does not prove business,Trading identity range and entrance,
+22bf116747bf,Malwa belt PB10 Melton,uncertain classification,Non-specific address and duplicate name,Current business identity and use,
+f0683535e3e4,Malwa belt PB10 Melton West,uncertain classification,Non-specific address and duplicate name,Current business identity and use,
+cd878c35a58c,African Super Grocery Store,excluded as a walk-in destination,Council occupation register identifies the mapped premises as a dwelling,Whether an online or home business operates there,https://www.melton.vic.gov.au/files/assets/public/v/1/services/building-planning-amp-transport/building/building-amp-occupancy-permit-registers/occupancy-permit-and-cfi-register-january-2023-december-2023.pdf
+811d05102f6c,Parachinar Super Market and Halal Meat,confirmed centre tenant,Opalia Plaza lists Shop MM6 and advertised groceries and opening hours,Exact entrance and premises size,https://opaliaplaza.com.au/storecategory/parachinar-super-market-halal-meat/

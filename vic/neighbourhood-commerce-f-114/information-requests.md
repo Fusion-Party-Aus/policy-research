@@ -95,3 +95,13 @@
 - observe pedestrian crossings, footpath continuity and barriers on the routes the model treats as walkable.
 
 **Purpose:** the largest remaining uncertainty is amenity and network ground truth. A field visit would resolve both. It requires travel and staff time, so it is an authorisation decision, not a routine research step.
+
+## Priorities after the independent audit, 28 November 2026
+
+These are proposed requests. No new contact has been made.
+
+1. Ask Council and DTP how an 80 m² single convenience shop on applied GRZ land is assessed under the Toolern PSP, clauses 11.03-1L-01 and 11.03-1L-02, UGZ3 notice requirements, and the parcel's parking category. Ask what would trigger different treatment if the proposal were a multi-tenant centre.
+2. Request dated permit histories and planning register records for grocery and convenience uses, including refusals, withdrawals, advertised applications and any pre-application records Council can share. Seek approved plans showing currently usable entrances, centre staging and recorded subdivision restrictions.
+3. Request an appropriately licensed, dated extract of food-premises addresses and business types for the study and buffer areas. Verify named high-influence and ambiguous businesses independently and check missing small grocers in both cohorts.
+4. Seek pedestrian crossings, footpaths, access barriers and completion dates from the relevant road authorities. Compare actual entrances at existing retailers and realistic frontages near the scenario node.
+5. Seek anonymised transaction, basket and roster data, comparable lease quotes, fit-out and utility estimates, and local occupancy information. These inputs would narrow the current commercial uncertainty more than extending the unweighted scenario grid.

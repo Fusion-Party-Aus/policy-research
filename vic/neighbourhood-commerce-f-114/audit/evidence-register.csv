@@ -1,0 +1,19 @@
+id,scope,source,locator,checked,limit
+E01,Baseline,Research Git,6d4e3744eee3d469173ea7794f793478be6420b9,2026-11-28,Raw inputs not tracked
+E02,Independent network,SciPy snapshot reconstruction,replication/network.json,2026-11-28,Shares use archived addresses and eligible destinations
+E03,Population weights,ABS regional population and archived Vicmap,https://www.abs.gov.au/methodologies/regional-population-methodology/2024-25,2026-11-28,2025 ERP provisional
+E04,Local household size,ABS 2021 Census Strathtulloh QuickStats,https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL22382,2026-11-28,2021 mean does not measure 2025 catchment
+E05,Cobblebank candidate retailer,Melton occupancy register entry 006/2023/00016728/001,https://www.melton.vic.gov.au/files/assets/public/v/1/services/building-planning-amp-transport/building/building-amp-occupancy-permit-registers/occupancy-permit-and-cfi-register-january-2023-december-2023.pdf,2026-11-28,Dwelling approval; no onsite trading evidence
+E06,Operator sample,Operator listings and centre directories,amenity-sample.csv,2026-11-28,Purposive sample does not estimate source recall
+E07,Residential zones,DTP ordinance PDFs,statutory-verification.md,2026-11-28,General scheme text only
+E08,Toolern precinct,VPA incorporated PSP and UGZ3,https://vpa.vic.gov.au/project/toolern/,2026-11-28,Parcel and approved design framework absent
+E09,Toolern amendment,Planning Panels Victoria C232melt report,https://www.melton.vic.gov.au/files/assets/public/v/1/services/building-planning-amp-transport/strategic-planning/planning-scheme-amendments/c232/c232-panel-documents/melton-c232melt-panel-report.pdf,2026-11-28,Amendment report does not decide an individual permit
+E10,Act,Victorian Legislation register version 168,https://www.legislation.vic.gov.au/in-force/acts/planning-and-environment-act-1987/168,2026-11-28,Confirm current statutory wording for parcel advice
+E11,Retail economics,ACCC 2024–25 supermarkets inquiry,https://www.accc.gov.au/inquiries-and-consultations/finalised-inquiries-and-monitoring/supermarkets-inquiry-2024-25/final-report,2026-11-28,Does not calibrate a small independent shop
+E12,Retail pay,Fair Work Ombudsman November award pay guide,https://calculate.fairwork.gov.au/Download/AwardSummary?fileType=pdf&krn=G00043200,2026-11-28,Effective dates and staffing mix matter
+E13,Japan logistics,Seven & i Holdings operator profile,https://www.7andi.com/library/ir/co/2025/file/en/pdf/2025_all_a_en.pdf,2026-11-28,Company operating evidence does not isolate national effects
+E14,Singapore retail premises,HDB tender information,https://www.hdb.gov.sg/shops-and-offices/renting-from-hdb/shops-and-offices-for-rent,2026-11-28,Some terms vary by property and tender
+E15,Live publication,Published Sanity revisions and public routes,../publication/text-correction-package.json,2026-11-28,Snapshot may change before release
+E16,Comparable local intervention,Victorian 20-minute neighbourhood pilot,https://www.suburbandevelopment.vic.gov.au/suburban-revitalisation/20-minute-neighbourhoods,2026-11-28,No controlled estimate of retail survival
+E17,Household expenditure,ABS Household Expenditure Survey 2015–16,https://www.abs.gov.au/statistics/economy/finance/household-expenditure-survey-australia-summary-results/2015-16,2026-11-28,National food expenditure cannot establish top-up demand or capture in Melton
+E18,Local history,City of Melton heritage study volume 1,https://www.melton.vic.gov.au/files/assets/public/v/1/services/building-planning-amp-transport/strategic-planning/studies-strategies-guidelines/heritage-study/volume-1-2-6/volume_1_-_report_summary.pdf,2026-11-28,Settlement history without longitudinal retail counts

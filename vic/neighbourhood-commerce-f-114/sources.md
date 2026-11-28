@@ -86,3 +86,7 @@ Retrieval date for all web sources is **27 November 2026** unless stated. "Read 
 | Pillow | Image export and WebP encoding | 13.0.0 | HPND |
 
 The visualisation stack is open source and locally installed. No paid mapping, tile, font or illustration service is used.
+
+## Independent verification, 28 November 2026
+
+See the [evidence register](audit/evidence-register.csv) and [statutory verification](audit/statutory-verification.md) for current citations, checked passages and gaps. The original Act citation above was superseded. Use the Victorian Government's [version 168](https://www.legislation.vic.gov.au/in-force/acts/planning-and-environment-act-1987/168) for the audit date. Use the [independent retailer sample](audit/amenity-sample.csv) and the exact input hashes in the [baseline manifest](audit/replication/baseline.json).

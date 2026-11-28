@@ -1,0 +1,10 @@
+id,limit,affected_inference,next_evidence
+L01,Frozen data cannot yet be independently reacquired byte for byte,External replication,Provide licensed snapshots and exact extraction receipts
+L02,Address records have unknown occupancy and represent SA1 groups,Residents and household equivalents,ERP match plus point-defined catchments and occupied dwellings
+L03,One point-in-time convenience inventory with ambiguous categories,Small store access and cohort completeness,Stratified audit with dated store evidence and full entrance inventory
+L04,Missing sidewalk crossing and accessibility attributes,Walkable entrance and usable routes,Route survey and transport agency barriers and crossing data
+L05,Candidate location simulated at a mapped node with assumed entrance,Site and delivery recommendation,Verified frontage and title and route access
+L06,Break-even depends on unsupported locality-specific demand and costs,Profitability and return on investment,Comparable baskets leases schedules and monthly costs
+L07,No matched longitudinal exposure or historical store panel,Causal policy effects and closure history,Site-by-year panel and pre-registered comparisons
+L08,No title or permit history on modelled node,Parcel-specific planning,Obtain qualified advice only for a real parcel
+L09,International examples illustrate mechanisms with different institutions,Transferability,Compare comparable density premises rents and observed operating data

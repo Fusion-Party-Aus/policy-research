@@ -118,3 +118,9 @@ Vicmap records the parent UGZ polygon, not the applied commercial zone, so the "
 7. Do the feasibility scenarios reproduce? (`python scripts/feasibility.py`.)
 8. Does `outputs/correction_log.csv` account for every excluded, merged or reclassified record?
 9. Do the visualisation figures reconcile to `outputs/access_by_suburb.csv` and `outputs/hypothetical_summary.json`?
+
+## Audit update, 28 November 2026
+
+For the frozen replay, use [the audit commands and environment inventory](audit/replication/README.md). Fresh acquisition is a separate exercise and may return a different map. `fetch_osm.py` now writes the graph filename and retain-all setting expected downstream. Exact historical extraction of Overture and Vicmap remains outstanding. `validate_amenities.py --website-evidence /path/to/frozen/amenity_validation.csv` reuses recorded URL checks for a reproducible offline validation pass. Use `n_addresses` for area address totals. The former first-SA1 `dwellings` column was removed.
+
+The hypothetical output now includes `d_proposed_shop` separately from `d_after`, the shortest distance to any retailer after the scenario. The catchment comparison uses reach of the proposed shop only. The released 80 m² leased sensitivity grid budgets full roster coverage and solves the stock charge at economic break-even. See [commercial findings](audit/commercial-audit.md) and the [consolidated corrections](corrections.md).

@@ -110,3 +110,18 @@ python scripts/build_visualisations.py
 ```
 
 The machine-readable audit is `outputs/correction_log.csv`; the aggregate before/after table is `outputs/correction_effects.csv`; the correction rules are `data/amenity_corrections.csv`; the raw inventory remains `outputs/amenity_inventory.csv`.
+
+## Independent audit, 28 November 2026
+
+Earlier rows and review responses record interim values. The current recommendations are in [the reconciliation](audit/reconciliation.csv).
+
+| Change | Effect |
+| --- | --- |
+| Remove a Cobblebank grocery point with no evidenced walk-in premises and merge the duplicate Melton West ALDI point | Contemporary core 800 m moves from 23.1% to 18.7%. Established rounds to 37.9%. Strathtulloh moves from 7.9% to 7.5% existing and 41.1% to 40.7% with the hypothetical addition. The gain remains about 2,892. |
+| Group by mapped category with an explicit alternative | Small-grocer coverage in the contemporary group can read 4.9% after recoding one store. Do not use 0.02% to claim near-absence of the physical shop format. |
+| Keep each access numerator separate | The earlier 1,434 households refer to any-shop after-coverage from the earlier inventory. The candidate itself reaches about 1,157 household equivalents at 2.5 persons per household. |
+| Cost the full weekly roster and revalue stock at economic break-even | The grid changes from 117 cash and 70 economic cases to 15 and four, using the candidate's walking reach. These counts are conditional scenarios. |
+| Clarify candidate and shortlist criteria | The selected mapped point has two road neighbours. Two screened nodes tie at 800 m and another candidate performs better at 400 m. |
+| Correct map symbols and projection labelling | Unresolved and sparse classes shown separately. Small multiples use a common mapped context. EPSG:32755 is WGS 84 / UTM zone 55S. |
+
+The [publication notice](publication/correction-notice.md) includes the earlier public values. The text package is separate from the frontend patches.
