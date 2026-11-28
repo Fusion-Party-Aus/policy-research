@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-11-28T03:42:42.331531+00:00",
+  "generated_at_utc": "2026-11-28T04:26:18.735968+00:00",
   "study": "F-114 The missing corner store",
   "crs": "EPSG:32755",
-  "projection": "GDA2020 / MGA zone 55 (EPSG:32755), metres",
+  "projection": "WGS 84 / UTM zone 55S (EPSG:32755), metres",
   "inputs": [
     "outputs/amenity_inventory_corrected.csv",
     "outputs/address_access.csv",
@@ -21,403 +21,393 @@
     "Walking distance is network shortest path plus address and amenity snap offsets.",
     "Grid cells are 200 m; cells with fewer than 3 addresses or 5 residents are suppressed.",
     "Mixed grid cells take the band containing the largest share of residents.",
-    "The hypothetical shop is a public road node with a 30 m entrance offset; it is not a parcel."
+    "The hypothetical shop is a mapped road node with a 30 m entrance offset; it is not a parcel."
   ],
   "outputs": [
     {
       "path": "outputs/visualisations/publication/fig01_study_area.png",
-      "sha256": "bc36fbaff1ffea7c096a6f2ce2b65a6929fda6a1f2f0d33a09dce7f95d4d07de",
-      "bytes": 1230838
+      "sha256": "13a821e2823cada32195c452bf776cd6eaf444fcaa9ab4a2ab48fdddb997b40a",
+      "bytes": 1229649
     },
     {
       "path": "outputs/visualisations/publication/fig01_study_area.pdf",
-      "sha256": "ba6b7ce05c80d47ade9f61c11131c932e976cb3d93cbef5b3697c38e45bc61c1",
-      "bytes": 599784
+      "sha256": "476345ab3c6af8d978d67f25c7a9b92324eeceb85229fea61ed871d26333aec2",
+      "bytes": 599753
     },
     {
       "path": "outputs/visualisations/publication/fig01_study_area.svg",
-      "sha256": "7e004e6cb893f1c96b1eec3e10544b677440d59162cfd16e2a9cd792100b7bcf",
-      "bytes": 5838731
+      "sha256": "876c4ed0d508977fb981ad154d47d122f3cd4042f4e03c47cdbcf0ba3e240fd8",
+      "bytes": 5838479
     },
     {
       "path": "outputs/visualisations/web/fig01_study_area.png",
-      "sha256": "3c951743f02b5e32878e1fcda80b1e19424ba06771343ff33307c1bfd5fc64af",
-      "bytes": 413038
+      "sha256": "6738e0cfd62ca87c2219cd2db355b02105f5cbc1dd9f2d4f04495c9d6c38ef4a",
+      "bytes": 412996
     },
     {
       "path": "outputs/visualisations/web/fig01_study_area.webp",
-      "sha256": "1f0716dc2b75181cda3735d475fea7a417ffcb8009823139ae53460364e96965",
-      "bytes": 109436
+      "sha256": "2ab5028a47c432fff7573ed122449e52a37d112ded9afa0564f4814ef0b6b1c3",
+      "bytes": 109286
     },
     {
       "path": "outputs/visualisations/mobile/fig01_study_area.png",
-      "sha256": "f4e26ca994736af60cf024eabc385bc5b7f58286718962b586a1620bf6d15a20",
-      "bytes": 333734
+      "sha256": "2d5338dd47d0daa467e1e7f8ed0c61c3a146c6c917e03047e5dd9e71f50cdafa",
+      "bytes": 333746
     },
     {
       "path": "outputs/visualisations/mobile/fig01_study_area.webp",
-      "sha256": "874a92445e0106ec1bffe6a66e96053c773363223c7c9038bcca48dc6cfbea6b",
-      "bytes": 93370
+      "sha256": "92de6f6877474b776d3a154a1d7c41380aee690c081dd267f68ea070645d30ff",
+      "bytes": 93336
     },
     {
       "path": "outputs/visualisations/publication/fig02_missing_corner_store.png",
-      "sha256": "c0c5aa0919e94033d254a92dd37543390d9e9c531eb0b6343c1eecd8e74e35f1",
-      "bytes": 837887
+      "sha256": "7b4a67a664f338b59ce0502688c1f944b6a7852eaf45c18c7e37a19a668d61fe",
+      "bytes": 834630
     },
     {
       "path": "outputs/visualisations/publication/fig02_missing_corner_store.pdf",
-      "sha256": "11b215077f4ec21b29e2ce05e498665862227949a724833d8cc6043cafb8bef5",
-      "bytes": 175744
+      "sha256": "20981689cdffaea96f3f46330474b4b5ae18885d4f17861880ff84795311c085",
+      "bytes": 172822
     },
     {
       "path": "outputs/visualisations/publication/fig02_missing_corner_store.svg",
-      "sha256": "fd8828add357aa594cee876b862fcef4d824f361672c8bbbd08c6eb968e65604",
-      "bytes": 2935460
+      "sha256": "cef69ab9bf899b294a11c1e771488cd173b23a063f3d71a0dc4b34bd5e42eee7",
+      "bytes": 2934438
     },
     {
       "path": "outputs/visualisations/web/fig02_missing_corner_store.png",
-      "sha256": "37f7bdd44e5543d3b2a10ca28d9e62502cfbc81d90b8a4aee01926063bf4c33d",
-      "bytes": 283788
+      "sha256": "3f0cd5d25d049c964fb9b34118a13eebdebd9d3d38f82b567f79b73f5300e0f9",
+      "bytes": 282690
     },
     {
       "path": "outputs/visualisations/web/fig02_missing_corner_store.webp",
-      "sha256": "2cf22b3396616739184366b12097bb832cbf11466f458a66119cfe7d37a24c94",
-      "bytes": 94610
+      "sha256": "31f05d58ce96af26702cb9a869c8f1009454f1e060c9f47163c5ee97d50cfff3",
+      "bytes": 95036
     },
     {
       "path": "outputs/visualisations/mobile/fig02_missing_corner_store.png",
-      "sha256": "9f09b3624b32b697c6f97c0571cc74e7572c2344c0991b3abac6755ee5de468c",
-      "bytes": 229648
+      "sha256": "bd8c03318731aa6a2b2741fa482938caa08f14c0c8f18add29b0aa3d2ce48f1e",
+      "bytes": 228888
     },
     {
       "path": "outputs/visualisations/mobile/fig02_missing_corner_store.webp",
-      "sha256": "a433d2b95bbe47b1263f06691b89bd2a50680d3be516367c00d4145662fe21bb",
-      "bytes": 77708
+      "sha256": "f02cb2be211ac5bd1e6690b4e348e648fc2fc5d66647ae46cee30648afd76cc8",
+      "bytes": 78310
     },
     {
       "path": "outputs/visualisations/publication/fig03_existing_access.png",
-      "sha256": "ed125c84a4015a64e3164e4e1626f9515c61aace46909bb312fbc7e210cb9bfc",
-      "bytes": 829820
+      "sha256": "7a4732aab5c0906ee73445bc63ec435fe25e3c6ad546d20d488b74bf46530f41",
+      "bytes": 850885
     },
     {
       "path": "outputs/visualisations/publication/fig03_existing_access.pdf",
-      "sha256": "6c54c2870821b8429c4540cd10b442609dab7d93f06aa2182897f1be2c442367",
-      "bytes": 559966
+      "sha256": "18077ea12428b86e599fe44f45af2136ce42e31a8e6edd0716d814868544cbc7",
+      "bytes": 559516
     },
     {
       "path": "outputs/visualisations/publication/fig03_existing_access.svg",
-      "sha256": "859b4258a360cceedc2ec1b106ca4f7a29ad96717f4c7d90ecc8e627b7e7aa8c",
-      "bytes": 5938180
+      "sha256": "8ec9c8125f97332ed4005e90f9bd5ffdbcfe735536b170e9eec9fbe04f710fb7",
+      "bytes": 5938650
     },
     {
       "path": "outputs/visualisations/web/fig03_existing_access.png",
-      "sha256": "aaaffaba9c203b0ad3f491b53b4a56291b2f6f3bae9ae69be12d31aa41fd3018",
-      "bytes": 332244
+      "sha256": "6869262f7c9a839c3b0c168dec82f99a8c4432c3e466b5288a1543207ad21c55",
+      "bytes": 355614
     },
     {
       "path": "outputs/visualisations/web/fig03_existing_access.webp",
-      "sha256": "5ccd634cd9d8b5902c791f92fb7f9cfb84bd99ef40a11e5380a37589f2dae8c4",
-      "bytes": 121182
+      "sha256": "8d3a96a0917754a6b5440f36e43dc2bfa1838ba9cf143b2fa28e32a426be7010",
+      "bytes": 131034
     },
     {
       "path": "outputs/visualisations/mobile/fig03_existing_access.png",
-      "sha256": "9a8f24ae5cb7c96c78306c587d6689490c1f85278ae8c35f6bb86f540d36c544",
-      "bytes": 271721
+      "sha256": "c0edb6755026749842a52f56d518880951f4cc12ebab85069916d8be9f34f5af",
+      "bytes": 279364
     },
     {
       "path": "outputs/visualisations/mobile/fig03_existing_access.webp",
-      "sha256": "55e37a28dd4f2da78b9a772dc2b2123659bb3eb625fdfa6b712151a434cd5a7b",
-      "bytes": 103382
+      "sha256": "0c4745e1c88042a76d0163abbaed61cd09f0ae420d40f50a078759c42bca1df0",
+      "bytes": 109310
     },
     {
       "path": "outputs/visualisations/publication/fig03b_access_by_suburb.png",
-      "sha256": "95f7bdeee8f10571ada5e9810eb2f45aaad8e42aae8fa1dca291ca6cd9cd18bb",
-      "bytes": 2005636
+      "sha256": "eefa227bf2d8e1d55c1e7f46d16dabb62ee76fd72472fc542d2196654c2370e3",
+      "bytes": 1131205
     },
     {
       "path": "outputs/visualisations/publication/fig03b_access_by_suburb.pdf",
-      "sha256": "b7cd65c9b5d1b998b56c2a1c021852bc7cf163807a0b3b67cd429cfa09e16ad9",
-      "bytes": 1798557
+      "sha256": "2c67f6cb70586ef08363f6feb478c172b6dbaca4896bc74596548bdb17a1a02e",
+      "bytes": 1852199
     },
     {
       "path": "outputs/visualisations/publication/fig03b_access_by_suburb.svg",
-      "sha256": "e07dea5f3ad41061b8de5871ce9b6f36206f5864c0eb36e78d9afa499a00a82a",
-      "bytes": 21931402
+      "sha256": "4a523e570c575f2abd83bfe3b186c6d8f3fc81fa6a7cb67fdd79be3ec20f0677",
+      "bytes": 22486655
     },
     {
       "path": "outputs/visualisations/web/fig03b_access_by_suburb.png",
-      "sha256": "7853c0427a5682ee171645aa6405997694b3ebb3bc01d2f9b17eccb7204a254c",
-      "bytes": 611557
+      "sha256": "a8424b7f6bbcd621c0d086482f0fad753d910b01dea5764000fa230464caaade",
+      "bytes": 388460
     },
     {
       "path": "outputs/visualisations/web/fig03b_access_by_suburb.webp",
-      "sha256": "6d80a6d1a3a74c4ea7e4c8c576289c16c8e6dcf9805b2471f3c0b652d9e4366f",
-      "bytes": 183006
+      "sha256": "7a6b5cb1cb11d89cee0e3411a2998fc2e200aa0bf2209aecbe34e855cef51bc7",
+      "bytes": 164136
     },
     {
       "path": "outputs/visualisations/mobile/fig03b_access_by_suburb.png",
-      "sha256": "7853c0427a5682ee171645aa6405997694b3ebb3bc01d2f9b17eccb7204a254c",
-      "bytes": 611557
+      "sha256": "c2c453963e2e81ee47a670dba63469fa7a4df95235a1fd9b7ec14efa57bce0d2",
+      "bytes": 651283
     },
     {
       "path": "outputs/visualisations/mobile/fig03b_access_by_suburb.webp",
-      "sha256": "6d80a6d1a3a74c4ea7e4c8c576289c16c8e6dcf9805b2471f3c0b652d9e4366f",
-      "bytes": 183006
+      "sha256": "298b33d188efc86268ad74b7d16387381e2fc5cce6964caea52891068dc612cb",
+      "bytes": 252220
     },
     {
       "path": "outputs/visualisations/publication/fig04_strathtulloh_intervention.png",
-      "sha256": "bee2236ea932ccf2aeaca9ec33cd529f16b10f10fb2a28fd5da63d0a8a709b48",
-      "bytes": 670298
+      "sha256": "77a734c8a65a36a01fd93b4b85f6a1d8cf9f7e709f08a5782ab8a0240a6abc0c",
+      "bytes": 690934
     },
     {
       "path": "outputs/visualisations/publication/fig04_strathtulloh_intervention.pdf",
-      "sha256": "573b88360ed05c544c13b5976fd183540c8327b34ae16b98695928be09674e32",
-      "bytes": 214280
+      "sha256": "ad6f5b73b47fb8f80e41f1e6b32e2e90ede732c739a7b3026cd7dc1eb1e0edb2",
+      "bytes": 217472
     },
     {
       "path": "outputs/visualisations/publication/fig04_strathtulloh_intervention.svg",
-      "sha256": "c937b209067407a5b5b0d0a123e61ee707cd14f6e3a2cf9e3103bee24199d18d",
-      "bytes": 3406280
+      "sha256": "01a6d2e9ef745db94f77a2cf109b51eaa8a5b2fc881736700f2cde46e30d0842",
+      "bytes": 3406085
     },
     {
       "path": "outputs/visualisations/web/fig04_strathtulloh_intervention.png",
-      "sha256": "041a556d9630f2dd1f085f3caca518bf4b63c70c4725a1fb8519a0cf61cd67fa",
-      "bytes": 197331
+      "sha256": "16ba369ce2b812defe5ecd28384818b9b3c392e0a99de585469fb671876d9d89",
+      "bytes": 216668
     },
     {
       "path": "outputs/visualisations/web/fig04_strathtulloh_intervention.webp",
-      "sha256": "5e5387bd5be9b5ea3ef228f7c50e502d5cede810b18daafa7c13535bba6aa9c7",
-      "bytes": 102846
+      "sha256": "077e867caf333d0fdbf82455246109449e51e1c229d5fbc064532b8f2235c904",
+      "bytes": 120772
     },
     {
       "path": "outputs/visualisations/mobile/fig04_strathtulloh_intervention.png",
-      "sha256": "bf5260b87f5eb8cd21b0fd757e09a46f3ad61accce6f3dcb09a016805310b0aa",
-      "bytes": 218296
+      "sha256": "fd35e7e2dfcf20f7debb9c3d698c8b7c6ef3f377e7e647d3b951d21316aa006a",
+      "bytes": 223756
     },
     {
       "path": "outputs/visualisations/mobile/fig04_strathtulloh_intervention.webp",
-      "sha256": "b46acb4a2a9cc5ba8be96c78ce4577b135168ca9c8b9f2a1ef021b22ce45c2ce",
-      "bytes": 89380
+      "sha256": "2d15d99cdff1c4d5a835f137624b1b3ab25f480b807a90776d60239dad95542e",
+      "bytes": 98496
     },
     {
       "path": "outputs/visualisations/publication/fig04b_strathtulloh_400m.png",
-      "sha256": "46c5a8580530908fa5b1829ca8b25b5ad91eed482989d2bf620644af88bfd6ad",
-      "bytes": 633853
+      "sha256": "5ed8e382e673fffc1a83f378f027c20d09f3d4a78827cfe43f257e317aade667",
+      "bytes": 684936
     },
     {
       "path": "outputs/visualisations/publication/fig04b_strathtulloh_400m.pdf",
-      "sha256": "abccf54b1db7cad032a04f32ec303fd42e0e58549e353ae36ed2e2a59b84100a",
-      "bytes": 180578
+      "sha256": "8c96ddcbc43cd6495904aa7c701a0b5b48034b606f12e549714932a6266142ed",
+      "bytes": 217329
     },
     {
       "path": "outputs/visualisations/publication/fig04b_strathtulloh_400m.svg",
-      "sha256": "c9671ad1a71e252fc9cbc78c338c84ca1cdf31d094268b327d1e0ba771a80831",
-      "bytes": 3217939
+      "sha256": "76ce34a11818194cf1e8dae80b231dde21018966ab5d5ed00d36f39a5b77e8e7",
+      "bytes": 3405014
     },
     {
       "path": "outputs/visualisations/web/fig04b_strathtulloh_400m.png",
-      "sha256": "1b253ca6d45af453bf6517350ba4777b562c6e51b494a317e3f5b308cf6dd8ba",
-      "bytes": 176174
+      "sha256": "d1eae8f7d98ec0cffd01c4939d5c2ef8954e1dff70ea1b451e530a170e3fd74a",
+      "bytes": 214051
     },
     {
       "path": "outputs/visualisations/web/fig04b_strathtulloh_400m.webp",
-      "sha256": "16aa27471d03dcfd172a23c7d47eb19ccb5e18c595753ae6b775224ceaaf41cb",
-      "bytes": 88806
+      "sha256": "7cb0bf8aacd0334d88c0c13d8d176cacb43ebba0f64911b64c22bd8b020c5210",
+      "bytes": 118868
     },
     {
       "path": "outputs/visualisations/mobile/fig04b_strathtulloh_400m.png",
-      "sha256": "2f5bfd1994add5b6efaee70b40d5af66c4c045b7f23e1493c66f6f50fcee59b3",
-      "bytes": 203880
+      "sha256": "a9b0da8e3dc7774f43333ddc752d09e1a63635cf7d79d03816164ed6677fe2e9",
+      "bytes": 220783
     },
     {
       "path": "outputs/visualisations/mobile/fig04b_strathtulloh_400m.webp",
-      "sha256": "a97cca91f95e203a36ed49c96549977276775d189f5a62ee9f139dcdabeac408",
-      "bytes": 78440
+      "sha256": "9e8d2a8fad9d947ebbeefc581668d8842846051f895c1555693ffff11068a710",
+      "bytes": 97994
     },
     {
       "path": "outputs/visualisations/publication/fig05_retail_format_comparison.png",
-      "sha256": "4b7ea08c64f326c29fbed0675ba40251f6426d6bdb0e3ea34548f084284237fa",
-      "bytes": 246657
+      "sha256": "280a684ab1a89b43671abd028c1cf91c01e8354c845fb536130714dbaf6b7bee",
+      "bytes": 213503
     },
     {
       "path": "outputs/visualisations/publication/fig05_retail_format_comparison.pdf",
-      "sha256": "e6c4b1837184fe7e6fccca3c50f002eefe31537c0d1df2292790cf8446ce3b24",
-      "bytes": 21334
+      "sha256": "34ca29453765e6db335b40000e121ba75f9452328a1f3f18cd31ae0494664676",
+      "bytes": 21477
     },
     {
       "path": "outputs/visualisations/publication/fig05_retail_format_comparison.svg",
-      "sha256": "cbdeb827bb3d30f31d85c857f826a0f1ad83ed030eb23f7ed5714dfcc06a6691",
-      "bytes": 101081
+      "sha256": "f194a217a51acd4f1acf53a5b3a70c7adf14b70321198474feeb4a5fc4822cdf",
+      "bytes": 92084
     },
     {
       "path": "outputs/visualisations/web/fig05_retail_format_comparison.png",
-      "sha256": "bcb7d5e0be6cf7a33dfb405b8f436964f6413c93f141188ac9f64feb5b080b96",
-      "bytes": 121036
+      "sha256": "b1b2e7062802783ebe56074c78263d299bf8e1fcefa6d58fd4db83661c4af2de",
+      "bytes": 102681
     },
     {
       "path": "outputs/visualisations/web/fig05_retail_format_comparison.webp",
-      "sha256": "8ab47831846d70f983ac6caabf5d75004c005b393cb8cffde80218ef325e8f6a",
-      "bytes": 56578
+      "sha256": "393d27af253829c989411e267cfd98af18223010913ef3e4409da444cf07e079",
+      "bytes": 61906
     },
     {
       "path": "outputs/visualisations/mobile/fig05_retail_format_comparison.png",
-      "sha256": "46f57bb5762e180c657ba36bc4b1ee3e00408f9a0c49b9e7038cae35fb55c49f",
-      "bytes": 79949
+      "sha256": "42effa6797378a5effb91606ea72e884552e0d5acb4f4167a487e72b2f75abed",
+      "bytes": 76542
     },
     {
       "path": "outputs/visualisations/mobile/fig05_retail_format_comparison.webp",
-      "sha256": "eef2bb44c1c4d86bb7788df5699e56e2eedca32c22f676fab490016373a5184f",
-      "bytes": 37370
+      "sha256": "6b5f0598c5a53e61d22826644fd47291e7070c0595012fc900e0d3d1f4dbf423",
+      "bytes": 40340
     },
     {
       "path": "outputs/visualisations/publication/fig06_access_by_distance.png",
-      "sha256": "95adacb3326b373a212ce61109c75aa05427917a872f254b195698a539762dd7",
-      "bytes": 337656
+      "sha256": "bbc30fac25b3690a69658e8105050dc384727fa43a656f4083d6565948d4514e",
+      "bytes": 335143
     },
     {
       "path": "outputs/visualisations/publication/fig06_access_by_distance.pdf",
-      "sha256": "6cde7dcd40cc772c984ffdec3ac3be691faa0a16ce865498b1e531ecaa97af68",
-      "bytes": 29973
+      "sha256": "b2c7fd1e4b9656c16d01bdac5efb9caea4da717c43a6dd4a053f8e29e82aa7f0",
+      "bytes": 29645
     },
     {
       "path": "outputs/visualisations/publication/fig06_access_by_distance.svg",
-      "sha256": "77910ed7cec31b363a30aaadc8651fdbfec28ec04ac951a976200811efaf2cf8",
-      "bytes": 133266
+      "sha256": "b73c19507bfd6a46f9065c896ec4f1daeeabc83545c7ba4fc82263d0302abd6d",
+      "bytes": 133098
     },
     {
       "path": "outputs/visualisations/web/fig06_access_by_distance.png",
-      "sha256": "31e0e27a50a5c609bfda5761543dd7757379ff32e71d2d9f95bbc19cc279f360",
-      "bytes": 139669
+      "sha256": "e5312568a2fc761b4f23ee61ae2b9bc3bbbc90fe539f3dc5cd774a9fab4c00f9",
+      "bytes": 139097
     },
     {
       "path": "outputs/visualisations/web/fig06_access_by_distance.webp",
-      "sha256": "4b9ac9ad44052dbb18e25a63e508e7de3f1b928c5b6c12d8ac1d4bdb70f55a37",
-      "bytes": 68392
+      "sha256": "36653dd0f2272d3c7006bc6f5ab557bd3bb111b6ba3d00fbf56bd069dedb45aa",
+      "bytes": 68948
     },
     {
       "path": "outputs/visualisations/mobile/fig06_access_by_distance.png",
-      "sha256": "aa1dd405401ba7699dab796bac70976f4f6120bc66798e69a08744772e484e1c",
-      "bytes": 112926
+      "sha256": "2e00cd4ffa04be33dbab56f8e77b0abb48b769e0e27f1fe6ce88fca58338393c",
+      "bytes": 112762
     },
     {
       "path": "outputs/visualisations/mobile/fig06_access_by_distance.webp",
-      "sha256": "e554dda2a05d581943fb913b2f3148bd68507a1e38ec5dfdb50045dde7061d05",
-      "bytes": 55766
+      "sha256": "79368bae0ecee6496b10d68c307dd6398da5139347c08733d26b39fa35080a03",
+      "bytes": 56830
     },
     {
       "path": "outputs/visualisations/publication/fig07_suburb_comparison.png",
-      "sha256": "3516acc0f44356f6567b1570c2efd4e04dbea2b51a2a982d352f7df795128888",
-      "bytes": 314809
+      "sha256": "8f40b8242432a0a1a0e0b49acc0532a63ad9458e36ceee6f502fbd69df904db0",
+      "bytes": 314367
     },
     {
       "path": "outputs/visualisations/publication/fig07_suburb_comparison.pdf",
-      "sha256": "b4589c82d96cdd5e6b29a7045cb8c89ad8c9021f240ff5469d3f3f8a182158d1",
-      "bytes": 25754
+      "sha256": "3c806db280977fe82e71eaab34fbc7ef434c3580c33ef345de3e47a7bc7c7912",
+      "bytes": 25740
     },
     {
       "path": "outputs/visualisations/publication/fig07_suburb_comparison.svg",
-      "sha256": "21ca05a07e6cd15883d23c00002f5c4df0c91c08dbb7a5a3897b04a35efa870d",
-      "bytes": 122903
+      "sha256": "ff7c6383fd0331f941cf8cdb0192e11c5ccf778e6dc356db233f0de2905401f2",
+      "bytes": 122905
     },
     {
       "path": "outputs/visualisations/web/fig07_suburb_comparison.png",
-      "sha256": "1eb1dc656f0bcb7ae342562b9ce4e34ffe378454b103b71917344c9920ae3d38",
-      "bytes": 147163
+      "sha256": "f6bcb02ef288f3b6aeaf8ff345be86c36ffb2d241f6a2523b0dde1854648e678",
+      "bytes": 147016
     },
     {
       "path": "outputs/visualisations/web/fig07_suburb_comparison.webp",
-      "sha256": "2a6d7c7f436144781e3ffc437cecd00038acb5b4cd1e44a1be7df14080fbe989",
-      "bytes": 66278
+      "sha256": "61f9054b8efb18c1a96b25bb66c246ca59834e715ccd7744089b44d435d60be8",
+      "bytes": 65882
     },
     {
       "path": "outputs/visualisations/mobile/fig07_suburb_comparison.png",
-      "sha256": "51972cb3b9c8ec0f534d382175b9ac612c0f7b6fdbe548b81337500d05ddf7a1",
-      "bytes": 105138
+      "sha256": "d339e7599ba6b988191b96837b5a4a94af40115464b585d8d88f3f94eb889fc0",
+      "bytes": 105081
     },
     {
       "path": "outputs/visualisations/mobile/fig07_suburb_comparison.webp",
-      "sha256": "d69d424145288633b1d925242a84716999cecd2319360daaee13742c40239945",
-      "bytes": 47306
+      "sha256": "fe89788570496a14885f99ccf7c2768d81a69d7d8a321bb960c5fc297d5b1987",
+      "bytes": 47080
     },
     {
       "path": "outputs/visualisations/publication/fig08_population_sensitivity.png",
-      "sha256": "53a7b1a809d59251d2c9195da9073f0f01c60c575b32db4f955f751c6de5b432",
-      "bytes": 313946
+      "sha256": "770c15b3fa8d0006b2faed38935b59443efab4f65672b4709ce60fe03041ab4b",
+      "bytes": 312843
     },
     {
       "path": "outputs/visualisations/publication/fig08_population_sensitivity.pdf",
-      "sha256": "f3c8012b68f4cff11b19dc141ee67c03dddc7a0a9c8fdb37d6366445776ccc4e",
-      "bytes": 29163
+      "sha256": "5d4bd40ddc85c166fcdd16fefdafdf5f6b7cad2de5bec8d443ad42f9fa803060",
+      "bytes": 31678
     },
     {
       "path": "outputs/visualisations/publication/fig08_population_sensitivity.svg",
-      "sha256": "add18e146c83ebefdf5af054905323c898086344b4a2c422e76e4f573d29a0b1",
-      "bytes": 132079
+      "sha256": "f9944184d209c85501a2e9b03c9691e642cb37c503ae0495dcff5358aed8eea2",
+      "bytes": 134883
     },
     {
       "path": "outputs/visualisations/web/fig08_population_sensitivity.png",
-      "sha256": "7b4cd94aeae7b7e6e374bed89e642e8beae91f2c9caeab8586cd682905660c06",
-      "bytes": 119202
+      "sha256": "f1248d11604952b3db7eec857f93146844171a5c6001836c3930f9cabddb3d0a",
+      "bytes": 119110
     },
     {
       "path": "outputs/visualisations/web/fig08_population_sensitivity.webp",
-      "sha256": "a18ffb7144f5752089588c23b89e985673664b5aa15f339038032e4dd9e662e1",
-      "bytes": 59650
+      "sha256": "c011e21b911c5381d334184346d913dbc0046000650834d9dfd0fcb78c55ba65",
+      "bytes": 60250
     },
     {
       "path": "outputs/visualisations/mobile/fig08_population_sensitivity.png",
-      "sha256": "fb968c50f8baa05e04d322fdaaa6a0a7223d32d2ff6b3f976845e08ac4b9f26c",
-      "bytes": 104819
+      "sha256": "d86124e5298fe0ac11ddf0a4a1a52cb8eb5422f8f3368dba83297d24e094dc77",
+      "bytes": 105439
     },
     {
       "path": "outputs/visualisations/mobile/fig08_population_sensitivity.webp",
-      "sha256": "5de96e2a5ae84ba6b1d4e948902b7a8b8a9c54b55a0510f4a4b505d2639ff57f",
-      "bytes": 52314
+      "sha256": "08d81c6c957289ad26b825afcd2def7fafae85f4ceda69f35c3b319a43793d1a",
+      "bytes": 53054
     },
     {
       "path": "outputs/visualisations/publication/fig09_intervention_impact.png",
-      "sha256": "8c55f9883fcabb08039d0beca575818ffda581245db013841a42bbee451ecf61",
-      "bytes": 235328
+      "sha256": "54bfd331381befd80af7d097efdcc0659ee3b14a2927d325c89ca33d0a669af9",
+      "bytes": 221512
     },
     {
       "path": "outputs/visualisations/publication/fig09_intervention_impact.pdf",
-      "sha256": "888c04f2d627a791a30acf8103e21828e24dd77c19ba3317c9a7f9bccd709865",
-      "bytes": 24006
+      "sha256": "cda949dd000099f4ed72f241210935580de150810c258aa8dedeee5a07d596f9",
+      "bytes": 26821
     },
     {
       "path": "outputs/visualisations/publication/fig09_intervention_impact.svg",
-      "sha256": "e73a2b308d7169684dace6f850549af816980430a2f3d84f784d43c914004f94",
-      "bytes": 114882
+      "sha256": "f8ff8152e32561d11b4660512f91605d9958502e5857a82298ef8d7baf23f83d",
+      "bytes": 108050
     },
     {
       "path": "outputs/visualisations/web/fig09_intervention_impact.png",
-      "sha256": "eee78808967694cc97f1a9ca7de128932ea347a1519825f68cd8eb2d9466e84e",
-      "bytes": 107747
+      "sha256": "700afb50ff4970ef352a1504c8f64187a9f8d2b65284ff9885a9ba931d645808",
+      "bytes": 100572
     },
     {
       "path": "outputs/visualisations/web/fig09_intervention_impact.webp",
-      "sha256": "8f538e3724fb68c12f3627ab0998263badd2bc32ef0c65175ff5d5f169df93d7",
-      "bytes": 53588
+      "sha256": "55d8302a5d50fbeb257058b06434726d7b3ff0fbe8922ce84f061c366f9d3926",
+      "bytes": 47852
     },
     {
       "path": "outputs/visualisations/mobile/fig09_intervention_impact.png",
-      "sha256": "8fc6bd2a6cb0c5b17a9318d35a2b6d7b69b8491b8b18b60577f0a1528b102a38",
-      "bytes": 79206
+      "sha256": "a3630116057046605361650295532fd25fe8eeefcd0de2022e1a75f53722aca4",
+      "bytes": 86063
     },
     {
       "path": "outputs/visualisations/mobile/fig09_intervention_impact.webp",
-      "sha256": "06c39fa849defa9956bd54953f7ae230cd1c3314a7f926d85e4b701691693906",
-      "bytes": 38730
-    },
-    {
-      "path": "outputs/visualisations/visual-qa.md",
-      "sha256": "99758903df1bfca354d4150d718ead632f7d618975818474a730aa5eeb07b7cd",
-      "bytes": 4944
-    },
-    {
-      "path": "outputs/visualisations/data/README.md",
-      "sha256": "192aa95cc2544074c7987e4b689be694984b04fc94e0259b485b873ec2c72988",
-      "bytes": 1351
+      "sha256": "a989a8f29078d772199ec57f013fab49c3a363453ee24761bfee860c172180c9",
+      "bytes": 36062
     }
   ],
   "licences": {
@@ -425,21 +415,5 @@
     "ABS": "CC BY 4.0, \u00a9 Commonwealth of Australia",
     "Vicmap": "CC BY 4.0, \u00a9 State of Victoria",
     "Overture Maps Places": "CDLA Permissive 2.0"
-  },
-  "qa_report": "outputs/visualisations/visual-qa.md",
-  "captions_and_alt_text": "publication/figure-blocks.json",
-  "figure_guide": "visualisations.md",
-  "correction_log": "outputs/correction_log.csv",
-  "correction_effects": "outputs/correction_effects.csv",
-  "tools": {
-    "python": "3.11",
-    "geopandas": "1.2.0",
-    "matplotlib": "3.11.2",
-    "osmnx": "2.1.2",
-    "shapely": "2.2.0",
-    "pyproj": "3.7.2",
-    "pillow": "13.0.0",
-    "fonttools": "4.69.1"
-  },
-  "attribution": "ABS ASGS 2021 \u00a9 Commonwealth of Australia (CC BY 4.0); Vicmap \u00a9 State of Victoria (CC BY 4.0); OpenStreetMap \u00a9 OpenStreetMap contributors (ODbL 1.0); Overture Maps Places 2026-11-18.0 (CDLA-Permissive 2.0)."
+  }
 }

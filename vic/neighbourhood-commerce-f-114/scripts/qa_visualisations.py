@@ -102,8 +102,7 @@ def main() -> None:
     recon = []
     for metric, label in [
         ("supermarket", "Supermarkets"),
-        ("standalone_convenience", "Standalone convenience shops"),
-        ("distributed_grocery", "Distributed convenience shops"),
+        ("standalone_convenience", "Convenience shops"),
         ("grocery_core", "Core grocery retailers"),
     ]:
         expected_est = weighted(access, "established", metric, 800)
@@ -115,17 +114,21 @@ def main() -> None:
         if delta > 1e-9:
             failures.append(f"Retail format chart mismatch for {label}: {delta}")
 
-    hyp_checks = [
-        ("800 m before", hyp["baseline_share_800m"], 0.07934443288241416),
-        ("800 m after", hyp["after_share_800m"], 0.41077003121748173),
-        ("800 m additional residents", hyp["additional_residents_800m"], 2892.0877378435516),
-        ("400 m before", hyp["baseline_share_400m"], 0.006763787721123829),
-        ("400 m after", hyp["after_share_400m"], 0.0816857440166493),
-        ("400 m additional residents", hyp["additional_residents_400m"], 653.7843551797039),
-    ]
-    for label, got, expected in hyp_checks:
-        if abs(got - expected) > 1e-6:
-            failures.append(f"Intervention value mismatch for {label}: {got} vs {expected}")
+    comparison = pd.read_csv(os.path.join(DATA, "chart_intervention_impact.csv"))
+    addresses = pd.read_csv(os.path.join(OUT, "hypothetical_address_access.csv"))
+    total = addresses.wB.sum()
+    for threshold in (400, 800):
+        before = addresses.loc[addresses.d_before <= threshold, "wB"].sum()
+        after = addresses.loc[addresses.d_after <= threshold, "wB"].sum()
+        for stage, expected in (("Before", before), ("After", after)):
+            row = comparison[(comparison.threshold == f"{threshold} m") & (comparison.stage == stage)]
+            summary_key = "baseline" if stage == "Before" else "after"
+            if (len(row) != 1 or abs(row.iloc[0].share - expected / total) > 1e-9
+                    or abs(row.iloc[0].residents - expected) > 1e-6
+                    or abs(hyp[f"{summary_key}_share_{threshold}m"] - expected / total) > 1e-9):
+                failures.append(f"Intervention data mismatch for {threshold} m {stage}")
+        if abs(hyp[f"additional_residents_{threshold}m"] - (after - before)) > 1e-6:
+            failures.append(f"Intervention gain mismatch for {threshold} m")
 
     lines += [
         "",
@@ -156,7 +159,7 @@ def main() -> None:
         "",
         "## 3. Scale and projection",
         "",
-        "- CRS: GDA2020 / MGA zone 55 (EPSG:32755), metres.",
+        "- CRS: WGS 84 / UTM zone 55S (EPSG:32755), metres.",
         "- Figure 2: both panels use the same 2.8 km extent and the same shop symbols.",
         "- Figure 3b: every suburb panel uses the same 5.5 km window.",
         "- Figure 4/4b: both panels use the same 3.4 km extent.",
@@ -184,7 +187,7 @@ def main() -> None:
         "## 5. Interpretation checks",
         "",
         "- The figures state modelled potential access, not observed shopping behaviour.",
-        "- The 18.9% established figure is labelled **distributed grocery**, not all standalone convenience.",
+        "- The public-facing format chart omits the zoning-derived convenience subset.",
         "- The contemporary 0.02% is described as three addresses via a cross-boundary shop, not as a stable estimate.",
         "- The hypothetical star is labelled an indicative network position, not a development parcel.",
         "- No figure claims planning approval, landowner consent or commercial viability.",
@@ -192,17 +195,17 @@ def main() -> None:
         "",
         "## 6. Known limitations a reviewer should not mistake for errors",
         "",
-        "- Pale cells with fewer than three addresses are shown without data; they are not zero-access cells.",
-        "- Cells are majority-class summaries; the underlying address-level table is the precise source.",
+        "- Sparse cells have fewer than three addresses or five modelled residents and are shown with stipple.",
+        "- Cells summarise the most common distance band or the intervention class. See the address-level table for calculation inputs.",
         "- OSM and Overture are not ground truth; trading status is not field-verified.",
-        "- The applied commercial zone in UGZ precincts is not separately mapped; the distributed class is conservative there.",
+        "- The applied commercial zone in UGZ precincts is not separately mapped; the archived distributed indicator can misrepresent physical format there.",
         "- The intervention candidate is one of 12 tested; it is not a parcel search or a feasibility study.",
         "",
         "## 7. Visual inspection record",
         "",
         "Every figure was rendered at publication, web (1600 px) and mobile (760 px) widths. "
-        "Figures 1–4 use dedicated stacked mobile layouts; the charts use the web layout at "
-        "mobile width. The reviewer should re-check the following before publication:",
+        "Figures 1–5 and 9 have dedicated phone layouts, including supplementary maps 3b and 4b. "
+        "See the separate visual audit for the inspection record and remaining limitations:",
         "",
         "1. Figure 1 legend and station labels at 390 px viewport width.",
         "2. Figure 2 panel titles and annotation boxes at 390 px.",
@@ -217,7 +220,7 @@ def main() -> None:
         "",
         "## 9. Result",
         "",
-        "**Pass with review notes.** " + (
+        ( "**Pass with review notes.** " if not failures else "**Failed.** " ) + (
             "No missing files or numerical mismatches were found."
             if not failures else "Failures: " + "; ".join(failures)
         ),

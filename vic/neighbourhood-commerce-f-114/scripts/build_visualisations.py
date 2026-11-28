@@ -46,7 +46,7 @@ DATA = os.path.join(VIS, "data")
 for directory in (PUB, WEB, MOB, DATA):
     os.makedirs(directory, exist_ok=True)
 
-CRS = "EPSG:32755"  # GDA2020 / MGA zone 55, metres
+CRS = "EPSG:32755"  # WGS 84 / UTM zone 55S, metres
 SUPPRESSED_COLOR = "#F0ECF4"
 INTERVENTION_UNCHANGED = "#8C96A8"
 INTERVENTION_OUTSIDE = "#EDE9F2"
@@ -157,7 +157,7 @@ def load_data() -> dict:
 
 def aggregate_grid(points: gpd.GeoDataFrame, cell_m: int = 200,
                    min_addresses: int = 3, min_population: float = 5.0,
-                   before_after: bool = False) -> gpd.GeoDataFrame:
+                   before_after: bool = False, threshold: int = 800) -> gpd.GeoDataFrame:
     """Aggregate address-level results to a 200 m residential grid.
 
     Cells are assigned the walking-distance band containing the largest share of
@@ -205,9 +205,9 @@ def aggregate_grid(points: gpd.GeoDataFrame, cell_m: int = 200,
             "share_beyond_1600": shares.get("beyond_1600m", np.nan),
         }
         if before_after:
-            before = float(grp.loc[grp.d_before <= 800, "wB"].sum()) / pop
-            after = float(grp.loc[grp.d_after <= 800, "wB"].sum()) / pop
-            newly = float(grp.loc[grp.newly_800m, "wB"].sum()) / pop
+            before = float(grp.loc[grp.d_before <= threshold, "wB"].sum()) / pop
+            after = float(grp.loc[grp.d_after <= threshold, "wB"].sum()) / pop
+            newly = float(grp.loc[(grp.d_before > threshold) & (grp.d_after <= threshold), "wB"].sum()) / pop
             row.update({"share_before_800": before, "share_after_800": after,
                         "share_newly_800": newly})
             if newly >= 0.5:
@@ -344,6 +344,8 @@ def plot_grid(ax, grid, column="band", colors=None, edgecolors=None,
         if not len(sub):
             continue
         hatch = "////" if (hatch_unresolved and cls == "unresolved_network") else None
+        if cls == "suppressed":
+            hatch = ".."
         sub.plot(ax=ax, facecolor=color, edgecolor=edgecolors.get(cls, LINE),
                  linewidth=linewidth, alpha=alpha, hatch=hatch, zorder=4)
 
@@ -582,12 +584,12 @@ def fig02_missing_corner_store(data, mobile=False):
     title_block(
         fig, "F-114 · Neighbourhood commerce · Figure 2",
         "The missing corner store",
-        "Two 2.8 km panels at the same scale. Panel A retains a fine-grained shop layer; "
+        "Two 2.8 km panels at the same scale. Panel A shows several mapped small shops; "
         "panel B has a supermarket at the edge but no distributed convenience shop.",
         y=0.975, title_size=21 if mobile else 24,
     )
     attribution(fig, SOURCE_LINE, y=0.008)
-    source_note(fig, "Panel locations are illustrative; Figures 1 and 3 show the full study area.",
+    source_note(fig, "Each panel shows shops inside the named suburb. The locations are illustrative.",
                 y=0.035)
     return fig
 
@@ -610,7 +612,7 @@ def fig03_existing_access(data, grid, mobile=False):
     plot_grid(ax, grid, "band")
     suppressed = grid[grid.band == "suppressed"]
     if len(suppressed):
-        suppressed.plot(ax=ax, facecolor=SUPPRESSED_COLOR, edgecolor="#E4DDEC",
+        suppressed.plot(ax=ax, facecolor=SUPPRESSED_COLOR, edgecolor="#B9AED0", hatch="..",
                         linewidth=0.25, zorder=3.5)
     plot_base(ax, data, bounds, show_boundaries=True, show_stations=False)
     plot_retail(ax, retail, classes=("supermarket", "standalone_convenience"), size=16, alpha=0.9)
@@ -630,7 +632,7 @@ def fig03_existing_access(data, grid, mobile=False):
         Line2D([0], [0], marker="s", color="none", markerfacecolor=CONTEMPORARY,
                markeredgecolor=WHITE, markersize=7, label="Standalone convenience shop"),
         Patch(facecolor=SUPPRESSED_COLOR, edgecolor="#B9AED0", hatch="..",
-              label="Fewer than 3 addresses (no data)"),
+              label="Sparse cell (suppressed)"),
     ]
     if mobile:
         band_handles = list(leg1.legend_handles)
@@ -651,8 +653,8 @@ def fig03_existing_access(data, grid, mobile=False):
 
     fig.text(
         0.06, 0.045,
-        "Residential cells: 200 m grid. Cells with fewer than 3 addresses are pale and "
-        "carry no data. Mixed cells take the majority band.",
+        "200 m grid. Cells with fewer than 3 addresses or 5 modelled residents are "
+        "suppressed. Each remaining cell shows its most common band.",
         family="Outfit", size=8.2 if mobile else 7.2, color=MUTED, ha="left", va="bottom",
         wrap=True,
     )
@@ -671,12 +673,14 @@ def fig03_existing_access(data, grid, mobile=False):
     return fig
 
 
-def fig03b_access_suburbs(data, grid):
+def fig03b_access_suburbs(data, grid, mobile=False):
     sal = data["sal"]
     retail = data["retail"]
-    fig, axes = plt.subplots(2, 4, figsize=(13.5, 9.6))
-    fig.subplots_adjust(left=0.035, right=0.985, top=0.82, bottom=0.09,
-                        wspace=0.08, hspace=0.16)
+    fig, axes = (plt.subplots(8, 1, figsize=(5.0, 38)) if mobile
+                 else plt.subplots(2, 4, figsize=(13.5, 9.6)))
+    fig.subplots_adjust(left=0.06 if mobile else .035, right=.96 if mobile else .985,
+                        top=.945 if mobile else .82, bottom=.075 if mobile else .09,
+                        wspace=.08, hspace=.16)
     # A common 5.5 km window keeps the scale identical across panels.
     half = 2750
     order = ["MELTON", "MELTON SOUTH", "MELTON WEST", "BROOKFIELD",
@@ -685,13 +689,14 @@ def fig03b_access_suburbs(data, grid):
         sub = sal[sal.suburb == suburb]
         p = data["label_points"].get(suburb) or sub.geometry.union_all().centroid
         ext = (p.x - half, p.y - half, p.x + half, p.y + half)
-        plot_grid(ax, grid[grid.suburb == suburb] if "suburb" in grid else grid,
-                  "band", linewidth=0.2)
-        sup = grid[(grid.suburb == suburb) & (grid.band == "suppressed")]
+        context = grid.cx[ext[0]:ext[2], ext[1]:ext[3]]
+        plot_grid(ax, context, "band", linewidth=0.2)
+        sup = context[context.band == "suppressed"]
         if len(sup):
-            sup.plot(ax=ax, facecolor=SUPPRESSED_COLOR, edgecolor="#E4DDEC",
+            sup.plot(ax=ax, facecolor=SUPPRESSED_COLOR, edgecolor="#B9AED0", hatch="..",
                      linewidth=0.2, zorder=3.5)
         plot_base(ax, data, ext, show_boundaries=True, show_stations=False)
+        sub.boundary.plot(ax=ax, color=INK, linewidth=1.2, zorder=6)
         plot_retail(ax, retail, classes=("supermarket", "standalone_convenience"),
                     size=13, alpha=0.85)
         ax.set_title(suburb.title(), loc="left", family="Outfit", size=9.5,
@@ -709,16 +714,25 @@ def fig03b_access_suburbs(data, grid):
                          edgecolor=BAND_EDGES["unresolved_network"], hatch="////",
                          label=BAND_LABELS["unresolved_network"]))
     handles.append(Patch(facecolor=SUPPRESSED_COLOR, edgecolor="#B9AED0", hatch="..",
-                         label="Fewer than 3 addresses (no data)"))
-    fig.legend(handles=handles, loc="lower center", ncol=6, fontsize=7.6,
-               bbox_to_anchor=(0.5, 0.035), frameon=False)
+                         label="Sparse cell (suppressed)"))
+    handles.extend([
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=INK,
+               markeredgecolor=WHITE, markersize=7, label="Supermarket"),
+        Line2D([0], [0], marker="s", color="none", markerfacecolor=CONTEMPORARY,
+               markeredgecolor=WHITE, markersize=7, label="Convenience shop"),
+    ])
+    fig.legend(handles=handles, loc="lower center", ncol=2 if mobile else 4,
+               fontsize=10 if mobile else 7.6, bbox_to_anchor=(0.5, 0.024 if mobile else .035),
+               frameon=False)
     strip_map_labels(*axes.flat)
-    fig.text(0.035, 0.93, "SUPPLEMENTARY · F-114 · FIGURE 3B", family="Outfit",
+    fig.text(0.035, .987 if mobile else .93, "SUPPLEMENTARY · F-114 · FIGURE 3B", family="Outfit",
              size=8, weight="bold", color=BLUE)
-    fig.text(0.035, 0.885, "Access by suburb, common scale", family="Newsreader",
+    fig.text(0.035, .971 if mobile else .885, "Access around each study suburb", family="Newsreader",
              size=21, weight="bold", color=INK)
-    fig.text(0.035, 0.85, "All panels use the same 5.5 km window and 200 m residential grid. "
-             "Cells with fewer than 3 addresses or 5 residents are suppressed.",
+    fig.text(0.035, .957 if mobile else .85,
+             ("Same 5.5 km window in each panel.\nCells show nearby addresses across boundaries."
+              if mobile else "Each 5.5 km panel includes nearby addresses across suburb boundaries. "
+                             "Cells with fewer than 3 addresses or 5 modelled residents are suppressed."),
              family="Outfit", size=8.6, color=MUTED)
     attribution(fig, SOURCE_LINE, y=0.006, size=6.2)
     return fig
@@ -728,7 +742,9 @@ def fig03b_access_suburbs(data, grid):
 # Figure 4: intervention
 # ---------------------------------------------------------------------------
 
-def fig04_intervention(data, hyp_grid, mobile=False):
+def fig04_intervention(data, hyp_grid, mobile=False, threshold=800):
+    if threshold == 400:
+        hyp_grid = aggregate_grid(data["hyp"], before_after=True, threshold=threshold)
     sal = data["sal"]
     retail = data["retail"]
     h = json.load(open(os.path.join(OUT, "hypothetical_summary.json")))
@@ -750,29 +766,23 @@ def fig04_intervention(data, hyp_grid, mobile=False):
             "B": fig.add_axes([0.52, 0.17, 0.44, 0.64]),
         }
     for key, ax in axes.items():
+        colors = {
+            "existing_800": INTERVENTION_UNCHANGED,
+            "outside_800": INTERVENTION_OUTSIDE,
+            "unresolved_network": BAND_COLORS["unresolved_network"],
+            "suppressed": SUPPRESSED_COLOR,
+        }
         if key == "A":
-            colors = {
-                "existing_800": INTERVENTION_UNCHANGED,
-                "outside_800": INTERVENTION_OUTSIDE,
-                "newly_800": WHITE,
-                "unresolved_network": BAND_COLORS["unresolved_network"],
-                "suppressed": SUPPRESSED_COLOR,
-            }
-            plot_grid(ax, hyp_grid, "intervention_class", colors=colors,
-                      edgecolors={k: "#B9AED0" for k in colors},
-                      linewidth=0.3)
+            states = np.select(
+                [hyp_grid.intervention_class.eq("suppressed"),
+                 hyp_grid.unresolved_share.ge(.5), hyp_grid.share_before_800.ge(.5)],
+                ["suppressed", "unresolved_network", "existing_800"], default="outside_800")
+            display = hyp_grid.assign(panel_class=states)
         else:
-            colors = {
-                "existing_800": INTERVENTION_UNCHANGED,
-                "newly_800": NEW_ACCESS,
-                "outside_800": INTERVENTION_OUTSIDE,
-                "unresolved_network": BAND_COLORS["unresolved_network"],
-                "suppressed": SUPPRESSED_COLOR,
-            }
-            plot_grid(ax, hyp_grid, "intervention_class", colors=colors,
-                      edgecolors={**{k: "#B9AED0" for k in colors},
-                                  "newly_800": NEW_ACCESS},
-                      linewidth=0.3)
+            colors["newly_800"] = NEW_ACCESS
+            display = hyp_grid.assign(panel_class=hyp_grid.intervention_class)
+        plot_grid(ax, display, "panel_class", colors=colors,
+                  edgecolors={k: "#B9AED0" for k in colors}, linewidth=0.3)
         plot_base(ax, data, ext, show_boundaries=False, show_stations=False)
         sal.plot(ax=ax, facecolor="none", edgecolor=INK, linewidth=0.7,
                  alpha=0.45, zorder=5)
@@ -796,17 +806,17 @@ def fig04_intervention(data, hyp_grid, mobile=False):
 
     axes["A"].text(
         0.02, 0.93,
-        f"{format_pct(best['baseline_share_800m'])} within 800 m\n"
-        f"{format_pct(1 - best['baseline_share_800m'])} not within 800 m",
+        f"{format_pct(best[f'baseline_share_{threshold}m'])} within {threshold} m\n"
+        f"{format_pct(1 - best[f'baseline_share_{threshold}m'])} not within {threshold} m",
         transform=axes["A"].transAxes, family="Outfit", size=8.2 if not mobile else 9.4,
         color=INK, va="top", ha="left",
         bbox=dict(boxstyle="round,pad=0.35", facecolor=WHITE, edgecolor=LINE, alpha=0.95),
     )
     axes["B"].text(
         0.02, 0.93,
-        f"{format_pct(best['after_share_800m'])} within 800 m\n"
-        f"+{best['additional_pct_800m']:.1f} pp\n"
-        f"{fmt_int(best['additional_residents_800m'])} more residents",
+        f"{format_pct(best[f'after_share_{threshold}m'])} within {threshold} m\n"
+        f"+{best[f'additional_pct_{threshold}m']:.1f} pp\n"
+        f"{fmt_int(best[f'additional_residents_{threshold}m'])} more residents",
         transform=axes["B"].transAxes, family="Outfit", size=8.2 if not mobile else 8.8,
         color=INK, va="top", ha="left",
         bbox=dict(boxstyle="round,pad=0.35", facecolor=WHITE, edgecolor=LINE, alpha=0.95),
@@ -815,16 +825,16 @@ def fig04_intervention(data, hyp_grid, mobile=False):
     # Shared legend below.
     handles = [
         Patch(facecolor=INTERVENTION_UNCHANGED, edgecolor="#B9AED0",
-              label="Within 800 m before and after"),
+              label=f"Within {threshold} m in this panel"),
         Patch(facecolor=NEW_ACCESS, edgecolor=NEW_ACCESS,
-              label="Newly within 800 m"),
+              label=f"Newly within {threshold} m"),
         Patch(facecolor=INTERVENTION_OUTSIDE, edgecolor="#B9AED0",
-              label="Still beyond 800 m"),
+              label=f"Beyond {threshold} m"),
         Patch(facecolor=BAND_COLORS["unresolved_network"],
               edgecolor=BAND_EDGES["unresolved_network"], hatch="////",
               label="Unresolved network"),
         Patch(facecolor=SUPPRESSED_COLOR, edgecolor="#B9AED0", hatch="..",
-              label="Fewer than 3 addresses (no data)"),
+              label="Sparse cell (suppressed)"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor=INK,
                markeredgecolor=WHITE, markersize=8, label="Supermarket"),
         Line2D([0], [0], marker="s", color="none", markerfacecolor=CONTEMPORARY,
@@ -840,108 +850,15 @@ def fig04_intervention(data, hyp_grid, mobile=False):
 
     strip_map_labels(*axes.values())
     title_block(
-        fig, "F-114 · Neighbourhood commerce · Figure 4",
-        "One additional shop in Strathtulloh",
-        f"A modelled store at the public road node with the largest 800 m gain among the "
-        f"tested candidates. {fmt_int(best['additional_residents_800m'])} additional residents "
-        f"gain access; the location is indicative, not a proposed site.",
+        fig, "F-114 · Neighbourhood commerce · Figure " + ("4" if threshold == 800 else "4B"),
+        f"Strathtulloh walking access within {threshold} m",
+        f"At the mapped road node selected for the 800 m example, {fmt_int(best[f'additional_residents_{threshold}m'])} additional residents "
+        f"gain access in the model. No parcel has been identified.",
         y=0.975, title_size=21 if mobile else 24,
     )
     attribution(fig, SOURCE_LINE, y=0.008)
-    source_note(fig, "No landowner consent, planning approval or commercial viability is implied.",
+    source_note(fig, "Sparse cells have fewer than 3 addresses or 5 modelled residents.",
                 y=0.155 if mobile else 0.035)
-    return fig
-
-
-def fig04b_intervention_400m(data, hyp_grid):
-    sal = data["sal"]
-    retail = data["retail"]
-    h = json.load(open(os.path.join(OUT, "hypothetical_summary.json")))["best_candidate"]
-    cx, cy = h["x"], h["y"]
-    half = 1700
-    ext = (cx - half, cy - half, cx + half, cy + half)
-
-    # Build a 400 m variant directly from the address-level table.
-    hyp = data["hyp"].copy()
-    rows = []
-    for (cxg, cyg), grp in hyp.groupby([np.floor(hyp.geometry.x / 200).astype(int),
-                                        np.floor(hyp.geometry.y / 200).astype(int)]):
-        pop = grp.wB.sum()
-        if len(grp) < 3 or pop < 5:
-            continue
-        newly = grp.loc[(grp.d_before > 400) & (grp.d_after <= 400), "wB"].sum() / pop
-        after = grp.loc[grp.d_after <= 400, "wB"].sum() / pop
-        cls = ("newly_400" if newly >= 0.5 else
-               "existing_400" if after >= 0.5 else "outside_400")
-        rows.append({"cx": cxg, "cy": cyg, "population": pop, "intervention_400": cls,
-                     "geometry": box(cxg * 200, cyg * 200, (cxg + 1) * 200, (cyg + 1) * 200)})
-    grid400 = gpd.GeoDataFrame(rows, geometry="geometry", crs=CRS)
-
-    fig = plt.figure(figsize=(12.4, 8.0))
-    axes = {"A": fig.add_axes([0.04, 0.17, 0.44, 0.64]),
-            "B": fig.add_axes([0.52, 0.17, 0.44, 0.64])}
-    for key, ax in axes.items():
-        colors = {"existing_400": INTERVENTION_UNCHANGED,
-                  "newly_400": NEW_ACCESS if key == "B" else WHITE,
-                  "outside_400": INTERVENTION_OUTSIDE}
-        plot_grid(ax, grid400, "intervention_400", colors=colors,
-                  edgecolors={k: "#B9AED0" for k in colors},
-                  linewidth=0.3, hatch_unresolved=False)
-        plot_base(ax, data, ext, show_boundaries=False, show_stations=False)
-        sal[sal.suburb == "STRATHTULLOH"].boundary.plot(
-            ax=ax, color=INK, linewidth=0.9, alpha=0.6, zorder=5)
-        plot_retail(ax, retail, classes=("supermarket", "standalone_convenience"), size=28)
-        if key == "B":
-            ax.scatter([cx], [cy], marker="o", s=470, facecolor=WHITE,
-                       edgecolor="none", zorder=14.5)
-            ax.scatter([cx], [cy], marker="*", s=320, facecolor=HYPOTHETICAL,
-                       edgecolor=WHITE, linewidth=1.0, zorder=15)
-            ax.annotate("Indicative network position\n(not a development parcel)",
-                        (cx, cy), xytext=(12, 16), textcoords="offset points",
-                        family="Outfit", size=7.0, weight="bold", color=HYPOTHETICAL,
-                        zorder=16,
-                        bbox=dict(boxstyle="round,pad=0.35", facecolor=WHITE,
-                                  edgecolor=HYPOTHETICAL, alpha=0.95))
-        scale_bar(ax, 500, x=0.06, y=0.06)
-        north_arrow(ax, x=0.93, y=0.88)
-        ax.set_title("A · Existing 400 m access" if key == "A" else "B · With one additional shop",
-                     loc="left", family="Outfit", size=11, weight="bold", color=INK, pad=7)
-
-    axes["A"].text(0.02, 0.93, f"{format_pct(h['baseline_share_400m'])} within 400 m",
-                   transform=axes["A"].transAxes, family="Outfit", size=8.2,
-                   va="top", ha="left",
-                   bbox=dict(boxstyle="round,pad=0.35", facecolor=WHITE, edgecolor=LINE))
-    axes["B"].text(0.02, 0.93,
-                   f"{format_pct(h['after_share_400m'])} within 400 m\n"
-                   f"+{fmt_int(h['additional_residents_400m'])} residents",
-                   transform=axes["B"].transAxes, family="Outfit", size=8.2,
-                   va="top", ha="left",
-                   bbox=dict(boxstyle="round,pad=0.35", facecolor=WHITE, edgecolor=LINE))
-
-    handles = [
-        Patch(facecolor=INTERVENTION_UNCHANGED, edgecolor="#B9AED0",
-              label="Within 400 m before and after"),
-        Patch(facecolor=NEW_ACCESS, edgecolor=NEW_ACCESS, label="Newly within 400 m"),
-        Patch(facecolor=INTERVENTION_OUTSIDE, edgecolor="#B9AED0",
-              label="Beyond 400 m"),
-        Line2D([0], [0], marker="o", color="none", markerfacecolor=INK,
-               markeredgecolor=WHITE, markersize=8, label="Supermarket"),
-        Line2D([0], [0], marker="s", color="none", markerfacecolor=CONTEMPORARY,
-               markeredgecolor=WHITE, markersize=7.5, label="Standalone convenience shop"),
-        Line2D([0], [0], marker="*", color="none", markerfacecolor=HYPOTHETICAL,
-               markeredgecolor=WHITE, markersize=13, label="Hypothetical shop"),
-    ]
-    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.045),
-               ncol=3, fontsize=7.8, frameon=False)
-    strip_map_labels(*axes.values())
-    title_block(fig, "F-114 · SUPPLEMENTARY · FIGURE 4B",
-                "The same shop at the 400 m threshold",
-                "A shorter walking distance shows a smaller modelled gain. "
-                "The 800 m comparison is the primary figure.",
-                y=0.975, title_size=23)
-    attribution(fig, SOURCE_LINE, y=0.008)
-    source_note(fig, "No landowner consent, planning approval or commercial viability is implied.",
-                y=0.035)
     return fig
 
 
@@ -954,12 +871,11 @@ def weighted(access, era, metric, threshold):
     return float((g[f"B_{metric}_share_{threshold}m"] * g.popB).sum() / g.popB.sum())
 
 
-def fig05_retail_format(access):
+def fig05_retail_format(access, mobile=False):
     rows = []
     for metric, label in [
         ("supermarket", "Supermarkets"),
-        ("standalone_convenience", "Standalone convenience shops"),
-        ("distributed_grocery", "Distributed convenience shops"),
+        ("standalone_convenience", "Convenience shops"),
         ("grocery_core", "Core grocery retailers"),
     ]:
         rows.append({"metric": label,
@@ -968,13 +884,13 @@ def fig05_retail_format(access):
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(DATA, "chart_retail_format.csv"), index=False)
 
-    fig, ax = plt.subplots(figsize=(9.6, 5.6))
+    fig, ax = plt.subplots(figsize=(5.6, 5.2) if mobile else (9.6, 5.6))
     y = np.arange(len(df))
     h = 0.34
     bars1 = ax.barh(y + h / 2, df.established, height=h, color=ESTABLISHED,
                     label="Established", zorder=3)
     bars2 = ax.barh(y - h / 2, df.contemporary, height=h, color=CONTEMPORARY,
-                    label="Contemporary", zorder=3)
+                    label="Contemporary", edgecolor=WHITE, hatch="//", zorder=3)
     for bars in (bars1, bars2):
         for bar in bars:
             v = bar.get_width()
@@ -985,18 +901,18 @@ def fig05_retail_format(access):
     ax.invert_yaxis()
     ax.set_xlim(0, 0.50)
     ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
-    ax.set_xlabel("Share of residents within 800 m of a retailer of that format")
+    ax.set_xlabel("Residents within 800 m of a mapped shop")
     ax.grid(axis="x", color=LINE, linewidth=0.7, zorder=0)
     ax.set_axisbelow(True)
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
     ax.legend(loc="upper right", fontsize=9, ncol=1)
-    fig.subplots_adjust(top=0.80, left=0.28, right=0.97, bottom=0.15)
-    fig.text(0.012, 0.955, "The small-shop layer differs sharply by development era",
-             family="Newsreader", size=17, weight="bold", color=INK, ha="left")
-    fig.text(0.012, 0.882, "Population-weighted, primary model B. Distributed shops exclude "
-             "standalone convenience stores inside mapped commercial land.",
-             family="Outfit", size=8.5, color=MUTED, ha="left")
+    fig.subplots_adjust(top=.76 if mobile else .80, left=.31 if mobile else .28, right=.96, bottom=.15)
+    title = "Walking access differs by shop type"
+    caption = ("Mapped categories, 2025 population model B.\nSome small grocers are listed as supermarkets."
+               if mobile else "Mapped categories, population model B. Some small grocers are listed as supermarkets.")
+    fig.text(.02, .95, title, family="Newsreader", size=17, weight="bold", color=INK, ha="left")
+    fig.text(.02, .84 if mobile else .88, caption, family="Outfit", size=9, color=MUTED, ha="left")
     fig.text(0.012, 0.012, SOURCE_LINE, family="Outfit", size=6.2, color=MUTED)
     return fig
 
@@ -1018,7 +934,8 @@ def fig06_access_by_distance(access):
         for era, color, label in [("established", ESTABLISHED, "Established"),
                                   ("contemporary", CONTEMPORARY, "Contemporary")]:
             s = sub[sub.era == era].sort_values("distance_m")
-            ax.plot(s.distance_m, s.share, marker="o", markersize=5, linewidth=2.2,
+            ax.plot(s.distance_m, s.share, marker="o" if era == "established" else "s",
+                    linestyle="-" if era == "established" else "--", markersize=5, linewidth=2.2,
                     color=color, label=label, zorder=3)
             last = s.iloc[-1]
             ax.annotate(f"{format_pct(last.share)}", (last.distance_m, last.share),
@@ -1158,7 +1075,8 @@ def fig08_population_sensitivity(access):
     for era, color, label in [("established", ESTABLISHED, "Established"),
                               ("contemporary", CONTEMPORARY, "Contemporary")]:
         s = agg[agg.era == era].set_index("method").loc[methods]
-        axes[2].plot(methods, s.share, color=color, marker="o", linewidth=2.2,
+        axes[2].plot(methods, s.share, color=color, marker="o" if era == "established" else "s",
+                     linestyle="-" if era == "established" else "--", linewidth=2.2,
                      markersize=6, label=label)
     axes[2].set_title("Cohort aggregate", family="Outfit", size=11, weight="bold", loc="left")
     axes[2].set_ylim(0, 0.50)
@@ -1170,7 +1088,7 @@ def fig08_population_sensitivity(access):
     axes[2].set_xlabel("Population model")
     axes[2].legend(fontsize=8, loc="upper left")
     axes[0].set_ylabel("Core grocery access within 800 m")
-    fig.suptitle("Population allocation moves the level, not the cohort gap",
+    fig.suptitle("Established access is higher under all five population models",
                  family="Newsreader", size=18, weight="bold", x=0.02, ha="left", y=0.99)
     fig.text(0.02, 0.925, "A: 2021 Census × SA2 growth; B: 2025 ERP by address points "
              "(primary); C: 50/50 blend; D/E: dwelling share with post-2021 addresses "
@@ -1181,7 +1099,7 @@ def fig08_population_sensitivity(access):
     return fig
 
 
-def fig09_intervention_impact():
+def fig09_intervention_impact(mobile=False):
     h = json.load(open(os.path.join(OUT, "hypothetical_summary.json")))["best_candidate"]
     total_pop_800 = h["additional_residents_800m"] / max(h["additional_pct_800m"] / 100, 1e-9)
     total_pop_400 = h["additional_residents_400m"] / max(h["additional_pct_400m"] / 100, 1e-9)
@@ -1197,7 +1115,8 @@ def fig09_intervention_impact():
     ])
     df.to_csv(os.path.join(DATA, "chart_intervention_impact.csv"), index=False)
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.4, 5.2), sharey=True)
+    fig, axes = (plt.subplots(2, 1, figsize=(5.6, 7.5), sharey=True) if mobile
+                 else plt.subplots(1, 2, figsize=(10.4, 5.2), sharey=True))
     for ax, threshold in zip(axes, ["800 m", "400 m"]):
         s = df[df.threshold == threshold]
         x = np.arange(2)
@@ -1223,10 +1142,13 @@ def fig09_intervention_impact():
                 transform=ax.transAxes, ha="center", va="top",
                 family="Outfit", size=9, color=NEW_ACCESS, weight="bold")
     axes[0].set_ylabel("Share of residents with access (%)")
-    fig.suptitle("One shop could raise modelled 800 m access for about one in three residents",
+    title = ("One shop could improve walking access"
+             if mobile else "One shop could improve walking access for about a third of Strathtulloh")
+    fig.suptitle(title,
                  family="Newsreader", size=18, weight="bold", x=0.02, ha="left", y=0.99)
-    fig.text(0.02, 0.925, "Modelled change for the best-performing of the 12 tested candidates in "
-             "southern Strathtulloh. The store is an indicative network position, not a proposal.",
+    fig.text(.02, .91 if mobile else .925,
+             "One illustrative Strathtulloh node. No parcel identified.",
+
              family="Outfit", size=8.6, color=MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 0.90))
     fig.text(0.012, 0.012, SOURCE_LINE, family="Outfit", size=6.2, color=MUTED)
@@ -1295,10 +1217,6 @@ def main() -> None:
     set_style()
     data = load_data()
     grid = aggregate_grid(data["addresses"])
-    # Attach suburb labels to grid cells by spatial join for the small multiples.
-    grid = gpd.sjoin(grid, data["sal"][["suburb", "geometry"]], how="left",
-                     predicate="intersects").drop(columns="index_right")
-    grid = grid[~grid.index.duplicated(keep="first")]
     hyp_grid = aggregate_grid(data["hyp"], before_after=True)
 
     export_map_layers(data, grid, hyp_grid)
@@ -1309,7 +1227,7 @@ def main() -> None:
         "fig03_existing_access": fig03_existing_access(data, grid),
         "fig03b_access_by_suburb": fig03b_access_suburbs(data, grid),
         "fig04_strathtulloh_intervention": fig04_intervention(data, hyp_grid),
-        "fig04b_strathtulloh_400m": fig04b_intervention_400m(data, hyp_grid),
+        "fig04b_strathtulloh_400m": fig04_intervention(data, hyp_grid, threshold=400),
         "fig05_retail_format_comparison": fig05_retail_format(data["access"]),
         "fig06_access_by_distance": fig06_access_by_distance(data["access"]),
         "fig07_suburb_comparison": fig07_suburb_comparison(data["access"]),
@@ -1320,7 +1238,11 @@ def main() -> None:
         "fig01_study_area": fig01_study_area(data, mobile=True),
         "fig02_missing_corner_store": fig02_missing_corner_store(data, mobile=True),
         "fig03_existing_access": fig03_existing_access(data, grid, mobile=True),
+        "fig03b_access_by_suburb": fig03b_access_suburbs(data, grid, mobile=True),
         "fig04_strathtulloh_intervention": fig04_intervention(data, hyp_grid, mobile=True),
+        "fig04b_strathtulloh_400m": fig04_intervention(data, hyp_grid, mobile=True, threshold=400),
+        "fig05_retail_format_comparison": fig05_retail_format(data["access"], mobile=True),
+        "fig09_intervention_impact": fig09_intervention_impact(mobile=True),
     }
 
     outputs = []
@@ -1336,7 +1258,7 @@ def main() -> None:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "study": "F-114 The missing corner store",
         "crs": CRS,
-        "projection": "GDA2020 / MGA zone 55 (EPSG:32755), metres",
+        "projection": "WGS 84 / UTM zone 55S (EPSG:32755), metres",
         "inputs": [
             "outputs/amenity_inventory_corrected.csv",
             "outputs/address_access.csv",
@@ -1355,7 +1277,7 @@ def main() -> None:
             "Walking distance is network shortest path plus address and amenity snap offsets.",
             "Grid cells are 200 m; cells with fewer than 3 addresses or 5 residents are suppressed.",
             "Mixed grid cells take the band containing the largest share of residents.",
-            "The hypothetical shop is a public road node with a 30 m entrance offset; it is not a parcel.",
+            "The hypothetical shop is a mapped road node with a 30 m entrance offset; it is not a parcel.",
         ],
         "outputs": [
             {"path": os.path.relpath(p, ROOT), "sha256": sha256(p),

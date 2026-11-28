@@ -1,14 +1,14 @@
 metric,era,distance_m,share
 Core grocery,established,200,0.01573668812069411
-Core grocery,established,400,0.08995742121582934
-Core grocery,established,800,0.3794748675357408
+Core grocery,established,400,0.08990956860150211
+Core grocery,established,800,0.37942701492141356
 Core grocery,established,1000,0.5336512836524581
-Core grocery,established,1600,0.8034502966078317
-Core grocery,contemporary,200,0.01427679047422075
-Core grocery,contemporary,400,0.05934123542227175
-Core grocery,contemporary,800,0.2308898203505029
-Core grocery,contemporary,1000,0.32747792213100635
-Core grocery,contemporary,1600,0.5867506295841617
+Core grocery,established,1600,0.8031280406975291
+Core grocery,contemporary,200,0.00973387832395568
+Core grocery,contemporary,400,0.04362131718802119
+Core grocery,contemporary,800,0.18747977091463666
+Core grocery,contemporary,1000,0.2759915844280022
+Core grocery,contemporary,1600,0.5603581278374178
 Distributed convenience,established,200,0.00763615930191252
 Distributed convenience,established,400,0.04180394115923991
 Distributed convenience,established,800,0.18879720403420255

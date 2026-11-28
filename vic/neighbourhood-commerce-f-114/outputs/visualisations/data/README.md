@@ -1,12 +1,12 @@
 # Visualisation data layers
 
-All layers use GDA2020 / MGA zone 55 (`EPSG:32755`) in metres unless stated otherwise.
+All layers use WGS 84 / UTM zone 55S (`EPSG:32755`) in metres unless stated otherwise.
 
 | File | Contents |
 | --- | --- |
 | `study_area.geojson` | Eight ABS 2021 suburb polygons with `suburb` and `era` |
 | `grocery_retailers.geojson` | Corrected primary grocery retailers with `use_class`, `is_distributed` and source flags |
-| `access_grid_200m.geojson` | 200 m residential grid with population, band shares and majority walking-distance band |
+| `access_grid_200m.geojson` | 200 m residential grid with population, band shares and most common walking-distance band |
 | `intervention_grid_200m.geojson` | 200 m grid for the Strathtulloh intervention, with before/after shares and intervention class |
 | `major_roads.geojson` | OpenStreetMap primary, secondary and trunk edges used in the maps |
 | `railways.geojson` | Vicmap `tr_rail` features |

@@ -1,6 +1,6 @@
 # Visual QA report
 
-Generated 2026-11-28T03:42:43.856198+00:00 · F-114 · `scripts/qa_visualisations.py`
+Generated 2026-11-28T04:28:52.919893+00:00 · F-114 · `scripts/qa_visualisations.py`
 
 > Research — not adopted Fusion policy.
 
@@ -9,16 +9,16 @@ Generated 2026-11-28T03:42:43.856198+00:00 · F-114 · `scripts/qa_visualisation
 | Figure | Publication PNG | Web width | Mobile width | Vector masters |
 | --- | ---: | ---: | ---: | --- |
 | fig01_study_area | 3404×2620 | 1458 | 941 | PDF + SVG |
-| fig02_missing_corner_store | 3370×2206 | 1444 | 989 | PDF + SVG |
+| fig02_missing_corner_store | 3370×2206 | 1444 | 1003 | PDF + SVG |
 | fig03_existing_access | 3166×2717 | 1450 | 997 | PDF + SVG |
-| fig03b_access_by_suburb | 3907×2754 | 1558 | 1558 | PDF + SVG |
-| fig04_strathtulloh_intervention | 3381×2380 | 1449 | 984 | PDF + SVG |
-| fig04b_strathtulloh_400m | 3381×2380 | 1449 | 1347 | PDF + SVG |
-| fig05_retail_format_comparison | 2857×1703 | 1580 | 1137 | PDF + SVG |
+| fig03b_access_by_suburb | 3907×2754 | 1558 | 752 | PDF + SVG |
+| fig04_strathtulloh_intervention | 3381×2380 | 1449 | 1017 | PDF + SVG |
+| fig04b_strathtulloh_400m | 3381×2380 | 1449 | 1002 | PDF + SVG |
+| fig05_retail_format_comparison | 2828×1694 | 1564 | 760 | PDF + SVG |
 | fig06_access_by_distance | 3385×1651 | 1663 | 1375 | PDF + SVG |
 | fig07_suburb_comparison | 2991×1816 | 1557 | 1191 | PDF + SVG |
 | fig08_population_sensitivity | 3631×1592 | 1582 | 1447 | PDF + SVG |
-| fig09_intervention_impact | 3097×1592 | 1582 | 1234 | PDF + SVG |
+| fig09_intervention_impact | 3097×1592 | 1582 | 752 | PDF + SVG |
 
 All expected PNG and vector files are present.
 
@@ -28,15 +28,14 @@ The chart data reproduce the population-weighted values in `access_by_suburb.csv
 
 | Format | Established | Contemporary | Max chart delta |
 | --- | ---: | ---: | ---: |
-| Supermarkets | 17.56% | 23.09% | 0.00e+00 |
-| Standalone convenience shops | 26.11% | 0.02% | 0.00e+00 |
-| Distributed convenience shops | 18.88% | 0.02% | 0.00e+00 |
-| Core grocery retailers | 37.95% | 23.09% | 0.00e+00 |
+| Supermarkets | 17.54% | 18.75% | 0.00e+00 |
+| Convenience shops | 26.11% | 0.02% | 0.00e+00 |
+| Core grocery retailers | 37.94% | 18.75% | 0.00e+00 |
 
 | Intervention check | Value |
 | --- | ---: |
-| 800 m before | 7.93% |
-| 800 m after | 41.08% |
+| 800 m before | 7.52% |
+| 800 m after | 40.66% |
 | 800 m additional residents | 2,892 |
 | 400 m before | 0.68% |
 | 400 m after | 8.17% |
@@ -44,7 +43,7 @@ The chart data reproduce the population-weighted values in `access_by_suburb.csv
 
 ## 3. Scale and projection
 
-- CRS: GDA2020 / MGA zone 55 (EPSG:32755), metres.
+- CRS: WGS 84 / UTM zone 55S (EPSG:32755), metres.
 - Figure 2: both panels use the same 2.8 km extent and the same shop symbols.
 - Figure 3b: every suburb panel uses the same 5.5 km window.
 - Figure 4/4b: both panels use the same 3.4 km extent.
@@ -71,7 +70,7 @@ WCAG 2.2 contrast ratios. Text needs 4.5:1 at normal size; graphical objects nee
 ## 5. Interpretation checks
 
 - The figures state modelled potential access, not observed shopping behaviour.
-- The 18.9% established figure is labelled **distributed grocery**, not all standalone convenience.
+- The public-facing format chart omits the zoning-derived convenience subset.
 - The contemporary 0.02% is described as three addresses via a cross-boundary shop, not as a stable estimate.
 - The hypothetical star is labelled an indicative network position, not a development parcel.
 - No figure claims planning approval, landowner consent or commercial viability.
@@ -79,15 +78,15 @@ WCAG 2.2 contrast ratios. Text needs 4.5:1 at normal size; graphical objects nee
 
 ## 6. Known limitations a reviewer should not mistake for errors
 
-- Pale cells with fewer than three addresses are shown without data; they are not zero-access cells.
-- Cells are majority-class summaries; the underlying address-level table is the precise source.
+- Sparse cells have fewer than three addresses or five modelled residents and are shown with stipple.
+- Cells summarise the most common distance band or the intervention class. See the address-level table for calculation inputs.
 - OSM and Overture are not ground truth; trading status is not field-verified.
-- The applied commercial zone in UGZ precincts is not separately mapped; the distributed class is conservative there.
+- The applied commercial zone in UGZ precincts is not separately mapped; the archived distributed indicator can misrepresent physical format there.
 - The intervention candidate is one of 12 tested; it is not a parcel search or a feasibility study.
 
 ## 7. Visual inspection record
 
-Every figure was rendered at publication, web (1600 px) and mobile (760 px) widths. Figures 1–4 use dedicated stacked mobile layouts; the charts use the web layout at mobile width. The reviewer should re-check the following before publication:
+Every figure was rendered at publication, web (1600 px) and mobile (760 px) widths. Figures 1–5 and 9 have dedicated phone layouts, including supplementary maps 3b and 4b. See the separate visual audit for the inspection record and remaining limitations:
 
 1. Figure 1 legend and station labels at 390 px viewport width.
 2. Figure 2 panel titles and annotation boxes at 390 px.
@@ -97,7 +96,7 @@ Every figure was rendered at publication, web (1600 px) and mobile (760 px) widt
 
 ## 8. Manifest
 
-The manifest records 77 outputs with SHA-256 checksums, generated at 2026-11-28T03:42:42.331531+00:00.
+The manifest records 77 outputs with SHA-256 checksums, generated at 2026-11-28T04:26:18.735968+00:00.
 
 ## 9. Result
 
