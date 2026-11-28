@@ -28,12 +28,12 @@
       "value": 210
     },
     {
-      "check": "field_check_brookfield",
+      "check": "inventory_contains_brookfield",
       "pass": true,
       "value": true
     },
     {
-      "check": "field_check_wilson",
+      "check": "inventory_contains_wilson",
       "pass": true,
       "value": true
     },
@@ -70,7 +70,7 @@
     {
       "check": "validation_covers_grocery",
       "pass": true,
-      "value": 99
+      "value": 97
     },
     {
       "check": "shop_reach_and_after_union_reconcile",

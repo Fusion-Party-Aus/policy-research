@@ -1,4 +1,6 @@
+import csv
 import importlib.util
+import json
 import math
 from pathlib import Path
 import unittest
@@ -35,6 +37,25 @@ class AuditTests(unittest.TestCase):
             weights=[2, 3, 5, 7], threshold=800)
         self.assertEqual(counts, dict(baseline=5, after_any=10, proposed_only=8,
                                      newly_served=5, already_served_reached=3))
+
+    def test_high_influence_false_destination_and_duplicate_stay_out(self):
+        with (AUDIT.parent / 'outputs/amenity_inventory_corrected.csv').open(newline='') as f:
+            records = {row['record_id']: row for row in csv.DictReader(f)}
+        dwelling = records['cd878c35a58c']
+        duplicate = records['4297ea5d8e52']
+        self.assertEqual(dwelling['primary_eligible'], 'False')
+        self.assertEqual(dwelling['access_alternative'], 'False')
+        self.assertEqual(duplicate['merged_into'], 'a9e170a6a2eb')
+        self.assertEqual(duplicate['access_alternative'], 'False')
+
+    def test_independent_reroute_matches_audited_thresholds(self):
+        network = json.loads((AUDIT / 'replication/network-audited.json').read_text())
+        for category in ('grocery_core', 'supermarket', 'standalone_convenience', 'distributed_grocery'):
+            self.assertTrue(all(v == 0 for v in network[category]['differences_by_threshold'].values()))
+        corrected = load('reconcile').audit(AUDIT.parent / 'outputs')
+        self.assertAlmostEqual(corrected['proposed_household_equivalents'],
+                               network['candidate']['results']['30']['800']['store_population'] / 2.5)
+        self.assertEqual(corrected['scenario_counts'], {'cash': 15, 'economic': 4, 'total': 375})
 
     @staticmethod
     def catchment_module():

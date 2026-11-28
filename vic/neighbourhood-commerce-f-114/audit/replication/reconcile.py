@@ -57,12 +57,16 @@ def audit(outputs):
         hypothetical[threshold] = dict(before=before / population, after=after / population,
                                        additional=after - before, after_population=after)
 
-    households = hypothetical[800]['after_population'] / 2.5
+    after_union_households = hypothetical[800]['after_population'] / 2.5
+    has_proposed_distance = 'd_proposed_shop' in proposed[0]
+    households = (count(proposed, 'wB', 'd_proposed_shop', 800) / 2.5
+                  if has_proposed_distance else after_union_households)
     scenarios = read(outputs / 'feasibility_sensitivity.csv')
     pass_counts = {kind: sum(float(r['households_at_' + kind + '_break_even']) <= households
                              for r in scenarios) for kind in ('cash', 'economic')}
     return dict(cohorts=cohorts, hypothetical=hypothetical,
-                after_union_households=households,
+                after_union_households=after_union_households,
+                **({'proposed_household_equivalents': households} if has_proposed_distance else {}),
                 scenario_counts={**pass_counts, 'total': len(scenarios)})
 
 

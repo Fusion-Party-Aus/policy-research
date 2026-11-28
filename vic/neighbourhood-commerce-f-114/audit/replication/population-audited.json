@@ -1,0 +1,68 @@
+{
+  "weights_match": {
+    "wA": true,
+    "wB": true,
+    "wC": true,
+    "wD": true,
+    "wE": true
+  },
+  "study_address_matches": 32274,
+  "study_population": {
+    "A": 69110.81756912736,
+    "B": 73949.57953708102,
+    "C": 72034.86314206387,
+    "D": 73740.81494282512,
+    "E": 74079.42529833774
+  },
+  "cohort_by_address_record_date": {
+    "mostly_earlier": {
+      "addresses": 27475,
+      "population": 63899.51409541168,
+      "core": 0.32781831084485646,
+      "convenience": 0.17353273781988846
+    },
+    "mostly_recent": {
+      "addresses": 4799,
+      "population": 10050.065441669341,
+      "core": 0.10630279492272701,
+      "convenience": 0.0005688055421664908
+    }
+  },
+  "within_sa1_date_sensitivity": {
+    "D": {
+      "contemporary": 0.1969351594451932,
+      "established": 0.3831976761048148
+    },
+    "E": {
+      "contemporary": 0.18085858562053705,
+      "established": 0.3760839635264062
+    }
+  },
+  "cohort_by_point_geography": {
+    "contemporary": {
+      "addresses": 13651,
+      "population": 29466.126006600745,
+      "core": 0.20023471880169696,
+      "convenience": 0.00012933569711147584
+    },
+    "established": {
+      "addresses": 17564,
+      "population": 42465.01051877442,
+      "core": 0.3794590807169446,
+      "convenience": 0.26112457034326836
+    }
+  },
+  "inconsistent_locality_rows": 1061,
+  "outside_study_sal_rows": 1059,
+  "approved_points_eligible_in_study": 32274,
+  "unique_coordinates_in_study": 31572,
+  "study_missing_creation_date": 10012,
+  "study_address_classes": {
+    "S": 31966,
+    "M": 308
+  },
+  "study_primary_flags": {
+    "Y": 32272,
+    "N": 2
+  }
+}

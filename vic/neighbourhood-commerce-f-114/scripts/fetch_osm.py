@@ -78,7 +78,7 @@ def graph():
         bbox=BBOX,
         network_type="walk",
         simplify=True,
-        retain_all=False,
+        retain_all=True,
         truncate_by_edge=True,
     )
 
@@ -111,7 +111,7 @@ def main() -> None:
 
     print("Fetching pedestrian graph")
     g = graph()
-    gp = os.path.join(RAW, "walk_graph.graphml")
+    gp = os.path.join(RAW, "walk_graph_all.graphml")
     ox.save_graphml(g, gp)
     print(f"  {len(g.nodes)} nodes, {len(g.edges)} edges")
     receipts.append(receipt(gp, "osmnx.graph_from_bbox network_type=walk"))

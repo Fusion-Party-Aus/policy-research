@@ -33,9 +33,9 @@ def main() -> None:
     study = inv[inv.in_study == True]  # noqa: E712
     checks.append({"check": "inventory_study_count_matches", "pass": len(study) == iqa["study_records"],
                    "value": len(study)})
-    checks.append({"check": "field_check_brookfield", "pass": bool(
+    checks.append({"check": "inventory_contains_brookfield", "pass": bool(
         (study.name.str.contains("Brookfield Convenience", case=False, na=False)).any()), "value": True})
-    checks.append({"check": "field_check_wilson", "pass": bool(
+    checks.append({"check": "inventory_contains_wilson", "pass": bool(
         (study.name.str.contains("Wilson Cafe", case=False, na=False)).any()), "value": True})
 
     osm = pd.read_csv(os.path.join(OUT, "osm_completeness.csv"))
@@ -57,7 +57,14 @@ def main() -> None:
     checks.append({"check": "financial_tests_pass", "pass": bool(ft["all_pass"]), "value": ft["n_checks"]})
 
     val = pd.read_csv(os.path.join(OUT, "amenity_validation.csv"))
-    checks.append({"check": "validation_covers_grocery", "pass": len(val) == 99, "value": len(val)})
+    corrected = pd.read_csv(os.path.join(OUT, "amenity_inventory_corrected.csv"))
+    expected_ids = corrected.loc[
+        corrected.in_study & corrected.primary_eligible & corrected.lat.notna()
+        & corrected.use_class.isin(["supermarket", "standalone_convenience",
+                                     "petrol_convenience", "specialist_grocery"]), "record_id"]
+    checks.append({"check": "validation_covers_grocery",
+                   "pass": set(val.record_id) == set(expected_ids) and val.record_id.is_unique,
+                   "value": len(val)})
 
     catchment = json.load(open(os.path.join(OUT, "feasibility_catchment.json")))
     addresses = pd.read_csv(os.path.join(OUT, "hypothetical_address_access.csv"))

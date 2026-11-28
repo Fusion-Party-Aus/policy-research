@@ -16,6 +16,7 @@ Usage: python scripts/validate_amenities.py
 from __future__ import annotations
 
 import json
+import argparse
 import os
 import re
 import urllib.request
@@ -109,6 +110,9 @@ def check_website(url: str, name: str) -> tuple[int | None, bool]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--website-evidence", help="Reuse recorded URL checks from a frozen validation CSV")
+    args = parser.parse_args()
     inv = pd.read_csv(os.path.join(OUT, "amenity_inventory_corrected.csv"))
     inv = inv[(inv.in_study == True) & inv.lat.notna() & (inv.primary_eligible == True)].copy()  # noqa: E712
     inv = inv[inv.use_class.isin(["supermarket", "standalone_convenience", "petrol_convenience",
@@ -120,7 +124,7 @@ def main() -> None:
             return "A_two_sources"
         if r.sources == "osm":
             return "B_osm_only"
-        if r.name and (r.brand or any(b in str(r.name).lower() for b in
+        if pd.notna(r["name"]) and (pd.notna(r.brand) or any(b in str(r["name"]).lower() for b in
                        ["coles", "woolworths", "aldi", "iga", "foodworks", "7-eleven", "bp", "shell", "ampol"])):
             return "B_brand_match"
         return "C_single_source"
@@ -133,9 +137,15 @@ def main() -> None:
     inv["basket_capability"] = inv.use_class.map(basket)
 
     # Trading evidence.
-    inv["website_status"], inv["website_confirms_name"] = zip(*[
-        check_website(w, n) for w, n in zip(inv.website.fillna(""), inv.name.fillna(""))
-    ])
+    if args.website_evidence:
+        evidence = pd.read_csv(args.website_evidence)[
+            ["record_id", "website", "website_status", "website_confirms_name"]]
+        inv = inv.merge(evidence, on=["record_id", "website"], how="left", validate="one_to_one")
+        inv["website_confirms_name"] = inv.website_confirms_name.eq(True)
+    else:
+        inv["website_status"], inv["website_confirms_name"] = zip(*[
+            check_website(w, n) for w, n in zip(inv.website.fillna(""), inv.name.fillna(""))
+        ])
     inv["has_phone"] = inv.phone.fillna("").astype(str).str.len() > 5
     inv["has_hours"] = inv.opening_hours.fillna("").astype(str).str.len() > 3
     inv["overture_open"] = inv.operating_status.fillna("").str.lower().eq("open")
@@ -153,14 +163,13 @@ def main() -> None:
         a, _ = building_area_for(Point(r.lon, r.lat), bdata.get("elements", []))
         areas.append(a)
     inv["footprint_m2"] = areas
-    inv["floor_area_est_m2"] = inv.footprint_m2  # single-storey assumption
     inv["footprint_likely_centre"] = inv.footprint_m2.fillna(0) > 5000
 
     out = inv[[
         "record_id", "name", "use_class", "basket_capability", "classification_confidence",
         "suburb", "address", "sources", "website", "website_status",
         "website_confirms_name", "phone", "opening_hours", "operating_status",
-        "footprint_m2", "floor_area_est_m2", "footprint_likely_centre", "trading_evidence",
+        "footprint_m2", "footprint_likely_centre", "trading_evidence",
         "identity_status", "correction_note", "lat", "lon",
     ]].sort_values(["suburb", "use_class", "name"])
     out.to_csv(os.path.join(OUT, "amenity_validation.csv"), index=False)
@@ -176,7 +185,7 @@ def main() -> None:
             "overture_open": int(inv.overture_open.sum()),
             "none": int((inv.trading_evidence == "").sum()),
         },
-        "floor_area_coverage": {
+        "building_footprint_coverage": {
             "with_footprint": int(inv.footprint_m2.notna().sum()),
             "of": int(len(inv)),
             "median_m2_all": float(inv.footprint_m2.median()) if inv.footprint_m2.notna().any() else None,
@@ -186,10 +195,11 @@ def main() -> None:
                 inv.loc[inv.use_class == "standalone_convenience", "footprint_m2"].median()
             ),
         },
+        "reused_frozen_website_checks": bool(args.website_evidence),
         "validated_at_utc": datetime.now(timezone.utc).isoformat(),
         "limitations": [
             "Website reachability is evidence of a web presence, not current trading.",
-            "Footprints are OSM building polygons; floor area assumes single storey.",
+            "Footprints are OSM building polygons, not leasable floor area.",
             "Basket capability is a format class, not a store-by-store stock audit.",
             "No field visit and no Council food-premises register were available.",
         ],

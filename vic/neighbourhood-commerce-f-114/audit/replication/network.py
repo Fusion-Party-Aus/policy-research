@@ -1,4 +1,5 @@
 """Independent sparse routing with the archived walk topology and POI inventory."""
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -25,6 +26,11 @@ def coverage(distances, frame, limit=800):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--outputs', type=Path, default=OUT)
+    parser.add_argument('--suffix', default='')
+    args = parser.parse_args()
+    outputs = args.outputs
     graph = ox.load_graphml(RAW / 'walk_graph_all.graphml')
     nodes = list(graph.nodes)
     index = {node: i for i, node in enumerate(nodes)}
@@ -35,6 +41,7 @@ def main():
     edges = {}
     unrestricted = {}
     road_neighbours = {}
+    legacy_road_nodes = set()
     restrictions = Counter()
     for src, dst, tags in graph.edges(data=True):
         key = (index[src], index[dst])
@@ -50,6 +57,8 @@ def main():
         highway = tags.get('highway', [])
         if isinstance(highway, str):
             highway = [highway]
+        if highway and highway[0] in ROAD_TYPES:
+            legacy_road_nodes.add(src)
         if ROAD_TYPES.intersection(highway):
             road_neighbours.setdefault(src, set()).add(dst)
             road_neighbours.setdefault(dst, set()).add(src)
@@ -62,13 +71,13 @@ def main():
     row, col = zip(*unrestricted)
     conservative = csr_matrix((list(unrestricted.values()), (col, row)), shape=adj.shape)
 
-    addresses = pd.read_csv(OUT / 'address_access.csv')
+    addresses = pd.read_csv(outputs / 'address_access.csv')
     snap, address_nodes = tree.query(np.column_stack(project(addresses.lon, addresses.lat)))
     archived_nodes = addresses.node.map(index).to_numpy()
     if not np.array_equal(address_nodes, archived_nodes) or not np.allclose(snap, addresses.snap_m):
         raise ValueError('Independent address snapping differs from archived snapping')
 
-    inventory = pd.read_csv(OUT / 'amenity_inventory_corrected.csv')
+    inventory = pd.read_csv(outputs / 'amenity_inventory_corrected.csv')
     inventory = inventory[inventory.lat.notna() & (inventory.primary_eligible |
                           inventory.access_alternative)].reset_index(drop=True)
     destinations = inventory[inventory.use_class.isin(['supermarket', 'standalone_convenience'])].copy()
@@ -125,14 +134,14 @@ def main():
             **{'convenience_' + era: value for era, value in coverage(
                 distances[keep & standalone].min(axis=0), addresses).items()},
         })
-    pd.DataFrame(leave_one_out).to_csv(Path(__file__).with_name('retailer-removal.csv'), index=False)
+    pd.DataFrame(leave_one_out).to_csv(Path(__file__).with_name(f'retailer-removal{args.suffix}.csv'), index=False)
 
     strat_mask = addresses.suburb.eq('STRATHTULLOH').to_numpy()
     strat = addresses[strat_mask]
     weights = strat.wB.to_numpy()
     before = base[strat_mask]
     total = weights.sum()
-    selected = int(json.loads((OUT / 'hypothetical_summary.json').read_text())['best_candidate']['node'])
+    selected = int(json.loads((outputs / 'hypothetical_summary.json').read_text())['best_candidate']['node'])
 
     def score(node, entrance, routing=reverse, baseline=before):
         all_distances = dijkstra(routing, indices=index[node], limit=800)[address_nodes] + snap + entrance
@@ -164,11 +173,24 @@ def main():
         solutions.append(dict(node=node, longitude=coordinates[index[node], 0],
                               latitude=coordinates[index[node], 1], **metrics))
     pd.DataFrame(solutions).sort_values(['additional', 'node'], ascending=[False, True]).to_csv(
-        Path(__file__).with_name('intersections.csv'), index=False)
+        Path(__file__).with_name(f'intersections{args.suffix}.csv'), index=False)
+    _, cut_y = project(144.6, float(strat.lat.median()))
+    legacy_eligible = [node for node in legacy_road_nodes if graph.degree(node) >= 3
+                       and inside.iloc[index[node]] and xy[index[node], 1] < cut_y
+                       and shop_distance[index[node]] >= 500]
+    legacy_scores = [(node, score(node, 30)) for node in sorted(legacy_eligible)]
+    archive_shortlist = pd.read_csv(outputs / 'hypothetical_strathtulloh.csv').node
+    shortest = {str(t): max(legacy_scores, key=lambda item: item[1][str(t)]['additional'])
+                for t in (400, 800)}
     checks['candidate'] = dict(node=selected, mapped_road_neighbours=len(road_neighbours.get(selected, ())),
                                results={entrance: score(selected, entrance) for entrance in (0, 30, 100)},
                                excluding_access_no_or_private=score(
                                    selected, 30, conservative, restricted.min(axis=0)[strat_mask]),
+                               original_eligibility_nodes_tested=len(legacy_eligible),
+                               maximum_original_eligibility={
+                                   key: dict(node=node, in_original_shortlist=bool(archive_shortlist.eq(node).any()),
+                                             **scores[key])
+                                   for key, (node, scores) in shortest.items()},
                                all_suburb_intersections_tested=len(candidates),
                                best_800m_under_alternative_rule=max(solutions, key=lambda row: row['additional']))
     print(json.dumps(checks, indent=2))

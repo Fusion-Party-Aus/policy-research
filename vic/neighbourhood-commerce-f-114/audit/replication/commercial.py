@@ -35,14 +35,20 @@ def grid(households, full_roster):
 
 
 def main():
-    network = json.loads(Path(__file__).with_name('network.json').read_text())
+    network = json.loads(Path(__file__).with_name('network-audited.json').read_text())
     households = network['candidate']['results']['30']['800']['store_population'] / 2.5
     fixed = 80 * 380 + 28_000 + 80 * 85 + (12 * 7 * 1.1 / 38) * 78_000
     establishment = (80 * 1600 + 60_000 + 25_000) * 1.15
     cash, economic = break_even(.30, fixed, establishment, .12)
     revenue = 180 * 11 * 360
     sales_from_local = households * 1800 * .25
+    local_census_size = 3.2
+    local_size_households = households * 2.5 / local_census_size
     result = dict(candidate_household_equivalents=households,
+                  local_2021_household_size_sensitivity=dict(
+                      household_size=local_census_size,
+                      candidate_household_equivalents=local_size_households,
+                      full_roster_grid=grid(local_size_households, True)),
                   full_roster_grid=grid(households, True),
                   unfilled_roster_grid=grid(households, False),
                   base_example=dict(scenario_revenue=revenue, fixed_opex=fixed,

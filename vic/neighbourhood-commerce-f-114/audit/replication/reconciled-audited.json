@@ -1,0 +1,109 @@
+{
+  "cohorts": {
+    "contemporary": {
+      "A": {
+        "population": 24825.220226895726,
+        "grocery_core": 0.16489776556673752,
+        "supermarket": 0.16489776556673752,
+        "standalone_convenience": 1.2484597118709256e-05,
+        "distributed_grocery": 1.2484597118709256e-05,
+        "grocery_incl_petrol": 0.16494066857709994
+      },
+      "B": {
+        "population": 31480.980253429643,
+        "grocery_core": 0.18747977091463666,
+        "supermarket": 0.18747977091463666,
+        "standalone_convenience": 0.0001815868780558275,
+        "distributed_grocery": 0.0001815868780558275,
+        "grocery_incl_petrol": 0.18810822202279395
+      },
+      "C": {
+        "population": 28362.60130894847,
+        "grocery_core": 0.17748318054160736,
+        "supermarket": 0.17748318054160736,
+        "standalone_convenience": 0.00010635879568786008,
+        "distributed_grocery": 0.00010635879568786008,
+        "grocery_incl_petrol": 0.17785111108245252
+      },
+      "D": {
+        "population": 30654.382136362005,
+        "grocery_core": 0.1908533496350962,
+        "supermarket": 0.1908533496350962,
+        "standalone_convenience": 0.00014527894745042352,
+        "distributed_grocery": 0.00014527894745042352,
+        "grocery_incl_petrol": 0.19137106589811365
+      },
+      "E": {
+        "population": 32145.453700624214,
+        "grocery_core": 0.18617033634030858,
+        "supermarket": 0.18617033634030858,
+        "standalone_convenience": 0.00020427738808626413,
+        "distributed_grocery": 0.00020427738808626413,
+        "grocery_incl_petrol": 0.1868691013514684
+      }
+    },
+    "established": {
+      "A": {
+        "population": 44285.59734223164,
+        "grocery_core": 0.35775427009531363,
+        "supermarket": 0.16793494879618834,
+        "standalone_convenience": 0.23933847566629812,
+        "distributed_grocery": 0.17502079955351021,
+        "grocery_incl_petrol": 0.37817888531188903
+      },
+      "B": {
+        "population": 42468.59928365138,
+        "grocery_core": 0.37942701492141356,
+        "supermarket": 0.175427299088841,
+        "standalone_convenience": 0.2611025042826408,
+        "distributed_grocery": 0.18879720403420253,
+        "grocery_incl_petrol": 0.40076296324925087
+      },
+      "C": {
+        "population": 43672.26183311541,
+        "grocery_core": 0.36834315391259026,
+        "supermarket": 0.1715691965191799,
+        "standalone_convenience": 0.24993146167457247,
+        "distributed_grocery": 0.18183392672907156,
+        "grocery_incl_petrol": 0.38920690676481456
+      },
+      "D": {
+        "population": 43086.43280646311,
+        "grocery_core": 0.3834557925056446,
+        "supermarket": 0.17787280392590937,
+        "standalone_convenience": 0.2624938722641439,
+        "distributed_grocery": 0.19104958929786647,
+        "grocery_incl_petrol": 0.4052494549591958
+      },
+      "E": {
+        "population": 41933.97159771352,
+        "grocery_core": 0.3758233569875397,
+        "supermarket": 0.17333710193830815,
+        "standalone_convenience": 0.2597654507974193,
+        "distributed_grocery": 0.18671512874289736,
+        "grocery_incl_petrol": 0.39674859660863804
+      }
+    }
+  },
+  "hypothetical": {
+    "400": {
+      "before": 0.006763787721123829,
+      "after": 0.08168574401664931,
+      "additional": 653.784355179704,
+      "after_population": 712.806553911205
+    },
+    "800": {
+      "before": 0.07518210197710717,
+      "after": 0.40660770031217475,
+      "additional": 2892.0877378435516,
+      "after_population": 3548.1421775898516
+    }
+  },
+  "after_union_households": 1419.2568710359405,
+  "proposed_household_equivalents": 1156.8350951374207,
+  "scenario_counts": {
+    "cash": 15,
+    "economic": 4,
+    "total": 375
+  }
+}

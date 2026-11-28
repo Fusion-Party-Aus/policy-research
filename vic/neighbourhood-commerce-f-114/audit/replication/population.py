@@ -98,6 +98,18 @@ def main():
                             core=float(rows.wB[reached[rows.index]].sum() / rows.wB.sum()),
                             convenience=float(rows.wB[convenient[rows.index]].sum() / rows.wB.sum()))
                 for group, rows in selected.groupby(group_name)}
+    within_sa1_date_sensitivity = {}
+    for name, multiplier in [('D', .5), ('E', 1.5)]:
+        own_weight = np.where(selected.recent, multiplier, 1)
+        sa1_weight = selected.sa1.map(
+            subset.addresses + (multiplier - 1) * subset.recent)
+        address_weight = selected.sa1.map(subset['mass_' + name]) * own_weight / sa1_weight
+        within_sa1_date_sensitivity[name] = {
+            era: float(address_weight[rows.index][reached[rows.index]].sum()
+                       / address_weight[rows.index].sum())
+            for era, rows in selected.groupby('era')
+        }
+
     sa2 = subset.groupby('sa2').agg(erp2025=('erp2025', 'first'), retained_sa1s=('census', 'size'),
                                   **{label: ('mass_' + label, 'sum') for label in 'ABCDE'})
     sa2['all_sa1s'] = sa1.groupby('sa2').size()
@@ -106,6 +118,7 @@ def main():
     checks = dict(weights_match=weights_match, study_address_matches=len(selected),
                   study_population={m: float(selected['w' + m].sum()) for m in 'ABCDE'},
                   cohort_by_address_record_date=comparisons('date_cohort'),
+                  within_sa1_date_sensitivity=within_sa1_date_sensitivity,
                   cohort_by_point_geography=comparisons('point_cohort'),
                   inconsistent_locality_rows=int((selected.study_locality !=
                                                   selected.sa1.map(subset.study_locality)).sum()),

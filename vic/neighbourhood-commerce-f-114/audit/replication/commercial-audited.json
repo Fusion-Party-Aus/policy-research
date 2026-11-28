@@ -1,0 +1,34 @@
+{
+  "candidate_household_equivalents": 1156.8350951374207,
+  "local_2021_household_size_sensitivity": {
+    "household_size": 3.2,
+    "candidate_household_equivalents": 903.7774180761098,
+    "full_roster_grid": {
+      "cash": 0,
+      "economic": 0,
+      "total": 375
+    }
+  },
+  "full_roster_grid": {
+    "cash": 15,
+    "economic": 4,
+    "total": 375
+  },
+  "unfilled_roster_grid": {
+    "cash": 51,
+    "economic": 23,
+    "total": 375
+  },
+  "base_example": {
+    "scenario_revenue": 712800,
+    "fixed_opex": 254863.15789473685,
+    "establishment_capital": 244949.99999999997,
+    "cash_break_even_revenue": 926775.119617225,
+    "economic_break_even_revenue": 1060913.0499940056,
+    "local_revenue_at_assumed_capture": 520575.7928118393,
+    "cash_shortfall_revenue": 406199.3268053857,
+    "economic_shortfall_revenue": 540337.2571821662,
+    "cash_transactions_per_day": 234.03412111546086,
+    "economic_transactions_per_day": 267.9073358570721
+  }
+}

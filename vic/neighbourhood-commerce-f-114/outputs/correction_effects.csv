@@ -12,3 +12,7 @@ measure,before,after,note
 "Strathtulloh intervention after, 400 m",8.7%,8.2%,Corrected baseline and public-road candidate
 "Additional residents, 400 m",581,654,Corrected baseline and public-road candidate
 Strathtulloh catchment proxy,"~1,610 households","~1,434 households",Corrected 41.1% after-coverage at 2.5 persons per household
+"Contemporary core grocery, 800 m (independent audit)",23.1%,18.7%,Unsupported walk-in point at a dwelling excluded
+"Strathtulloh core grocery, 800 m (independent audit)",7.9%,7.5%,Same unsupported destination excluded
+"Strathtulloh after access, 800 m (independent audit)",41.1%,40.7%,Same illustrative node and gain with a lower baseline
+"Proposed shop walking reach, household equivalents","1,434 for any grocery shop","1,157 for proposed shop",Same 2.5 people assumption; narrower relevant numerator

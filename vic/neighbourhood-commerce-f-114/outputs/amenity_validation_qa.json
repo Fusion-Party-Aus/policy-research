@@ -1,35 +1,37 @@
 {
-  "n_grocery_records": 99,
+  "n_grocery_records": 97,
   "classification_confidence": {
-    "B_brand_match": 70,
+    "C_single_source": 45,
+    "B_brand_match": 23,
     "A_two_sources": 18,
     "B_osm_only": 11
   },
   "basket_capability": {
     "single_category": 40,
-    "full": 26,
     "limited": 26,
+    "full": 24,
     "partial": 7
   },
   "trading_evidence_counts": {
     "website_confirms_name": 31,
-    "phone": 71,
+    "phone": 70,
     "opening_hours": 3,
     "overture_open": 8,
-    "none": 26
+    "none": 25
   },
-  "floor_area_coverage": {
-    "with_footprint": 99,
-    "of": 99,
+  "building_footprint_coverage": {
+    "with_footprint": 97,
+    "of": 97,
     "median_m2_all": 750.8482246200512,
     "likely_shopping_centre_footprints": 17,
     "standalone_convenience_n": 7,
     "standalone_convenience_median_m2": 750.8482246200512
   },
-  "validated_at_utc": "2026-11-28T03:18:46.178104+00:00",
+  "reused_frozen_website_checks": true,
+  "validated_at_utc": "2026-11-28T04:21:17.996449+00:00",
   "limitations": [
     "Website reachability is evidence of a web presence, not current trading.",
-    "Footprints are OSM building polygons; floor area assumes single storey.",
+    "Footprints are OSM building polygons, not leasable floor area.",
     "Basket capability is a format class, not a store-by-store stock audit.",
     "No field visit and no Council food-premises register were available."
   ]

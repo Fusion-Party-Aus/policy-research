@@ -3,7 +3,7 @@
 
 The central methodological problem is that 2021 Census SA1 populations are a
 poor denominator for 2025/26 growth-area accessibility. This script therefore
-computes three allocations and reports all three side by side:
+computes five allocations and reports them side by side:
 
 A. Census-growth: 2021 SA1 population x (SA2 ERP 2025 / SA2 ERP 2021).
    New SA1s with zero 2021 population stay at zero.
@@ -11,6 +11,7 @@ B. Dwelling-share: SA2 ERP 2025 allocated across SA1s in proportion to approved
    address points (a dwelling proxy).
 C. Blend: 50% of the SA2 ERP 2025 allocated on 2021 population shares and 50%
    on dwelling shares.
+D/E. Weight recent records at 0.5 or 1.5 in the between-SA1 allocation.
 
 Addresses in commercial/industrial zones are excluded from the dwelling proxy.
 Results are population-weighted shares within 200/400/800/1,000/1,600 m.
@@ -210,14 +211,12 @@ def main() -> None:
     w["component"] = [comp_id.get(n, -1) for n in nodes]
 
     rows = []
-    for m in ("A", "B", "C"):
-        for k, dd in dist.items():
-            w[f"d_{k}"] = [dd.get(n, np.inf) + s for n, s in zip(w.node, w.snap_m)]
+    for k, dd in dist.items():
+        w[f"d_{k}"] = [dd.get(n, np.inf) + s for n, s in zip(w.node, w.snap_m)]
 
     for (suburb, era), grp in w.groupby(["suburb", "era"]):
         row = {"suburb": suburb, "era": era,
-               "dwellings": int(grp.dwellings.iloc[0]),
-               "n_addresses": len(grp),
+                  "n_addresses": len(grp),
                "share_off_network_150m": float((grp.snap_m > 150).mean()),
                "share_non_largest_component": float((grp.component != 0).mean())}
         for m in ("A", "B", "C", "D", "E"):
@@ -232,10 +231,6 @@ def main() -> None:
         rows.append(row)
     area = pd.DataFrame(rows)
     area.to_csv(os.path.join(OUT, "access_by_suburb.csv"), index=False)
-    w["d_distributed_grocery"] = [dist["distributed_grocery"].get(n, np.inf) + s
-                                  for n, s in zip(w.node, w.snap_m)]
-    w["d_grocery_incl_petrol"] = [dist["grocery_incl_petrol"].get(n, np.inf) + s
-                                  for n, s in zip(w.node, w.snap_m)]
 
     def access_band(d: float, snap_m: float, component: int) -> str:
         if snap_m > 150 or component != 0 or not np.isfinite(d):
