@@ -90,7 +90,7 @@
 
 **Requested:** Authorisation for a half-day field visit to Strathtulloh, Cobblebank, Weir Views and Melton West to:
 
-- confirm the trading status and format of the 109 grocery records in the validation table;
+- confirm the trading status and format of the 102 grocery records in the validation table;
 - measure or estimate the floor area of the standalone convenience stores;
 - observe pedestrian crossings, footpath continuity and barriers on the routes the model treats as walkable.
 

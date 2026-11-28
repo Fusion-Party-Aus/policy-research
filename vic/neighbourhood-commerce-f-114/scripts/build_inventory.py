@@ -16,6 +16,7 @@ Usage: python scripts/build_inventory.py
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -86,27 +87,64 @@ def jaccard(a: str, b: str) -> float:
     return len(ta & tb) / len(ta | tb)
 
 
+SUPERMARKET_TOKENS = {
+    "coles", "woolworths", "woolworth", "aldi", "iga", "foodworks", "foodland",
+    "costco", "drakes", "spar",
+}
+NON_FOOD_CATEGORIES = {
+    "parking", "parking_lot", "passport_and_visa_service", "financial_service",
+    "trusts", "lake", "playground", "fire_station", "child_care_and_day_care",
+    "contractor", "smoke_and_vape_store", "pub", "bar", "driving_school",
+    "real_estate_agency", "insurance_agency", "bank", "atm", "travel_agency",
+    "physiotherapist", "doctor", "dentist", "veterinarian", "school",
+}
+FUEL_TOKENS = {
+    "bp", "shell", "caltex", "ampol", "mobil", "united", "liberty", "otr",
+    "reddy", "foodary", "apco", "speedway", "metro", "pearl", "eg",
+}
+
+
 def classify(name: str, category: str, near_fuel: bool, shop_tag: str = "") -> str:
+    """Classify a place using name tokens and source category.
+
+    Substring matching is deliberately avoided: "Niavigate" is not an IGA and
+    "Spartansuppz" is not a SPAR. Token matching plus source category prevents
+    those false positives. Petrol-associated convenience retail is identified
+    from a fuel brand/name or a fuel category before supermarket/convenience
+    rules, but a supermarket next to a service station is not reclassified as
+    fuel retail.
+    """
     n, cat = norm(name), (category or "").lower()
-    if "express" in n and any(b in n for b in ("coles", "woolworths")):
+    toks = set(n.split())
+
+    fuel_name = bool(toks & FUEL_TOKENS)
+    fuel_name = fuel_name or "7 eleven" in n or "7-eleven" in n
+    fuel_name = fuel_name or (
+        "express" in n and bool(toks & {"coles", "woolworths", "shell"})
+    )
+    if cat in FUEL_OVERTURE or fuel_name:
+        if cat in CAFE_OVERTURE or cat in {"restaurant", "fast_food_restaurant", "pub"}:
+            return "cafe_takeaway"
         return "petrol_convenience"
-    grocery_words = ("supermarket", "grocer", "grocery", "fruit", "veg", "bakery",
-                     "butcher", "deli", "milk bar", "convenience", "foodworks", "iga")
-    if (near_fuel or any(b == n or b in n for b in FUEL_BRANDS)) and not any(
-        w in n for w in grocery_words
-    ):
-        return "petrol_convenience"
-    if cat in FUEL_OVERTURE:
-        return "petrol_convenience"
+
+    # Non-food/service categories are not grocery shops unless the name is
+    # explicit. This removes parking lots, migration agents, lakes and so on.
+    explicit_grocery = bool(toks & {"supermarket", "grocer", "grocery"}) or any(
+        k in n for k in ("milk bar", "general store", "corner store", "foodworks")
+    )
+    if cat in NON_FOOD_CATEGORIES and not explicit_grocery:
+        return "other_service" if cat in SERVICE_OVERTURE else "other"
+
+    if toks & SUPERMARKET_TOKENS or "supa iga" in n or "friendly grocer" in n:
+        return "supermarket"
     if any(k in n for k in ("convenience", "milk bar", "general store", "corner store", "variety")):
         return "standalone_convenience"
-    if any(b in n for b in SUPERMARKET_BRANDS) or "supermarket" in n or "supa" in n:
-        return "supermarket"
-    if cat == "supermarket":
-        return "supermarket"
-    if cat == "grocery_store":
+    if cat == "supermarket" or cat == "grocery_store":
         return "supermarket"
     if cat == "convenience_store" or shop_tag == "convenience":
+        # A generic convenience shop at a service station is fuel-associated.
+        if near_fuel and not (toks & {"supermarket", "grocer", "grocery"}):
+            return "petrol_convenience"
         return "standalone_convenience"
     if cat in {"delicatessen", "butcher_shop", "bakery", "greengrocer", "health_food_store",
                "specialty_foods_store", "international_grocery_store", "organic_grocery_store",
@@ -280,6 +318,14 @@ def main() -> None:
     inv = pd.DataFrame(rows)
     inv["era"] = inv.suburb.map({k: v[1] for k, v in STUDY_SUBURBS.items()})
     inv["in_study"] = inv.suburb != ""
+
+    # Stable, human-checkable identifier for corrections and figure joins.
+    inv["record_id"] = [
+        hashlib.sha1(
+            f"{norm(r['name'])}|{r['lat']:.5f}|{r['lon']:.5f}|{r['sources']}".encode()
+        ).hexdigest()[:12]
+        for _, r in inv.iterrows()
+    ]
 
     # Completeness: Overture reference in the study suburbs.
     ref = inv[inv.in_study & inv.in_overture & inv.category_raw.isin(GROCERY_OVERTURE | FUEL_OVERTURE)]

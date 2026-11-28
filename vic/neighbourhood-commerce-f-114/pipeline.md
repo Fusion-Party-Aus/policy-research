@@ -9,12 +9,16 @@
 python scripts/fetch_osm.py          # OSM POIs + pedestrian graph
 python scripts/fetch_addresses.py    # Vicmap address points (paged WFS)
 python scripts/build_inventory.py    # union + dedupe + completeness
+python scripts/apply_corrections.py  # documented classification and duplicate corrections
 python scripts/build_access.py      # population allocation + network catchments
 python scripts/validate_amenities.py # trading/format/floor-area evidence
 python scripts/hypothetical.py      # before/after placement in Strathtulloh
 python scripts/feasibility.py       # commercial scenarios + sensitivity grid
+python scripts/catchment_sensitivity.py # reconcile catchment proxy with corrected access
 python scripts/test_feasibility.py  # 23 financial reconciliation tests
 python scripts/validate_outputs.py  # cross-output validation
+python scripts/fetch_vicmap_transport.py # rail and station layers for Figure 1
+python scripts/build_visualisations.py # figures, map layers and chart data
 ```
 
 `fetch_osm.py` retries with exponential backoff because the public Overpass endpoint is frequently at capacity. If the graph download fails, retry; OSMnx caches the response under `data/raw/osmnx_cache/`.
@@ -59,7 +63,7 @@ Addresses in commercial/industrial/public-use zones are excluded from the dwelli
 
 ### 3.4 Network
 
-The graph retains all components (`retain_all=True`). Distances are network shortest paths in metres, plus the address snap distance and the amenity snap distance. The hypothetical placement adds a 30 m entrance offset. Disconnected addresses receive infinity and are counted in the off-network share.
+The graph retains all components (`retain_all=True`). Distances are network shortest paths in metres, plus the address snap distance and the amenity snap distance. The hypothetical placement uses the same address snap plus a 30 m entrance offset, so baseline and intervention are measured on the same footing. Disconnected addresses receive infinity and are counted in the off-network share.
 
 ### 3.5 Activity centres in UGZ
 
@@ -67,33 +71,38 @@ Vicmap records the parent UGZ polygon, not the applied commercial zone, so the "
 
 ### 3.6 Distributed shops
 
-"Distributed" is restricted to standalone convenience stores outside mapped commercial land. Supermarkets are excluded because UGZ precincts do not carry separate commercial zone polygons, which would otherwise misclassify a precinct supermarket as distributed.
+"Distributed" is restricted to standalone convenience stores outside mapped commercial land. It is a subset of the broader **standalone convenience** class, which also includes convenience shops inside commercial centres. Supermarkets are excluded from the distributed class because UGZ precincts do not carry separate commercial zone polygons, which would otherwise misclassify a precinct supermarket as distributed. The 18.9% established-area figure refers to the distributed subset, not to all standalone convenience shops (26.1%).
 
 ## 4. Outputs
 
 | File | Contents |
 | --- | --- |
-| `outputs/amenity_inventory.csv` | Deduplicated union inventory with source flags, use class, suburb, coordinates |
+| `outputs/amenity_inventory.csv` | Raw deduplicated union inventory with source flags, use class, suburb, coordinates |
+| `outputs/amenity_inventory_corrected.csv` | Corrected inventory with `primary_eligible`, `access_alternative` and correction notes |
+| `outputs/correction_log.csv` | Audit log of every correction and its effect |
 | `outputs/osm_completeness.csv` | OSM recall against the Overture reference by suburb and era |
 | `outputs/inventory_qa.json` | Counts, timestamps, recall, named field checks, caveats |
 | `outputs/amenity_validation.csv` | Classification confidence, basket capability, website/phone/hours evidence, footprint |
 | `outputs/amenity_validation_qa.json` | Validation summary and coverage |
 | `outputs/access_by_suburb.csv` | Population-weighted shares at 200/400/800/1,000/1,600 m for five population methods and six amenity classes |
-| `outputs/address_access.csv` | Address-level weights and distances (method B) |
+| `outputs/address_access.csv` | Address-level weights, distances and walking-distance bands (method B) |
 | `outputs/area_profile.csv` | Address counts, post-2016/post-2021 address shares, zone mix |
 | `outputs/hypothetical_strathtulloh.csv` | Before/after access for 12 candidate road nodes |
+| `outputs/hypothetical_address_access.csv` | Address-level before/after distances for the selected candidate |
 | `outputs/hypothetical_summary.json` | Best candidate and caveat |
 | `outputs/feasibility_scenarios.csv` | 30 scenarios (5 formats × 2 tenures × 3 turnover cases), with scenario, cash and economic household requirements |
 | `outputs/feasibility_sensitivity.csv` | 375 scenarios for the 80 m² leased store across capture, spend, margin and establishment cost |
 | `outputs/feasibility_coverage.csv` | Coverage-consistent 80 m² leased scenario |
 | `outputs/feasibility_tests.json` | 23 automated reconciliation checks |
+| `outputs/feasibility_catchment.json` | Corrected catchment proxy and scenario viability shares |
 | `outputs/qa_access.json` | Population totals, zero-2021 test, snap and component diagnostics |
+| `outputs/visualisations/` | Publication/web/mobile figures, vector masters, GeoJSON layers, chart data, manifest and QA |
 
 ## 5. Validation and known limitations
 
 - **Population:** address points are a dwelling proxy; they include some non-residential properties and do not capture household size variation. ERP is allocated uniformly within SA2s.
-- **Amenity:** Overture is an independent commercial dataset, not ground truth. 28 of 109 grocery records have no evidence beyond a directory listing. Trading status is not field-verified.
-- **Floor area:** OSM building footprints are not leasable floor area; 18 are shopping-centre shells. The standalone convenience median (519 m²) exceeds the statutory 240 m² and should not be read as floor area.
+- **Amenity:** Overture is an independent commercial dataset, not ground truth. 26 of 102 grocery records have no evidence beyond a directory listing. Trading status is not field-verified.
+- **Floor area:** OSM building footprints are not leasable floor area; 17 are shopping-centre shells. The standalone convenience median (751 m²) exceeds the statutory 240 m² and should not be read as floor area.
 - **Network:** OSM pedestrian coverage, crossing controls, footpath existence, gradients and traffic exposure are not verified. Distances are lower bounds on effort.
 - **Activity centres:** invalid in UGZ areas, as above.
 - **Permits and covenants:** not obtained. See `information-requests.md`.
@@ -104,6 +113,8 @@ Vicmap records the parent UGZ polygon, not the applied commercial zone, so the "
 2. Does the union inventory contain more records than the OSM-only inventory in every study suburb? (Yes.)
 3. Do the five population methods sum to plausible totals? (A 69,111; B 73,950; C 72,035; D 73,741; E 74,079.)
 4. Does the zero-2021 SA1 test show any material population? (One SA1, 232 dwellings, 0.7% of method-B population.)
-5. Are the disconnected components retained? (369 components; 1.6% of addresses outside the largest.)
+5. Are the disconnected components retained? (369 components; 0.6% of addresses outside the largest.)
 6. Does the hypothetical placement improve access monotonically with proximity? (Yes; top 12 candidates shown.)
 7. Do the feasibility scenarios reproduce? (`python scripts/feasibility.py`.)
+8. Does `outputs/correction_log.csv` account for every excluded, merged or reclassified record?
+9. Do the visualisation figures reconcile to `outputs/access_by_suburb.csv` and `outputs/hypothetical_summary.json`?

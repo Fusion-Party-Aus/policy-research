@@ -148,9 +148,11 @@ def main() -> None:
     for m in ("A", "B", "C", "D", "E"):
         w[f"w{m}"] = w[f"pop{m}"] / w.dwellings.replace(0, np.nan)
 
-    # Amenities.
-    inv = pd.read_csv(os.path.join(OUT, "amenity_inventory.csv"))
-    inv = inv[inv.lat.notna()].copy()  # retain cross-boundary amenities
+    # Amenities. The corrected inventory is the analysis input; records that
+    # were excluded or merged by the documented correction pass are not used.
+    inv = pd.read_csv(os.path.join(OUT, "amenity_inventory_corrected.csv"))
+    inv = inv[(inv.lat.notna()) &
+              ((inv.primary_eligible == True) | (inv.access_alternative == True))].copy()  # noqa: E712
     inv_g = gpd.GeoDataFrame(inv, geometry=gpd.points_from_xy(inv.lon, inv.lat), crs=4326)
     commercial = zones[zones.zone_code.isin(COMMERCIAL)].geometry.union_all()
     inv_g["in_commercial"] = inv_g.geometry.within(commercial)
@@ -230,10 +232,32 @@ def main() -> None:
         rows.append(row)
     area = pd.DataFrame(rows)
     area.to_csv(os.path.join(OUT, "access_by_suburb.csv"), index=False)
-    w[["lon", "lat", "suburb", "era", "wB", "node", "snap_m",
-       "d_grocery_core", "d_supermarket", "d_standalone_convenience"]].to_csv(
-        os.path.join(OUT, "address_access.csv"), index=False
-    )
+    w["d_distributed_grocery"] = [dist["distributed_grocery"].get(n, np.inf) + s
+                                  for n, s in zip(w.node, w.snap_m)]
+    w["d_grocery_incl_petrol"] = [dist["grocery_incl_petrol"].get(n, np.inf) + s
+                                  for n, s in zip(w.node, w.snap_m)]
+
+    def access_band(d: float, snap_m: float, component: int) -> str:
+        if snap_m > 150 or component != 0 or not np.isfinite(d):
+            return "unresolved_network"
+        if d <= 400:
+            return "within_400m"
+        if d <= 800:
+            return "400_800m"
+        if d <= 1600:
+            return "800_1600m"
+        return "beyond_1600m"
+
+    w["band_core"] = [
+        access_band(d, s, c) for d, s, c in zip(w.d_grocery_core, w.snap_m, w.component)
+    ]
+    w["band_distributed"] = [
+        access_band(d, s, c) for d, s, c in zip(w.d_distributed_grocery, w.snap_m, w.component)
+    ]
+    w[["lon", "lat", "suburb", "era", "wA", "wB", "wC", "wD", "wE", "node", "snap_m",
+       "component", "d_grocery_core", "d_supermarket", "d_standalone_convenience",
+       "d_distributed_grocery", "d_grocery_incl_petrol", "band_core", "band_distributed"]
+      ].to_csv(os.path.join(OUT, "address_access.csv"), index=False)
 
     # Explicit test: SA1s with zero 2021 population but dwellings in 2025.
     zero21 = study[study.pop2021 == 0]

@@ -33,6 +33,8 @@ Retrieval date for all web sources is **27 November 2026** unless stated. "Read 
 | D5 | ABS ASGS 2021 Suburbs and Localities boundaries, GDA2020 | ABS | 2021 | Study SALs | `https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SAL_2021_AUST_GDA2020_SHP.zip` | CC BY 4.0 |
 | D6 | ABS Regional Population 2024–25, Table 1 (SA2 ERP 2001–2025) | ABS | 30 June 2025; released 31 Mar 2026 | SA2 ERP 2021 and 2025 | `https://www.abs.gov.au/statistics/people/population/regional-population/2024-25/32180DS0003_2001-25.xlsx` | CC BY 4.0. ERP is for the whole SA2; allocation within SA2 assumes uniform household size |
 | D7 | Melton LGA boundary | Vicmap / open-data WFS | Gazettal S370 2026 | One polygon | `https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=open-data-platform:lga_polygon` | CC BY 4.0 |
+| D8 | Vicmap Transport — Railway (`tr_rail`) | DTP / Vicmap | Current at retrieval | 193 features in bbox | `https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=open-data-platform:tr_rail` | CC BY 4.0. Used for Figure 1 railway lines |
+| D9 | Vicmap Transport — Railway Station (`vmlite_tr_rail_station`) | DTP / Vicmap | Current at retrieval | 8 stations in bbox | `https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=open-data-platform:vmlite_tr_rail_station` | CC BY 4.0. Cobblebank is absent from this extract; added from OSM node 5219137783 |
 
 ## 3. Amenity data
 
@@ -42,6 +44,7 @@ Retrieval date for all web sources is **27 November 2026** unless stated. "Read 
 | A2 | Overture Maps Places, release 2026-11-18.0 | Overture Maps Foundation | Release 2026-11-18.0; retrieved 27 Nov 2026 | 11,167 places in bbox; 1,034 relevant after filtering | `s3://overturemaps-us-west-2/release/2026-11-18.0/theme=places/type=place/*.parquet` | CDLA Permissive 2.0. Independent commercial dataset, not ground truth; operating status mostly null |
 | A3 | Brookfield Convenience & Takeaway; Wilson Cafe | Client field observation via Google Maps | 27 Nov 2026 | Two named businesses | Not published | Used only as completeness checks; no private information published |
 | A4 | OSM building footprints near POIs | OpenStreetMap contributors | Base timestamp as A1 | Buildings within 80 m of each grocery POI | `https://overpass-api.de/api/interpreter` | ODbL. Footprint is not leasable floor area |
+| A5 | Cobblebank railway station node | OpenStreetMap contributors | Retrieved 27 Nov 2026 | One node (5219137783) | Nominatim search; cached in `data/raw/osm_stations.json` | ODbL 1.0. Added because the Vicmap station extract omits Cobblebank |
 
 ## 4. Comparative and contextual sources
 
@@ -62,10 +65,24 @@ Retrieval date for all web sources is **27 November 2026** unless stated. "Read 
 | VCAT and Planning Panels Victoria decisions on convenience shops in Melton | VCAT / PPV | How discretion has been exercised | Not searched exhaustively; no claim of zero decisions |
 
 ## 6. Verification notes
-
 - The planning scheme text was read from the **current** ordinance API, not from a search summary or an earlier AI-generated note. Clause numbers, table entries and amendment metadata were checked against the returned JSON.
 - The NRZ 80 m² condition was checked against the statewide VPP ordinance, confirming it is not a Melton-specific invention.
 - The Toolern PSP was read from the **amended February 2026** PDF linked by the VPA, not the 2011 or 2019 version.
 - OSM and Overture are separate datasets with separate effective dates. Their counts are not treated as a time series.
 - The two named businesses were supplied by the client from Google Maps. They are used as a completeness check, not as a verified trading record.
 - No source was purchased. No stakeholder was contacted. No field visit was made.
+
+## 7. Typography and visualisation software
+
+| Item | Source | Version | Licence |
+| --- | --- | --- | --- |
+| Newsreader typeface | Google Fonts, Production Type / David Jonathan Ross | Variable font, retrieved 27 Nov 2026 | SIL Open Font License 1.1; `assets/fonts/OFL-Newsreader.txt` |
+| Outfit typeface | Google Fonts, Smartsheet / Rodrigo Fuenzalida | Variable font, retrieved 27 Nov 2026 | SIL Open Font License 1.1; `assets/fonts/OFL-Outfit.txt` |
+| Space Mono typeface | Google Fonts, Colophon Foundry | Regular, retrieved 27 Nov 2026 | SIL Open Font License 1.1; `assets/fonts/OFL-SpaceMono.txt` |
+| GeoPandas | Open-source geospatial library | 1.2.0 | BSD 3-Clause |
+| Matplotlib | Open-source plotting library | 3.11.2 | PSF-based |
+| OSMnx | Open-source street-network library | 2.1.2 | MIT |
+| Shapely / PyProj | Open-source geometry and projection libraries | 2.2.0 / 3.7.2 | BSD / MIT |
+| Pillow | Image export and WebP encoding | 13.0.0 | HPND |
+
+The visualisation stack is open source and locally installed. No paid mapping, tile, font or illustration service is used.

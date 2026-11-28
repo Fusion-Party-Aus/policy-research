@@ -56,7 +56,17 @@ def main() -> None:
     checks.append({"check": "financial_tests_pass", "pass": bool(ft["all_pass"]), "value": ft["n_checks"]})
 
     val = pd.read_csv(os.path.join(OUT, "amenity_validation.csv"))
-    checks.append({"check": "validation_covers_grocery", "pass": len(val) == 109, "value": len(val)})
+    checks.append({"check": "validation_covers_grocery", "pass": len(val) == 102, "value": len(val)})
+
+    catchment = json.load(open(os.path.join(OUT, "feasibility_catchment.json")))
+    checks.append({"check": "catchment_proxy_reconciles",
+                   "pass": 0.405 < catchment["after_share_800m"] < 0.415
+                           and 1400 < catchment["catchment_proxy_households"] < 1460,
+                   "value": round(catchment["catchment_proxy_households"], 1)})
+    checks.append({"check": "catchment_sensitivity_shares",
+                   "pass": abs(catchment["cash_viable_share_at_catchment"] - 0.312) < 0.002
+                           and abs(catchment["economic_viable_share_at_catchment"] - 0.1867) < 0.002,
+                   "value": catchment["cash_viable_share_at_catchment"]})
 
     for c in checks:
         c["pass"] = bool(c["pass"])

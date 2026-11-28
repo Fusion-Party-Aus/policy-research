@@ -109,8 +109,8 @@ def check_website(url: str, name: str) -> tuple[int | None, bool]:
 
 
 def main() -> None:
-    inv = pd.read_csv(os.path.join(OUT, "amenity_inventory.csv"))
-    inv = inv[(inv.in_study == True) & inv.lat.notna()].copy()  # noqa: E712
+    inv = pd.read_csv(os.path.join(OUT, "amenity_inventory_corrected.csv"))
+    inv = inv[(inv.in_study == True) & inv.lat.notna() & (inv.primary_eligible == True)].copy()  # noqa: E712
     inv = inv[inv.use_class.isin(["supermarket", "standalone_convenience", "petrol_convenience",
                                   "specialist_grocery"])].copy()
 
@@ -157,10 +157,11 @@ def main() -> None:
     inv["footprint_likely_centre"] = inv.footprint_m2.fillna(0) > 5000
 
     out = inv[[
-        "name", "use_class", "basket_capability", "classification_confidence",
+        "record_id", "name", "use_class", "basket_capability", "classification_confidence",
         "suburb", "address", "sources", "website", "website_status",
         "website_confirms_name", "phone", "opening_hours", "operating_status",
-        "footprint_m2", "floor_area_est_m2", "footprint_likely_centre", "trading_evidence", "lat", "lon",
+        "footprint_m2", "floor_area_est_m2", "footprint_likely_centre", "trading_evidence",
+        "identity_status", "correction_note", "lat", "lon",
     ]].sort_values(["suburb", "use_class", "name"])
     out.to_csv(os.path.join(OUT, "amenity_validation.csv"), index=False)
 

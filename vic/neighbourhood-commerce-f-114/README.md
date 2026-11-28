@@ -8,9 +8,9 @@
 
 A small convenience shop is **not prohibited** in Melbourne's residential zones. It is a **Section 2, permit-required** use, advertised and open to third-party appeal. In the Neighbourhood Residential Zone it is capped at **80 m²**; above that, or above the 240 m² convenience-shop definition, it becomes a different and more conditional land-use category. The as-of-right home-business pathway cannot resell bought-in groceries.
 
-The spatial result is sharper than the legal one. In eight City of Melton suburbs, **18.9% of established-area residents live within 800 m of a standalone convenience shop, against 0.0% in the contemporary cohort**. Contemporary areas do have supermarkets within 800 m — 45% of Cobblebank, 35% of Weir Views, 18% of Strathtulloh — but almost no distributed corner-store format. Aggregate grocery access is 42.2% versus 26.0%.
+The spatial result is sharper than the legal one. In eight City of Melton suburbs, **18.9% of established-area residents live within 800 m of a distributed grocery shop** — a standalone convenience shop outside mapped commercial land. The contemporary figure is **0.02%** (three addresses, through a shop across a suburb boundary). Standalone convenience access including shops inside commercial land is 26.1% in established areas and 0.02% in contemporary areas. Contemporary areas do have supermarkets within 800 m — 45% of Cobblebank, 35% of Weir Views, 8% of Strathtulloh — but almost no distributed corner-store format. Aggregate core grocery access is **37.9% versus 23.1%**.
 
-A single hypothetical store at a public road node in southern Strathtulloh would raise 800 m access from **18.3% to 46.1%** (about 2,427 additional residents). The corrected commercial model puts an 80 m² leased store's cash break-even at ~1,310 households under the original cost assumptions, ~1,661 with award-loaded labour and shrinkage, and ~1,942 after owner remuneration and a capital charge. The best hypothetical site in southern Strathtulloh has ~1,610 households within 800 m. The site is cash-marginal but not economically viable without lower rent or a larger catchment. The constraint is a stack: discretionary permission, few small sites, and thin catchments.
+A single hypothetical store at a public road node in southern Strathtulloh would raise core grocery access within 800 m from **7.9% to 41.0%** (+33.1 percentage points, about 2,885 additional residents), and 400 m access from 0.7% to 8.0% (about 638 residents). The corrected commercial model puts an 80 m² leased store's cash break-even at ~1,310 households under the original cost assumptions, ~1,661 with award-loaded labour and shrinkage, and ~1,942 after owner remuneration and a capital charge. The best hypothetical site in southern Strathtulloh has about 1,430 households within 800 m after the addition, used as a catchment proxy. The site is above the original cash break-even but below the refined cash break-even once award wages and shrinkage are included, and well below economic break-even. It is not comfortably viable without lower rent or a larger catchment. The constraint is a stack: discretionary permission, few small sites, and thin catchments.
 
 ## Read in this order
 
@@ -25,6 +25,10 @@ A single hypothetical store at a public road node in southern Strathtulloh would
 | [review.md](review.md) | First adversarial review: what would make the findings wrong |
 | [review-2.md](review-2.md) | Second adversarial review: financial model correction, VicSmart reconciliation and moderated causal confidence |
 | [pipeline.md](pipeline.md) | Reproducible geospatial pipeline, data sources and run order |
+| [corrections.md](corrections.md) | Data-integrity review, correction decisions and their effect on results |
+| [visualisations.md](visualisations.md) | Figure guide, captions, alternative text, licensing and publication package |
+| [skills.md](skills.md) | Agent skills and open-source tools used for the visualisation work |
+| [publication/README.md](publication/README.md) | Prepared publication changes: inline figure component, placements and copy corrections (not applied) |
 | [sources.md](sources.md) | Source identity, dates, clauses, URLs and limitations |
 | [protocol.md](protocol.md) | Research protocol written before analysis |
 | [information-requests.md](information-requests.md) | Specific, unsent requests to Council, VPA, DTP and Landata |
@@ -36,7 +40,10 @@ A single hypothetical store at a public road node in southern Strathtulloh would
 | --- | --- |
 | [outputs/access_by_suburb.csv](outputs/access_by_suburb.csv) | Population-weighted access at 200/400/800/1,000/1,600 m, five population methods, six amenity classes |
 | [outputs/amenity_inventory.csv](outputs/amenity_inventory.csv) | 1,154 deduplicated amenity records with source flags, class and coordinates |
-| [outputs/amenity_validation.csv](outputs/amenity_validation.csv) | 109 grocery records with classification confidence, trading evidence, basket capability and footprint |
+| [outputs/amenity_validation.csv](outputs/amenity_validation.csv) | 102 grocery records with classification confidence, trading evidence, basket capability and footprint |
+| [outputs/correction_log.csv](outputs/correction_log.csv) | Audit log of the classification and duplicate corrections |
+| [corrections.md](corrections.md) | Data-integrity review, correction decisions and their effect on results |
+| [visualisations.md](visualisations.md) | Figure guide, captions, alternative text and publication placements |
 | [outputs/osm_completeness.csv](outputs/osm_completeness.csv) | OSM recall against Overture by suburb and era |
 | [outputs/area_profile.csv](outputs/area_profile.csv) | Address counts, post-2016/post-2021 shares and zone mix |
 | [outputs/hypothetical_strathtulloh.csv](outputs/hypothetical_strathtulloh.csv) | Before/after access for 12 candidate road nodes |
@@ -44,8 +51,11 @@ A single hypothetical store at a public road node in southern Strathtulloh would
 | [outputs/feasibility_sensitivity.csv](outputs/feasibility_sensitivity.csv) | 375-scenario sensitivity grid for the 80 m² leased store |
 | [outputs/feasibility_coverage.csv](outputs/feasibility_coverage.csv) | Coverage-consistent 80 m² leased scenario |
 | [outputs/feasibility_tests.json](outputs/feasibility_tests.json) | 23 automated financial reconciliation tests |
+| [outputs/feasibility_catchment.json](outputs/feasibility_catchment.json) | Corrected catchment proxy and sensitivity shares |
 | [outputs/qa_access.json](outputs/qa_access.json) | Population totals, zero-2021 test, snap and component diagnostics |
 | [outputs/inventory_qa.json](outputs/inventory_qa.json) | Inventory counts, timestamps, recall and caveats |
+| [outputs/visualisations/](outputs/visualisations/) | Publication, web and mobile figures; GeoJSON layers; chart data and manifest |
+| [outputs/visualisations/visual-qa.md](outputs/visualisations/visual-qa.md) | Reproducible visual QA: files, reconciliation, scale and contrast |
 
 Raw data are not committed. `scripts/fetch_osm.py` and `scripts/fetch_addresses.py` re-download them; `pipeline.md` lists the remaining public sources and their URLs.
 

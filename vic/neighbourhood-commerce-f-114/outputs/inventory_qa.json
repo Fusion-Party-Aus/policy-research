@@ -1,19 +1,19 @@
 {
   "osm_timestamp": "2026-07-24T11:04:51Z",
   "overture_release": "2026-11-18.0",
-  "retrieved_at_utc": "2026-11-27T10:36:15.968943+00:00",
+  "retrieved_at_utc": "2026-11-27T11:45:00.929878+00:00",
   "osm_raw_features": 255,
   "overture_relevant_features": 1034,
   "union_records_before_study_filter": 1154,
   "study_records": 210,
   "study_counts_by_class": {
-    "cafe_takeaway": 65,
-    "specialist_grocery": 40,
-    "supermarket": 34,
-    "petrol_convenience": 27,
+    "cafe_takeaway": 66,
+    "specialist_grocery": 42,
+    "supermarket": 31,
+    "petrol_convenience": 26,
     "other_service": 21,
-    "other": 15,
-    "standalone_convenience": 8
+    "other": 17,
+    "standalone_convenience": 7
   },
   "osm_recall_overall_study": 0.16304347826086957,
   "osm_recall_by_era": {

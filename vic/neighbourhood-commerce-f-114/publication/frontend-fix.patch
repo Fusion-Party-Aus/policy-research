@@ -1,0 +1,77 @@
+--- a/src/pages/blog/[slug].astro
++++ b/src/pages/blog/[slug].astro
+@@ -1,5 +1,6 @@
+ import CustomLink from '../../components/portable-text/CustomLink.astro'
+ import TableBlock from '../../components/portable-text/TableBlock.astro'
++import Figure from '../../components/portable-text/Figure.astro'
+@@
+           <PortableText
+             value={post.body}
+             components={{
+               mark: { link: CustomLink },
+-              type: { table: TableBlock },
++              type: { table: TableBlock, image: Figure },
+             }}
+           />
+--- a/src/pages/research/[slug].astro
++++ b/src/pages/research/[slug].astro
+@@ -7,6 +7,7 @@
+ import CustomLink from '../../components/portable-text/CustomLink.astro'
+ import TableBlock from '../../components/portable-text/TableBlock.astro'
++import Figure from '../../components/portable-text/Figure.astro'
+@@
+ const resource = await getResearchResourceBySlug(slug)
+ if (!resource) return Astro.redirect('/404')
++const relatedResearch = (resource.relatedResearch || []).filter(Boolean)
+@@
+-  subjectOf: resource.relatedResearch?.map((related) => ({
++  subjectOf: relatedResearch.map((related) => ({
+@@
+-              {resource.relatedResearch.map((related) => (
++              {relatedResearch.map((related) => (
+@@
+             <PortableText
+               value={resource.body}
+-              components={{ mark: { link: CustomLink }, type: { table: TableBlock } }}
++              components={{ mark: { link: CustomLink }, type: { table: TableBlock, image: Figure } }}
+             />
+@@
+             <PortableText
+               value={resource.methodology}
+-              components={{ mark: { link: CustomLink }, type: { table: TableBlock } }}
++              components={{ mark: { link: CustomLink }, type: { table: TableBlock, image: Figure } }}
+             />
+@@
+             <PortableText
+               value={resource.limitations}
+-              components={{ mark: { link: CustomLink }, type: { table: TableBlock } }}
++              components={{ mark: { link: CustomLink }, type: { table: TableBlock, image: Figure } }}
+             />
+--- a/src/lib/portableText.ts
++++ b/src/lib/portableText.ts
+@@
+ export interface PortableTextBlock {
+   _type: string
+   style?: string
+   listItem?: string
+   level?: number
+   children?: Array<{ _type: string; text: string; marks?: string[] }>
+   markDefs?: PortableTextMarkDef[]
++  asset?: { _ref?: string }
++  alt?: string
++  caption?: string
+   rows?: Array<{ _type: string; cells: string[] }> // For @sanity/table blocks
+ }
+@@
+     const block = blocks[i]
+
++    if (block._type === 'image') {
++      closeAllLists()
++      // This legacy helper does not have access to the Sanity image URL
++      // builder. Prefer the Astro Figure component on the pages; if this
++      // helper is still used elsewhere, return nothing rather than an
++      // inaccessible image.
++      continue
++    }
++
+     if (block._type === 'table' && block.rows) {

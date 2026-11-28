@@ -44,34 +44,34 @@
   },
   "poi_snap": {
     "grocery_core": {
-      "n_pois": 231,
-      "snap_median_m": 24.67235343692554,
-      "snap_p90_m": 56.39270003060003
+      "n_pois": 216,
+      "snap_median_m": 24.722472135510717,
+      "snap_p90_m": 54.336001806252725
     },
     "supermarket": {
-      "n_pois": 174,
-      "snap_median_m": 27.200573304641075,
-      "snap_p90_m": 61.85746547011788
+      "n_pois": 161,
+      "snap_median_m": 27.021841868329396,
+      "snap_p90_m": 61.776353879988726
     },
     "standalone_convenience": {
-      "n_pois": 57,
+      "n_pois": 55,
       "snap_median_m": 18.253038356591638,
-      "snap_p90_m": 38.85090794279334
+      "snap_p90_m": 39.09181820439194
     },
     "grocery_incl_petrol": {
-      "n_pois": 379,
+      "n_pois": 335,
       "snap_median_m": 24.422450796855472,
-      "snap_p90_m": 76.12667994600487
+      "snap_p90_m": 70.35436968207092
     },
     "distributed_grocery": {
-      "n_pois": 53,
-      "snap_median_m": 18.00108974293613,
-      "snap_p90_m": 38.0173646755769
+      "n_pois": 52,
+      "snap_median_m": 17.993665445343076,
+      "snap_p90_m": 38.19322604758652
     },
     "osm_only_grocery": {
-      "n_pois": 84,
-      "snap_median_m": 26.506209681283426,
-      "snap_p90_m": 47.92172232125938
+      "n_pois": 86,
+      "snap_median_m": 26.406391523124583,
+      "snap_p90_m": 47.63041074905664
     },
     "activity_centre": {
       "n_pois": 23,

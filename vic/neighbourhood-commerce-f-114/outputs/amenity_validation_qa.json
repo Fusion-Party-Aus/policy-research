@@ -1,32 +1,32 @@
 {
-  "n_grocery_records": 109,
+  "n_grocery_records": 102,
   "classification_confidence": {
-    "B_brand_match": 80,
-    "A_two_sources": 16,
-    "B_osm_only": 13
+    "B_brand_match": 73,
+    "A_two_sources": 18,
+    "B_osm_only": 11
   },
   "basket_capability": {
-    "single_category": 40,
-    "full": 34,
-    "limited": 27,
-    "partial": 8
+    "single_category": 43,
+    "full": 26,
+    "limited": 26,
+    "partial": 7
   },
   "trading_evidence_counts": {
-    "website_confirms_name": 33,
-    "phone": 78,
-    "opening_hours": 4,
-    "overture_open": 9,
-    "none": 28
+    "website_confirms_name": 31,
+    "phone": 74,
+    "opening_hours": 3,
+    "overture_open": 8,
+    "none": 26
   },
   "floor_area_coverage": {
-    "with_footprint": 109,
-    "of": 109,
-    "median_m2_all": 750.8482246200512,
-    "likely_shopping_centre_footprints": 18,
-    "standalone_convenience_n": 8,
-    "standalone_convenience_median_m2": 518.8775148610215
+    "with_footprint": 102,
+    "of": 102,
+    "median_m2_all": 692.6726023564627,
+    "likely_shopping_centre_footprints": 17,
+    "standalone_convenience_n": 7,
+    "standalone_convenience_median_m2": 750.8482246200512
   },
-  "validated_at_utc": "2026-11-27T10:37:31.063201+00:00",
+  "validated_at_utc": "2026-11-27T11:50:04.373537+00:00",
   "limitations": [
     "Website reachability is evidence of a web presence, not current trading.",
     "Footprints are OSM building polygons; floor area assumes single storey.",

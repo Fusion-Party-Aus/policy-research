@@ -1,0 +1,16 @@
+{
+"type": "FeatureCollection",
+"name": "stations",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::32755" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "MELTON", "source": "Vicmap" }, "geometry": { "type": "Point", "coordinates": [ 286002.557355962693691, 5824332.829658797010779 ] } },
+{ "type": "Feature", "properties": { "name": "WATER GARDENS", "source": "Vicmap" }, "geometry": { "type": "Point", "coordinates": [ 303776.981787121854722, 5825014.546502828598022 ] } },
+{ "type": "Feature", "properties": { "name": "DIGGERS REST", "source": "Vicmap" }, "geometry": { "type": "Point", "coordinates": [ 298803.492226294823922, 5833043.614007581025362 ] } },
+{ "type": "Feature", "properties": { "name": "DEER PARK", "source": "Vicmap" }, "geometry": { "type": "Point", "coordinates": [ 303752.874367244832683, 5816525.856333113275468 ] } },
+{ "type": "Feature", "properties": { "name": "SUNBURY", "source": "Vicmap" }, "geometry": { "type": "Point", "coordinates": [ 299372.485874364851043, 5838441.375123120844364 ] } },
+{ "type": "Feature", "properties": { "name": "ST ALBANS", "source": "Vicmap" }, "geometry": { "type": "Point", "coordinates": [ 306156.084544562851079, 5820205.467791462317109 ] } },
+{ "type": "Feature", "properties": { "name": "ROCKBANK", "source": "Vicmap" }, "geometry": { "type": "Point", "coordinates": [ 292970.447376045049168, 5821636.926519708707929 ] } },
+{ "type": "Feature", "properties": { "name": "CAROLINE SPRINGS", "source": "Vicmap" }, "geometry": { "type": "Point", "coordinates": [ 300716.264923839189578, 5817636.539076872169971 ] } },
+{ "type": "Feature", "properties": { "name": "COBBLEBANK", "source": "OpenStreetMap node 5219137783" }, "geometry": { "type": "Point", "coordinates": [ 288810.325214844197035, 5823375.303559549152851 ] } }
+]
+}

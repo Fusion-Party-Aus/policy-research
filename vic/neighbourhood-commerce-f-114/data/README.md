@@ -9,5 +9,8 @@ Raw inputs are not committed because they are large and reproducible.
 - `raw/sa1/`, `raw/sal/`: ABS ASGS 2021 boundaries; URLs in `sources.md`.
 - `raw/2021Census_G01_VIC_SA1.csv`, `raw/erp_sa2.xlsx`: ABS population inputs; URLs in `sources.md`.
 - `raw/osm_buildings_near_pois.json`: cached Overpass building footprints.
+- `raw/vicmap_rail.geojson`, `raw/vicmap_stations.geojson`: Vicmap `tr_rail` and `vmlite_tr_rail_station` WFS extracts (CC BY 4.0).
+- `raw/osm_stations.json`: OSM station node used for Cobblebank, which is absent from the current Vicmap extract (ODbL 1.0).
+- `amenity_corrections.csv`: documented classification, duplicate and reclassification rules applied by `scripts/apply_corrections.py`.
 
 Derived, publishable outputs are in `../outputs/`.

@@ -10,13 +10,13 @@ This review was written against the study's own claims. It asks what would make 
 
 **Why it survives:**
 
-- The union inventory finds zero standalone convenience stores in the 800 m catchments of Cobblebank, Strathtulloh, Thornhill Park and Weir Views, while finding 8 in the study area and 14–28% access in three established suburbs.
+- The union inventory finds zero standalone convenience stores in the 800 m catchments of Cobblebank, Strathtulloh, Thornhill Park and Weir Views, while finding 7 standalone convenience records in the study area and 2.8–28% distributed access across the four established suburbs.
 - The result is not an OSM artefact: OSM-only analysis is even more extreme, and the union adds Overture records that OSM misses.
 - The hypothetical placement shows the measure responds to a real change (one store, +27.8 pp), so the zero is not a coding artefact.
 
 **Why it could still be wrong:**
 
-- **Classification.** "Standalone convenience" is a residual category. A small ethnic grocer classified as a supermarket could be functioning as a corner store. If 10 of the 34 "supermarkets" in contemporary areas are actually corner stores, the zero becomes a small number, not zero. We inspected the names and addresses, but did not field-verify format.
+- **Classification.** "Standalone convenience" is a residual category. A small ethnic grocer classified as a supermarket could be functioning as a corner store. If 10 of the 26 "supermarkets" in the study area are actually corner stores, the zero becomes a small number, not zero. We inspected the names and addresses, but did not field-verify format.
 - **Overture coverage.** Overture is better than OSM but is not ground truth. It may undercount informal, home-based or culturally specific businesses. The two field checks show OSM misses known businesses; they do not prove Overture is complete.
 - **Boundary effects.** A shop just outside a study suburb boundary is still counted in the accessibility model (we retained cross-boundary amenities), but a shop just outside the 800 m network path is not. The threshold is arbitrary; the 1,600 m results show the pattern persists but weakens.
 - **Small numbers.** Eight standalone convenience stores across eight suburbs is a small base. A single misclassification changes the percentage materially.
@@ -41,18 +41,18 @@ Method B (dwelling share) is better, but it has its own problems:
 
 The validation table is honest about its limits:
 
-- 16 of 109 grocery records are corroborated by both datasets.
-- 80 are brand/name matches to one dataset.
-- 13 are OSM-only.
-- 33 have a website that names the business; 78 have a phone; 4 have opening hours; 28 have no evidence beyond a directory listing.
+- 18 of 102 grocery records are corroborated by both datasets.
+- 73 are brand/name matches to one dataset.
+- 11 are OSM-only.
+- 31 have a website that names the business; 74 have a phone; 3 have opening hours; 26 have no evidence beyond a directory listing.
 - Trading status is not field-verified. A website can outlive a shop.
-- Floor area is not available. OSM footprints are not leasable area; 18 are shopping-centre shells; the standalone convenience median (519 m²) is larger than the statutory 240 m² and should not be read as floor area.
+- Floor area is not available. OSM footprints are not leasable area; 17 are shopping-centre shells; the standalone convenience median (751 m²) is larger than the statutory 240 m² and should not be read as floor area.
 
 **Implication:** the inventory is adequate for a **format and proximity** analysis; it is not adequate for a **shop count** or a **sales** analysis.
 
 ## 4. Network and snapping
 
-- 5.3% of addresses are more than 150 m from the pedestrian network; 1.6% are in a non-largest component.
+- 0.6% of addresses are more than 150 m from the pedestrian network; 0.6% are in a non-largest component.
 - The graph does not model footpath existence, crossing controls, traffic exposure, gradients or personal safety. A 400 m network distance can be a much harder walk than the number suggests.
 - Amenity snapping is 14–25 m median, but some POIs snap to a road across a barrier. We did not apply a barrier penalty.
 - The hypothetical placement uses a 30 m entrance offset; the true offset depends on the site.
@@ -104,13 +104,13 @@ The study is cross-sectional. It cannot show whether neighbourhood commerce has 
 | --- | --- |
 | OSM vs independent reference | 16.3% recall overall; 12.5% contemporary, 17.1% established |
 | Named field checks | Brookfield Convenience & Takeaway and Wilson Cafe present in union, absent in OSM |
-| Population allocation sensitivity | Five methods; A vs B changes 800 m access by −23.1 pp in Strathtulloh and +16.2 pp in Weir Views |
+| Population allocation sensitivity | Five methods; A vs B changes 800 m access by +10.0 pp in Strathtulloh (A overstates) and −16.2 pp in Weir Views |
 | Zero-2021 SA1 test | One SA1, 232 dwellings, 0.7% of method-B population |
-| Disconnected components | Retained; 369 components; 1.6% of addresses outside largest |
-| Snapping | Address median 34 m, p90 82 m; amenity median 14–25 m |
+| Disconnected components | Retained; 369 components; 0.6% of addresses outside largest |
+| Snapping | Address median 31 m, p90 72 m; amenity median 14–27 m |
 | Duplicate representations | Clustered by distance and name; different tenants in a centre are not merged |
 | Trading status | 33 website-confirmed, 78 phone, 28 no evidence |
-| Floor area | Footprint coverage 109/109 but 18 are centre shells; not leasable area |
+| Floor area | Footprint coverage 102/102 but 17 are centre shells; not leasable area |
 | Causal language | Public summary and briefing use "consistent with", not "caused by" |
 | Financial formula | Scenario, cash and economic household requirements separated; 80 m² legacy break-even 1,310; 23/23 tests pass (see [review-2.md](review-2.md)) |
 | Owner-occupied capital | Charge on total capital employed (capex + working capital), not rent on land and building only |

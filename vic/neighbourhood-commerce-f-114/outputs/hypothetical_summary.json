@@ -1,16 +1,16 @@
 {
   "best_candidate": {
-    "node": 7705032481.0,
-    "x": 287872.9752835892,
-    "y": 5821932.937370575,
-    "baseline_share_400m": 0.020551508844953166,
-    "after_share_400m": 0.0871488033298647,
-    "additional_residents_400m": 581.1416490486256,
-    "additional_pct_400m": 6.659729448491153,
-    "baseline_share_800m": 0.1831425598335068,
-    "after_share_800m": 0.46123829344432876,
-    "additional_residents_800m": 2426.7204016913315,
-    "additional_pct_800m": 27.8095733610822
+    "node": 13723043716.0,
+    "x": 287940.72792839404,
+    "y": 5821898.101440767,
+    "baseline_share_400m": 0.006763787721123829,
+    "after_share_400m": 0.07986472424557751,
+    "additional_residents_400m": 637.8937632135305,
+    "additional_pct_400m": 7.310093652445368,
+    "baseline_share_800m": 0.07934443288241416,
+    "after_share_800m": 0.40998959417273667,
+    "additional_residents_800m": 2885.2774841437626,
+    "additional_pct_800m": 33.06451612903225
   },
   "candidates_tested": 12,
   "note": "Public road node, indicative only; no landowner intent implied."

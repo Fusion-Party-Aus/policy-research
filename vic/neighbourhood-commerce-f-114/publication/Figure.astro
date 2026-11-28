@@ -1,0 +1,86 @@
+---
+/**
+ * Proposed inline figure component for Fusion Victoria's Astro site.
+ * Not deployed. Add to src/components/portable-text/Figure.astro and pass
+ * `type: { image: Figure }` to the PortableText component.
+ */
+import { urlFor } from '../../lib/sanity'
+
+interface Props {
+  value: {
+    _type: 'image'
+    asset?: { _ref?: string; _id?: string }
+    alt?: string
+    caption?: string
+    hotspot?: unknown
+    crop?: unknown
+  }
+}
+
+const { value } = Astro.props
+const alt = value?.alt?.trim() || ''
+const caption = value?.caption?.trim() || ''
+const hasAsset = Boolean(value?.asset?._ref || value?.asset?._id)
+
+const src = hasAsset ? urlFor(value).width(1600).fit('max').url() : ''
+const src800 = hasAsset ? urlFor(value).width(800).fit('max').url() : ''
+const src1200 = hasAsset ? urlFor(value).width(1200).fit('max').url() : ''
+---
+
+{
+  hasAsset && (
+    <figure class="research-figure">
+      <img
+        src={src}
+        srcset={`${src800} 800w, ${src1200} 1200w, ${src} 1600w`}
+        sizes="(max-width: 768px) 100vw, 800px"
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        class="research-figure__image"
+      />
+      {caption && <figcaption class="research-figure__caption">{caption}</figcaption>}
+      {!alt && (
+        <p class="research-figure__warning" role="note">
+          Alternative text is missing. Add it before publishing.
+        </p>
+      )}
+    </figure>
+  )
+}
+
+<style>
+  .research-figure {
+    margin: 2.5rem 0;
+    padding: 0;
+  }
+  .research-figure__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line, #ded6e7);
+    border-radius: 0.25rem;
+    background: #fff;
+  }
+  .research-figure__caption {
+    margin-top: 0.6rem;
+    color: var(--color-muted, #54465f);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .research-figure__warning {
+    margin-top: 0.4rem;
+    color: #8b1a1a;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+  }
+  @media (max-width: 640px) {
+    .research-figure {
+      margin: 1.75rem -0.25rem;
+    }
+    .research-figure__caption {
+      font-size: 0.78rem;
+    }
+  }
+</style>

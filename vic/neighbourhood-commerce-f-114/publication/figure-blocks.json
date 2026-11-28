@@ -1,0 +1,70 @@
+{
+  "sanity_project": "qwl3f8jb",
+  "dataset": "production",
+  "note": "Prepared, not applied. Upload the PNG to Sanity only after the Figure component is deployed and tested on a preview.",
+  "figures": [
+    {
+      "id": "fig01_study_area",
+      "file": "outputs/visualisations/publication/fig01_study_area.png",
+      "alt": "Map of eight suburbs in the City of Melton, shaded by development era, with major roads, the railway, stations and grocery retailers. Established suburbs are Melton, Melton South, Melton West and Brookfield; contemporary suburbs are Cobblebank, Weir Views, Strathtulloh and Thornhill Park.",
+      "caption": "The study area: four established and four contemporary suburbs in the City of Melton. Distributed convenience shops are standalone shops outside mapped commercial land. Sources: ABS, Vicmap, OpenStreetMap and Overture Maps.",
+      "placement": "research: after the opening finding, before 'What the comparison found'"
+    },
+    {
+      "id": "fig02_missing_corner_store",
+      "file": "outputs/visualisations/publication/fig02_missing_corner_store.png",
+      "alt": "Two maps at the same scale. The Melton South panel shows a grid of residential streets with a supermarket and several small shops. The Strathtulloh panel shows a newer street pattern with a supermarket at the edge and no convenience shop.",
+      "caption": "Matched 2.8 km panels. Melton South retains a fine-grained shop layer inside the residential grid; Strathtulloh has a supermarket at the edge but no distributed convenience shop in the panel. Panel locations are illustrative; the full study area is shown in Figures 1 and 3.",
+      "placement": "analysis: after the first two paragraphs"
+    },
+    {
+      "id": "fig03_existing_access",
+      "file": "outputs/visualisations/publication/fig03_existing_access.png",
+      "alt": "Map of the eight study suburbs with a 200-metre residential grid coloured by walking distance to the nearest supermarket or convenience shop. Established areas have large dark-purple clusters within 400 and 800 metres; contemporary areas are mostly pale, indicating distances beyond 1,600 metres.",
+      "caption": "Modelled walking access to a supermarket or convenience shop. Distance is measured along the pedestrian network, not as a circle. Cells with fewer than three addresses are shown pale and carry no data. The unresolved class marks addresses with insufficient network information.",
+      "placement": "research: after the format comparison, in 'What the comparison found'"
+    },
+    {
+      "id": "fig04_strathtulloh_intervention",
+      "file": "outputs/visualisations/publication/fig04_strathtulloh_intervention.png",
+      "alt": "Two maps of southern Strathtulloh at the same scale. The first shows existing access, with most residential cells beyond 800 metres. The second adds a hypothetical shop marked with a star; a large block of cells turns teal to show newly accessible areas.",
+      "caption": "One additional shop at the best-performing public road node in southern Strathtulloh. Modelled 800 m access rises from 7.9% to 41.0%, about 2,885 additional residents. Cells show the class containing the largest share of residents. The star is an indicative network position, not a proposed development parcel; no landowner consent, planning approval or commercial viability is implied.",
+      "placement": "research and case study: in the Strathtulloh scenario section"
+    },
+    {
+      "id": "fig05_retail_format_comparison",
+      "file": "outputs/visualisations/publication/fig05_retail_format_comparison.png",
+      "alt": "Horizontal bar chart comparing established and contemporary suburbs. Supermarket access is 17.6% in established and 23.1% in contemporary areas. Standalone convenience is 26.1% and 0.02%. Distributed convenience is 18.9% and 0.02%. Core grocery access is 37.9% and 23.1%.",
+      "caption": "Population-weighted access within 800 m by retail format. The contemporary cohort has more supermarket access than the established cohort, but effectively no distributed convenience layer. The 0.02% contemporary figure is three addresses served by a shop across a suburb boundary.",
+      "placement": "research: after the format table in 'What the comparison found'"
+    },
+    {
+      "id": "fig06_access_by_distance",
+      "file": "outputs/visualisations/publication/fig06_access_by_distance.png",
+      "alt": "Two line charts showing cumulative access at 200, 400, 800, 1,000 and 1,600 metres. Core grocery access rises from about 1% to 80% in established areas and 59% in contemporary areas. Distributed convenience access rises to 63% in established areas but only 2.5% in contemporary areas.",
+      "caption": "Cumulative access by walking distance. The contemporary line sits below the established line for distributed shops at every threshold. The comparison is a modelled potential, not a measure of actual shopping behaviour.",
+      "placement": "research: methodology or supporting figures"
+    },
+    {
+      "id": "fig07_suburb_comparison",
+      "file": "outputs/visualisations/publication/fig07_suburb_comparison.png",
+      "alt": "Dot plot of all eight suburbs. Hollow markers show core grocery access within 800 metres and filled markers show distributed convenience access. Every contemporary suburb has a low distributed-shop value, while established suburbs range from 2.8% to 28%.",
+      "caption": "All eight suburbs on a common scale. Core grocery access varies widely within both cohorts; the distributed-shop layer does not. Brookfield's core and distributed values are identical because its only core grocery shop is a distributed convenience shop.",
+      "placement": "analysis: after the comparison paragraph"
+    },
+    {
+      "id": "fig08_population_sensitivity",
+      "file": "outputs/visualisations/publication/fig08_population_sensitivity.png",
+      "alt": "Three panels showing how 800-metre core grocery access changes across population models A to E. Strathtulloh ranges from 6.9% to 17.9%; Thornhill Park from 15.5% to 23.3%; the cohort aggregate is stable at about 38% established and 23% contemporary.",
+      "caption": "Population allocation changes the level, not the format contrast. A is the 2021 Census method, B the primary address-based method, and D and E bracket the vacancy and household-size sensitivity. These are scenarios, not confidence intervals.",
+      "placement": "research: in the population allocation section"
+    },
+    {
+      "id": "fig09_intervention_impact",
+      "file": "outputs/visualisations/publication/fig09_intervention_impact.png",
+      "alt": "Two bar charts. At 800 metres, access rises from 7.9% to 41.0%, about 2,885 residents. At 400 metres, access rises from 0.7% to 8.0%, about 638 residents.",
+      "caption": "The modelled change from one additional shop in southern Strathtulloh. The store is an indicative network position, not a proposal, and the estimate assumes it is trading and open.",
+      "placement": "case study: after the 400 m paragraph"
+    }
+  ]
+}

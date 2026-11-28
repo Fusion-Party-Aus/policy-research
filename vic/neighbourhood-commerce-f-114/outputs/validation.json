@@ -1,6 +1,6 @@
 {
   "all_pass": true,
-  "n_checks": 14,
+  "n_checks": 16,
   "checks": [
     {
       "check": "access_by_suburb_has_8_suburbs",
@@ -45,7 +45,7 @@
     {
       "check": "hypothetical_gain_positive",
       "pass": true,
-      "value": 2426.7
+      "value": 2885.3
     },
     {
       "check": "feasibility_30_scenarios",
@@ -70,7 +70,17 @@
     {
       "check": "validation_covers_grocery",
       "pass": true,
-      "value": 109
+      "value": 102
+    },
+    {
+      "check": "catchment_proxy_reconciles",
+      "pass": true,
+      "value": 1431.1
+    },
+    {
+      "check": "catchment_sensitivity_shares",
+      "pass": true,
+      "value": 0.312
     }
   ]
 }

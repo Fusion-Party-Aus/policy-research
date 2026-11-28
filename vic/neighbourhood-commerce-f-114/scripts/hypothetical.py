@@ -32,7 +32,8 @@ def main() -> None:
         raise SystemExit("No Strathtulloh addresses in address_access.csv")
 
     G = ox.project_graph(ox.load_graphml(os.path.join(RAW, "walk_graph_all.graphml")))
-    inv = pd.read_csv(os.path.join(OUT, "amenity_inventory.csv"))
+    inv = pd.read_csv(os.path.join(OUT, "amenity_inventory_corrected.csv"))
+    inv = inv[(inv.lat.notna()) & (inv.primary_eligible == True)].copy()  # noqa: E712
     inv = inv[(inv.lat.notna()) & inv.use_class.isin(["supermarket", "standalone_convenience"])].copy()
     inv_g = gpd.GeoDataFrame(inv, geometry=gpd.points_from_xy(inv.lon, inv.lat), crs=4326).to_crs(G.graph["crs"])
     shop_nodes, _ = ox.distance.nearest_nodes(G, inv_g.geometry.x.values, inv_g.geometry.y.values, return_dist=True)
@@ -80,7 +81,11 @@ def main() -> None:
     rows = []
     for n in shortlist:
         dist = nx.single_source_dijkstra_path_length(G, n, weight="length")
-        cand_dist = np.array([dist.get(x, np.inf) + 30 for x in strat.node])  # 30 m entrance offset
+        # Both the baseline and the hypothetical route must include the
+        # address-to-network snap. The hypothetical shop also needs a 30 m
+        # entrance offset from the network node to the shop door.
+        cand_dist = np.array([dist.get(x, np.inf) + s + 30
+                              for x, s in zip(strat.node, strat.snap_m)])
         new = np.minimum(base, cand_dist)
         row = {"node": n, "x": float(nodes.loc[n].geometry.x), "y": float(nodes.loc[n].geometry.y)}
         for t in (400, 800):
@@ -96,6 +101,31 @@ def main() -> None:
     with open(os.path.join(OUT, "hypothetical_summary.json"), "w") as fh:
         json.dump({"best_candidate": best, "candidates_tested": len(shortlist),
                    "note": "Public road node, indicative only; no landowner intent implied."}, fh, indent=2)
+
+    # Address-level before/after distances for the best candidate, so the maps
+    # and charts can be reproduced without re-running the network solve.
+    best_node = int(round(float(best["node"])))
+    dist = nx.single_source_dijkstra_path_length(G, best_node, weight="length")
+    cand_dist = np.array([dist.get(x, np.inf) + s + 30
+                          for x, s in zip(strat.node, strat.snap_m)])
+    after = np.minimum(base, cand_dist)
+    out = strat[["lon", "lat", "suburb", "wB", "node", "snap_m"]].copy()
+    out["d_before"] = base
+    out["d_after"] = after
+    out["candidate_node"] = best_node
+    out["candidate_x"] = float(nodes.loc[best_node].geometry.x)
+    out["candidate_y"] = float(nodes.loc[best_node].geometry.y)
+    out["newly_400m"] = (base > 400) & (after <= 400)
+    out["newly_800m"] = (base > 800) & (after <= 800)
+    bands = ["within_400m", "400_800m", "800_1600m", "beyond_1600m"]
+    before_band = pd.cut(base, bins=[-1, 400, 800, 1600, np.inf], labels=bands).astype(str)
+    after_band = pd.cut(after, bins=[-1, 400, 800, 1600, np.inf], labels=bands).astype(str)
+    before_band[~np.isfinite(base) | (out.snap_m > 150)] = "unresolved_network"
+    after_band[~np.isfinite(after) | (out.snap_m > 150)] = "unresolved_network"
+    out["band_before"] = before_band
+    out["band_after"] = after_band
+    out.to_csv(os.path.join(OUT, "hypothetical_address_access.csv"), index=False)
+
     print(df.round(3).to_string(index=False))
 
 

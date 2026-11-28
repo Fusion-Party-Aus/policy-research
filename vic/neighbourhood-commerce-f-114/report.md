@@ -12,18 +12,18 @@ The planning system does not prohibit small neighbourhood shops in Melbourne's r
 
 The spatial result is sharper than the legal one. In the eight study suburbs, **contemporary estates have supermarkets within walking distance but almost no distributed corner-store format**:
 
-| Area | Era | Population (2025 est.) | Within 800 m of a supermarket | Within 800 m of a standalone convenience shop |
-| --- | --- | ---: | ---: | ---: |
-| Melton | established | 8,007 | 46.2% | 2.8% |
-| Melton South | established | 13,690 | 41.6% | 26.2% |
-| Melton West | established | 9,392 | 5.0% | 28.0% |
-| Brookfield | established | 11,379 | 4.5% | 13.8% |
-| Cobblebank | contemporary | 4,159 | 44.9% | 0.0% |
-| Weir Views | contemporary | 8,417 | 35.4% | 0.0% |
-| Strathtulloh | contemporary | 8,726 | 18.3% | 0.0% |
-| Thornhill Park | contemporary | 10,179 | 16.9% | 0.0% |
+| Area | Era | Population (2025 est.) | Within 800 m of a supermarket | Within 800 m of a standalone convenience shop | Within 800 m of a distributed grocery shop |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Melton | established | 8,007 | 45.6% | 41.1% | 2.8% |
+| Melton South | established | 13,690 | 24.7% | 26.2% | 26.2% |
+| Melton West | established | 9,392 | 4.5% | 28.0% | 28.0% |
+| Brookfield | established | 11,379 | 0.0% | 13.8% | 13.8% |
+| Cobblebank | contemporary | 4,159 | 44.9% | 0.0% | 0.0% |
+| Weir Views | contemporary | 8,417 | 35.4% | 0.0% | 0.0% |
+| Strathtulloh | contemporary | 8,726 | 7.9% | 0.0% | 0.0% |
+| Thornhill Park | contemporary | 10,179 | 16.9% | 0.1% | 0.1% |
 
-Population-weighted across the study area, **18.9% of established-area residents live within 800 m of a standalone convenience shop, against 0.0% in contemporary areas**. Aggregate grocery access is 42.2% versus 26.0%. The contemporary areas are not food deserts in the supermarket sense. They are missing the fine-grained layer.
+Population-weighted across the study area, **18.9% of established-area residents live within 800 m of a distributed grocery shop**, against **0.02% in contemporary areas** (three addresses in Thornhill Park, served by a shop across a suburb boundary). Standalone convenience access including shops inside mapped commercial land is **26.1% versus 0.02%**. Aggregate core grocery access is **37.9% versus 23.1%**. The contemporary areas are not food deserts in the supermarket sense. They are missing the fine-grained layer.
 
 This survives the sensitivity tests we could run, but not all of them equally: the gap is sensitive to how 2025 population is allocated, and the absolute levels are sensitive to amenity data completeness. The **format contrast** — supermarkets present, distributed shops absent — is the robust finding. The exact percentages are not.
 
@@ -75,13 +75,13 @@ The 250 m² PSP figure also exceeds the 240 m² statutory definition. A 250 m² 
 
 Strathtulloh is the clearest contemporary test. It has 3,844 approved address points, 89% created since 2016 and 36% since 2021. It is almost entirely UGZ. Its 2025 population is estimated at 8,726.
 
-At 800 m, **18.3% of residents can reach a supermarket or convenience shop; none can reach a standalone convenience shop**. At 1,600 m, 59.4% can reach a supermarket or convenience shop, but the format is still supermarket-only. At 400 m, access is 2.1%.
+At 800 m, **7.9% of residents can reach a supermarket or convenience shop; none can reach a standalone convenience shop**. At 1,600 m, 38.2% can reach a core grocery retailer, but the format is still supermarket-only. At 400 m, access is 0.7%.
 
-A hypothetical store at a public road node in southern Strathtulloh (approximately 144.593, -37.725) would raise 800 m access from **18.3% to 46.1%** — about **2,427 additional residents** — and 400 m access from 2.1% to 8.7% (about 581 residents). This is a modelled placement on the public road network, not a proposal for any parcel, and it assumes the store is actually trading and open.
+A hypothetical store at a public road node in southern Strathtulloh would raise 800 m access from **7.9% to 41.0%** — about **2,885 additional residents** — and 400 m access from 0.7% to 8.0% (about 638 residents). This is a modelled placement on the public road network, not a proposal for any parcel, and it assumes the store is actually trading and open. The corrected baseline is lower than the earlier published 18.3% because a migration-services business had been misclassified as a supermarket; see [corrections.md](corrections.md).
 
-The same node has about 4,025 residents within 800 m — roughly **1,610 households** at 2.5 persons per household. The corrected feasibility model separates three thresholds. Under the original cost assumptions, with only the household formula fixed, an 80 m² leased store breaks even at **1,310 households**. With shrinkage and award-loaded retail labour it breaks even at **1,661 households**. With owner remuneration and a capital charge it needs **1,942 households**.
+The same node has about 3,580 residents within 800 m after the addition — used as a catchment proxy — roughly **1,430 households** at 2.5 persons per household. The corrected feasibility model separates three thresholds. Under the original cost assumptions, with only the household formula fixed, an 80 m² leased store breaks even at **1,310 households**. With shrinkage and award-loaded retail labour it breaks even at **1,661 households**. With owner remuneration and a capital charge it needs **1,942 households**.
 
-The catchment therefore sits **just above the corrected legacy cash break-even, just below the refined cash break-even, and well below economic break-even**. If the staffing coverage gap is closed with paid labour, the leased store needs **2,060 households** for cash break-even and **2,344** for economic break-even, because 1.8 FTE covers only 68 paid hours a week against a 92-hour trading week. The 1,310 and 1,661 figures assume the gap is absorbed by unpaid overtime or shorter hours. The site is cash-marginal at full maturity, not comfortably viable and not hopeless. That is consistent with the observed absence: a permitted store may cover its cash costs, but not also pay a market owner salary and a commercial return, without lower rent or a larger catchment.
+The catchment therefore sits about 8% above the corrected legacy cash break-even, about 16% below the refined cash break-even, and about 36% below economic break-even. If the staffing coverage gap is closed with paid labour, the leased store needs **2,060 households** for cash break-even and **2,344** for economic break-even, because 1.8 FTE covers only 68 paid hours a week against a 92-hour trading week. The 1,310 and 1,661 figures assume the gap is absorbed by unpaid overtime or shorter hours. The site is above the original cash break-even at full maturity, but below the refined cash break-even once award wages and shrinkage are included. It is not comfortably viable, and not hopeless. That is consistent with the observed absence: a permitted store may cover its cash costs, but not also pay a market owner salary and a commercial return, without lower rent or a larger catchment.
 
 That is the central tension. The planning system permits the use; the estate design provides few small retail sites; and the catchment may be too thin for the smallest format until the estate matures.
 
@@ -95,14 +95,16 @@ An OSM-only analysis would have produced:
 
 | Area | Union inventory, 800 m | OSM-only, 800 m |
 | --- | ---: | ---: |
-| Melton South | 60.6% | 15.1% |
-| Cobblebank | 45.0% | 0.2% |
-| Strathtulloh | 18.3% | 2.4% |
-| Melton | 62.4% | 42.6% |
+| Melton South | 48.2% | 15.3% |
+| Cobblebank | 44.9% | 0.2% |
+| Strathtulloh | 7.9% | 2.4% |
+| Melton | 61.7% | 42.6% |
 
-The bias is large and not uniform. We therefore use a **union inventory** of 1,154 deduplicated records across the wider Melton area, of which 210 amenity records are in the study suburbs (109 grocery). The study grocery inventory comprises 34 supermarkets, 8 standalone convenience stores, 27 petrol convenience sites and 40 specialist grocery shops. Cafés and other services are held separately. Amenities outside the study suburbs are retained in the accessibility calculation, so a shop just across a suburb boundary counts.
+The bias is large and not uniform. We therefore use a **union inventory** of 1,154 deduplicated records across the wider Melton area, of which 210 amenity records are in the study suburbs (102 grocery). The study grocery inventory comprises 26 supermarkets, 7 standalone convenience stores, 26 petrol convenience sites and 43 specialist grocery shops. Cafés and other services are held separately. Amenities outside the study suburbs are retained in the accessibility calculation, so a shop just across a suburb boundary counts.
 
-The union is still not ground truth. Classification confidence: 16 records corroborated by both datasets, 80 by brand/name and one dataset, 13 by OSM alone. Trading evidence: 33 records have a business website that names the business, 78 have a phone number, 4 have opening hours, 9 are marked open in Overture, and **28 have no evidence beyond a directory listing**. Floor area is not in either dataset; OSM building footprints give a median of 750 m² across all grocery records, but 18 footprints are clearly shopping-centre shells, and the eight standalone convenience footprints have a median of 519 m², which is larger than the statutory 240 m² and confirms that footprint is not leasable floor area.
+The union is still not ground truth. After the correction pass, classification confidence is: 18 records corroborated by both datasets, 73 by brand/name and one dataset, 11 by OSM alone. Trading evidence: 31 records have a business website that names the business, 74 have a phone number, 3 have opening hours, 8 are marked open in Overture, and **26 have no evidence beyond a directory listing**. Floor area is not in either dataset; OSM building footprints give a median of 693 m² across all grocery records, but 17 footprints are clearly shopping-centre shells, and the seven standalone convenience footprints have a median of 751 m², which is larger than the statutory 240 m² and confirms that footprint is not leasable floor area.
+
+A documented correction pass removed confirmed non-grocery records, merged duplicate listings and reclassified fuel-associated and specialist shops. The most consequential were a migration-services business that the classifier had matched to the substring "iga", a parking lot named after Coles, a supplement retailer matched to "spar", a fuel convenience store counted as a standalone shop, and a duplicated FoodWorks listing with a conflicting coordinate. The correction lowers Strathtulloh's 800 m core-grocery baseline from 18.3% to 7.9% and Melton South's from 60.6% to 48.2%; the established distributed-shop figure remains 18.9%. Full reasons, evidence and effects are in [corrections.md](corrections.md) and `outputs/correction_log.csv`. Uncertain classifications are flagged, not silently resolved.
 
 ### 4.2 Population
 
@@ -117,18 +119,18 @@ Study population: A 69,111; B 73,950; C 72,035; D 73,741; E 74,079. The aggregat
 
 | Area | A, 800 m | B, 800 m | D–E range, 800 m | A, 1,600 m | B, 1,600 m |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Strathtulloh | 41.4% | 18.3% | 15.8–21.9% | 78.8% | 59.4% |
+| Strathtulloh | 17.9% | 7.9% | 6.9–9.4% | 67.8% | 38.2% |
 | Thornhill Park | 23.3% | 16.9% | 15.5–19.2% | 80.9% | 46.2% |
 | Weir Views | 19.2% | 35.4% | 34.6–36.1% | 68.9% | 79.8% |
-| Cobblebank | 45.1% | 45.0% | 42.8–47.0% | 98.9% | 89.4% |
+| Cobblebank | 45.1% | 44.9% | 42.7–46.9% | 98.9% | 89.4% |
 
-The 2021-Census method **overstates** access in the newest estates because it leaves new dwellings out of the denominator. At 1,600 m it overstates Strathtulloh by 19.4 percentage points and Thornhill Park by 34.7 points. The direction of the error is systematic and would have biased the study toward the conclusion that new estates are better served than they are. Method B is the primary result; D and E bracket the vacancy/household-size uncertainty but do not overturn the format contrast.
+The 2021-Census method **overstates** access in the newest estates because it leaves new dwellings out of the denominator. At 1,600 m it overstates Strathtulloh by 29.6 percentage points and Thornhill Park by 34.7 points. At 800 m the overstatement is 10.0 points in Strathtulloh and 6.4 points in Thornhill Park. The direction of the error is systematic and would have biased the study toward the conclusion that new estates are better served than they are. Method B is the primary result; D and E bracket the vacancy/household-size uncertainty but do not overturn the format contrast.
 
 Only one study SA1 had zero 2021 population but substantial 2025 dwellings (232 addresses). It holds 0.7% of method-B population. The bigger issue is not zero-population SA1s; it is **within-SA2 growth allocation**, which method A ignores.
 
 ### 4.3 Network and snapping
 
-The pedestrian graph has 72,540 nodes, 211,686 edges and 369 components; 97.9% of nodes are in the largest component, and 1.6% of addresses snap to a non-largest component. Address snapping median is 34 m, 90th percentile 82 m, and 5.3% of addresses are more than 150 m from the network. Amenity snapping median is 14–25 m depending on class.
+The pedestrian graph has 72,540 nodes, 211,686 edges and 369 components; 97.9% of nodes are in the largest component, and 0.6% of addresses snap to a non-largest component. Address snapping median is 31 m, 90th percentile 72 m, and 0.6% of addresses are more than 150 m from the network. Amenity snapping median is 14–27 m depending on class.
 
 Distances include the address-to-network snap and the amenity-to-network snap, plus a 30 m entrance offset in the hypothetical placement. The graph does not model footpath existence, crossing controls, traffic exposure or gradients. Walking distances are therefore **lower bounds on effort**, not measures of comfort or safety. Small disconnected components are more likely to reflect missing footpath links than physically isolated islands; we retain them and report the off-network share rather than silently deleting them.
 
@@ -152,7 +154,7 @@ Registered restrictive covenants and s 173 agreements were not examined at title
 
 ### 5.3 Subdivision and urban design (H3): partially supported, with a direct-evidence gap
 
-Contemporary estates appear to deliver commercial land as consolidated activity-centre sites. The planning documents and the spatial pattern are consistent with few small, street-facing commercial lots inside the residential fabric, but we did not audit the cadastre to count them. The result is visible in the data: supermarkets at 800–1,600 m, zero distributed convenience at 800 m. A permitted use with no deliverable site is not a real option.
+Contemporary estates appear to deliver commercial land as consolidated activity-centre sites. The planning documents and the spatial pattern are consistent with few small, street-facing commercial lots inside the residential fabric, but we did not audit the cadastre to count them. The result is visible in the data: supermarkets at 800–1,600 m, but effectively zero distributed convenience at 800 m (0.02%). A permitted use with no deliverable site is not a real option.
 
 The hypothetical placement shows that a single well-placed store can change access for a quarter of the suburb. The constraint is not demand density alone; it is plausibly the absence of a site network. We did not audit the cadastre for small commercial lots, so this remains a mechanism supported by the spatial pattern and the policy documents, not a measured site-supply effect.
 
@@ -170,13 +172,13 @@ The feasibility model finds:
 
 Under the original cost assumptions, the formula-corrected 80 m² cash break-even is 1,310 households; the refinements raise it to 1,661, or 2,060 if the staffing coverage gap is paid. The smallest format is loss-making after award-loaded labour. Formats at or above 120 m² need roughly 2,500–4,800 households to cover cash and capital costs. A single estate of 4,000–10,000 people can support one supermarket and perhaps one small store, not a distributed network.
 
-The sensitivity grid shows the range: at a 1,610-household catchment, 40.8% of 375 scenarios are cash-viable and 26.9% are economically viable. The economics are a strong constraint, but not a uniform death sentence.
+The sensitivity grid shows the range: at a catchment of about 1,430 households, 31.2% of 375 scenarios are cash-viable and 18.7% are economically viable. The economics are a strong constraint, but not a uniform death sentence.
 
-This is the strongest explanation for the format pattern. It also explains why planning reform alone would not produce a corner store on every corner. But economics does not explain the **zero** distributed shops in contemporary areas while established areas retain 14–28% access. The difference is the combination of thin catchments and the absence of small sites.
+This is the strongest explanation for the format pattern. It also explains why planning reform alone would not produce a corner store on every corner. But economics does not explain the **effectively zero** distributed-shop access in contemporary areas while established areas retain 2.8–28% access. The difference is the combination of thin catchments and the absence of small sites.
 
 ### 5.5 Neighbourhood maturity (H5): supported as a partial explanation
 
-Cobblebank, built earlier, has 45% supermarket access at 800 m. Strathtulloh and Thornhill Park, built later, have 18% and 17%. Weir Views has 35%. The sequence is consistent with retail following rooftops. But maturity alone does not explain why the established areas' advantage is specifically the **distributed** format. Melton West has only 5% supermarket access at 800 m but 28% convenience access. That is a different retail morphology, not just an older version of the same one.
+Cobblebank, built earlier, has 45% supermarket access at 800 m. Strathtulloh and Thornhill Park, built later, have 8% and 17%. Weir Views has 35%. The sequence is consistent with retail following rooftops. But maturity alone does not explain why the established areas' advantage is specifically the **distributed** format. Melton West has only 5% supermarket access at 800 m but 28% convenience access. That is a different retail morphology, not just an older version of the same one.
 
 ### 5.6 Retail consolidation and online (H6): plausible, unquantified
 
@@ -184,7 +186,7 @@ The corner store declined nationally for reasons beyond estate design. We did no
 
 ### 5.7 Measurement artefact (H7): not supported as the sole explanation, but material for method
 
-OSM undercounts by ~84%. But the union inventory still finds zero distributed convenience stores in the contemporary areas and 8 in the study area overall. The absence is not solely an OSM artefact. The **percentages** are affected by data completeness, and Overture is not ground truth either; the **format contrast** is the more robust result, not a proven count.
+OSM undercounts by ~84%. But the union inventory still finds no distributed convenience store inside the four contemporary suburbs and 7 standalone convenience records in the study area overall; the 0.02% contemporary figure is three addresses served by a shop across a boundary. The absence is not solely an OSM artefact. The **percentages** are affected by data completeness, and Overture is not ground truth either; the **format contrast** is the more robust result, not a proven count.
 
 ### 5.8 Is the established layer itself shrinking?
 
@@ -224,11 +226,11 @@ Ranked by evidence strength and feasibility; full assessment in [interventions.m
 
 - It cannot estimate the causal effect of zoning on shop counts. The design is cross-sectional and observational; planning regimes are not randomly assigned.
 - It cannot separate estate design from national retail decline without a longitudinal store census.
-- It cannot verify trading status, floor area or basket depth for most amenities. The validation table records what evidence exists; 28 of 109 grocery records have no evidence beyond a directory listing.
+- It cannot verify trading status, floor area or basket depth for most amenities. The validation table records what evidence exists; 26 of 102 grocery records have no evidence beyond a directory listing.
 - It cannot verify private covenants or s 173 agreements.
 - It cannot verify the parking category for each parcel because the Car Parking Requirement Maps were not available as open data.
 - The absolute accessibility percentages are sensitive to population allocation and amenity completeness. The format contrast is the robust result.
 
 ## 10. Sources and reproducibility
 
-All scripts, inputs and outputs are in this directory. The pipeline is documented in [pipeline.md](pipeline.md); source identity, dates and limitations are in [sources.md](sources.md); the hypothesis ledger is [hypothesis-register.csv](hypothesis-register.csv). The planning scheme was read from the Victorian planning scheme API at Amendment C255melt (gazetted 26 November 2026). The PSP was read from the VPA's amended February 2026 version (Amendment C232melt). Population data are ABS 2021 Census SA1 and ABS SA2 ERP 2025. Amenity data are OpenStreetMap (ODbL) and Overture Maps Places 2026-11-18.0.
+All scripts, inputs and outputs are in this directory. The pipeline is documented in [pipeline.md](pipeline.md); source identity, dates and limitations are in [sources.md](sources.md); the hypothesis ledger is [hypothesis-register.csv](hypothesis-register.csv). Data corrections and their effects are in [corrections.md](corrections.md); figures, captions, alt text and licensing are in [visualisations.md](visualisations.md). The planning scheme was read from the Victorian planning scheme API at Amendment C255melt (gazetted 26 November 2026). The PSP was read from the VPA's amended February 2026 version (Amendment C232melt). Population data are ABS 2021 Census SA1 and ABS SA2 ERP 2025. Amenity data are OpenStreetMap (ODbL) and Overture Maps Places 2026-11-18.0.
