@@ -36,6 +36,10 @@ The raw classifier used substring matching and a fuel-proximity rule. That produ
 | C07 | IGA (Thornhill Park, OSM) | Duplicate representation of Friendly Grocer | Merged; both coordinates retained for network distance | The two points are about 34 m apart at 2 Sadie Avenue; Friendly Grocer is an IGA banner |
 | C08 | Woodgrove Cabbage Patch | A greengrocer, not a full-range supermarket | Reclassified `specialist_grocery` | Name and Woodgrove location; Overture `grocery_store` is broader than the study's supermarket class |
 | C09 | Mercy's Taste of Samoa | A specialty food business, not a verified supermarket | Reclassified `specialist_grocery` | Overture category `grocery_store` with confidence 0.24; the name indicates a food business |
+| C13 | Melton South Dry Cleaning | A dry cleaner, not a grocery shop | Excluded | Name identifies a dry cleaner; Overture `butcher_shop` category is inconsistent |
+| C14 | HappyShack | A supplement/health-food retailer, not a core grocery | Excluded | Same category as Spartansuppz; the rule is now applied consistently |
+| C15 | Angourie Cresent Fish and Chips | A takeaway, not a grocery shop | Excluded | Name identifies fish and chips; outside the study area, no effect on access |
+| C16 | The Jolly Miller Bakery Cafe (second record) | Duplicate listing with a conflicting coordinate | Merged | Both records give 354–356 High St; the retained point is in the town centre |
 
 The classifier itself was also corrected so that these errors do not recur on a rerun:
 
@@ -51,6 +55,7 @@ The classifier itself was also corrected so that these errors do not recur on a 
 | C10 | ALDI, 523–538 High St, Melton West | Two Overture ALDI records about 500 m apart; one OSM ALDI is corroborated at 533 High Street | Retained in the primary analysis, flagged `duplicate_suspected`. Removing it changes established core access by 0.01 percentage points and leaves the format contrast unchanged. |
 | C11 | Unnamed convenience premises, Melton | OSM node 2921301862 is tagged `shop=convenience` with no name or brand | Retained and flagged `identity_unresolved`. Removing it changes established core access by 0.02 points and leaves the 800 m headline figures unchanged. |
 | C12 | Malwa belt PB10 | Two Overture records share the name; no corroborating source | Retained and flagged `identity_unresolved`. Removing it changes established core access by less than 0.01 points. |
+| C17 | Konyo Konyo Variety Shop | A variety shop whose grocery range is not verified | Retained and flagged `identity_unresolved`; it is a standalone convenience record in Melton |
 
 A combined sensitivity that removes C10, C11 and C12 changes established core access from 37.95% to 37.92% and leaves contemporary access and the Strathtulloh baseline unchanged at the reported precision. The uncertain records are therefore documented but not material to the findings.
 
@@ -69,14 +74,14 @@ The corrections are material in three places and immaterial in one.
 | Melton South supermarket, 800 m | 41.6% | **24.7%** | FoodWorks duplicate and Mercy's reclassification |
 | Melton South standalone, 800 m | 42.7% | **26.2%** | OTR reclassified as fuel retail |
 | Strathtulloh core grocery, 800 m | 18.3% | **7.9%** | Niavigate removal |
-| Strathtulloh intervention, 800 m | 18.3% → 46.1% | **7.9% → 41.0%** | Corrected baseline and candidate |
-| Additional residents, 800 m | 2,427 | **2,885** | Lower baseline, same order of magnitude |
-| 400 m intervention | 2.1% → 8.7% | **0.7% → 8.0%** | Corrected baseline and candidate |
-| Strathtulloh catchment proxy | ~1,610 households | **~1,430 households** | Corrected 41.0% after-coverage at 2.5 persons per household |
+| Strathtulloh intervention, 800 m | 18.3% → 46.1% | **7.9% → 41.1%** | Corrected baseline and candidate |
+| Additional residents, 800 m | 2,427 | **2,892** | Lower baseline, same order of magnitude |
+| 400 m intervention | 2.1% → 8.7% | **0.7% → 8.2%** | Corrected baseline and candidate |
+| Strathtulloh catchment proxy | ~1,610 households | **~1,434 households** | Corrected 41.1% after-coverage at 2.5 persons per household |
 
 The **format contrast survives**: established areas retain a distributed shop layer, contemporary areas do not. The absolute levels move, and the Strathtulloh baseline moves a lot. The published article must use the corrected figures.
 
-The correction also changes the commercial comparison. The earlier draft used about 1,610 households as the Strathtulloh catchment proxy, derived from the old 46.1% after-coverage. The corrected 41.0% after-coverage gives about 1,430 households. The 80 m² leased store is therefore about 8% above the original cash break-even (1,310), about 16% below the refined cash break-even (1,661) and about 36% below economic break-even (1,942). At a 1,430-household catchment, 31.2% of the 375 sensitivity scenarios are cash-viable and 18.7% are economically viable, rather than 40.8% and 26.9%. The conclusion is unchanged in direction but less favourable to viability.
+The correction also changes the commercial comparison. The earlier draft used about 1,610 households as the Strathtulloh catchment proxy, derived from the old 46.1% after-coverage. The corrected 41.1% after-coverage gives about 1,434 households. The 80 m² leased store is therefore about 9% above the original cash break-even (1,310), about 14% below the refined cash break-even (1,661) and about 26% below economic break-even (1,942). At a 1,434-household catchment, 31.2% of the 375 sensitivity scenarios are cash-viable and 18.7% are economically viable, rather than 40.8% and 26.9%. The conclusion is unchanged in direction but less favourable to viability.
 
 ## 5. Hypothetical placement consistency
 
@@ -104,4 +109,4 @@ python scripts/hypothetical.py
 python scripts/build_visualisations.py
 ```
 
-The machine-readable audit is `outputs/correction_log.csv`; the correction rules are `data/amenity_corrections.csv`; the raw inventory remains `outputs/amenity_inventory.csv`.
+The machine-readable audit is `outputs/correction_log.csv`; the aggregate before/after table is `outputs/correction_effects.csv`; the correction rules are `data/amenity_corrections.csv`; the raw inventory remains `outputs/amenity_inventory.csv`.

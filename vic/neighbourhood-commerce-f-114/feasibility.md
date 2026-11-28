@@ -118,12 +118,12 @@ FTE by format is set to cover trading hours, not just peak service: 1.6 (50 m²)
 
 ## 5. The 80 m² leased store and the Strathtulloh catchment proxy
 
-| Measure | Households | Compared with about 1,430 catchment |
+| Measure | Households | Compared with about 1,434 catchment |
 | --- | ---: | --- |
-| Scenario revenue | 1,584 | 11% above |
-| Cash break-even (legacy assumptions, corrected formula) | **1,310** | 8% below |
+| Scenario revenue | 1,584 | 10% above |
+| Cash break-even (legacy assumptions, corrected formula) | **1,310** | 9% below |
 | Cash break-even (refined: shrinkage + award-loaded labour) | **1,661** | 16% above |
-| Economic break-even (refined + owner remuneration + capital charge) | **1,942** | 36% above |
+| Economic break-even (refined + owner remuneration + capital charge) | **1,942** | 35% above |
 
 The formula correction alone changes the interpretation from "the store needs 1,584 households to generate its assumed revenue and 1,310 to cover the original cost base" to "the original cost base breaks even below the catchment". That is a real improvement in viability.
 
@@ -149,7 +149,7 @@ This is the most important remaining sensitivity in the model. It also explains 
 
 The honest conclusion is therefore:
 
-> At full maturity, the hypothetical Strathtulloh site is **above the original cash break-even but below the refined cash break-even**, and well below economic break-even. A leased 80 m² store can cover its original cash costs if it captures about one household in four within 800 m and holds the assumed basket; award-loaded labour and shrinkage remove that margin. It cannot also pay a market owner salary and a commercial return on capital without lower rent, higher margin, higher spend or a larger catchment.
+> At full maturity, the hypothetical Strathtulloh site is **above the original cash break-even but below the refined cash break-even**, and about a quarter below economic break-even. A leased 80 m² store can cover its original cash costs if it captures about one household in four within 800 m and holds the assumed basket; award-loaded labour and shrinkage remove that margin. It cannot also pay a market owner salary and a commercial return on capital without lower rent, higher margin, higher spend or a larger catchment.
 
 That is different from both the original "below the smallest viable threshold" claim and the corrected-formula "viable" reading. The difference is driven by labour and capital assumptions, which the sensitivity table exposes.
 
@@ -167,7 +167,7 @@ Across 375 scenarios:
 - cash break-even ranges from **753 to 5,077 households** (median 1,757);
 - economic break-even ranges from **858 to 6,158 households** (median 2,111);
 - economic profit is negative in every scenario (range –$89,031 to –$2,561);
-- at a catchment of about 1,430 households, **31.2%** of scenarios are cash-viable and **18.7%** are economically viable.
+- at a catchment of about 1,434 households, **31.2%** of scenarios are cash-viable and **18.7%** are economically viable.
 
 The scenario is therefore not robustly viable, but it is not uniformly hopeless. The outcome depends on assumptions that a real operator would know and this study does not: actual basket, actual rent, actual labour mix and actual capture.
 

@@ -56,7 +56,7 @@ def main() -> None:
     checks.append({"check": "financial_tests_pass", "pass": bool(ft["all_pass"]), "value": ft["n_checks"]})
 
     val = pd.read_csv(os.path.join(OUT, "amenity_validation.csv"))
-    checks.append({"check": "validation_covers_grocery", "pass": len(val) == 102, "value": len(val)})
+    checks.append({"check": "validation_covers_grocery", "pass": len(val) == 99, "value": len(val)})
 
     catchment = json.load(open(os.path.join(OUT, "feasibility_catchment.json")))
     checks.append({"check": "catchment_proxy_reconciles",

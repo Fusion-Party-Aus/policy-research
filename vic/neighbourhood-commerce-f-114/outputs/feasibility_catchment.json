@@ -1,9 +1,9 @@
 {
   "strathtulloh_population_B": 8726.205073995772,
-  "after_share_800m": 0.40998959417273667,
-  "residents_with_access_after": 3577.653276955602,
+  "after_share_800m": 0.41077003121748173,
+  "residents_with_access_after": 3584.463530655391,
   "persons_per_household": 2.5,
-  "catchment_proxy_households": 1431.0613107822408,
+  "catchment_proxy_households": 1433.7854122621563,
   "sensitivity_scenarios": 375,
   "cash_viable_share_at_catchment": 0.312,
   "economic_viable_share_at_catchment": 0.18666666666666668,
@@ -11,22 +11,22 @@
     {
       "measure": "Legacy cash break-even",
       "households": 1310,
-      "difference_from_catchment_pct": -8.459547461042515
+      "difference_from_catchment_pct": -8.63346852349779
     },
     {
       "measure": "Refined cash break-even",
       "households": 1661,
-      "difference_from_catchment_pct": 16.067703562754488
+      "difference_from_catchment_pct": 15.847182276694793
     },
     {
       "measure": "Economic break-even",
       "households": 1942,
-      "difference_from_catchment_pct": 35.70348002340109
+      "difference_from_catchment_pct": 35.445652005623884
     },
     {
       "measure": "Coverage-consistent cash break-even",
       "households": 2060,
-      "difference_from_catchment_pct": 43.94910857271177
+      "difference_from_catchment_pct": 43.6756143828966
     }
   ],
   "note": "The catchment proxy is modelled 800 m after-coverage, not a store-specific trade area."

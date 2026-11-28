@@ -32,7 +32,7 @@
 
 **After**
 
-> One hypothetical additional grocery retailer in Strathtulloh increased modelled 800 m access from 7.9% to 41.0%, equivalent to approximately 2,885 additional residents. At 400 m, access rose from 0.7% to 8.0%, or about 638 residents.
+> One hypothetical additional grocery retailer in Strathtulloh increased modelled 800 m access from 7.9% to 41.1%, equivalent to approximately 2,892 additional residents. At 400 m, access rose from 0.7% to 8.2%, or about 654 residents.
 
 ### Body: existing access paragraph
 
@@ -52,7 +52,7 @@
 
 **After**
 
-> For the candidate with the greatest additional 800 m coverage among those tested, the estimate rose to 41.0%, or approximately 2,885 additional residents. Coverage within 400 m rose to 8.0%, equivalent to about 638 additional residents. The same candidate also maximised 400 m coverage among those tested.
+> For the candidate with the greatest additional 800 m coverage among those tested, the estimate rose to 41.1%, or approximately 2,892 additional residents. Coverage within 400 m rose to 8.2%, equivalent to about 654 additional residents. The same candidate also maximised 400 m coverage among those tested.
 
 ### Body: population paragraph
 
@@ -72,7 +72,7 @@
 
 **After**
 
-> The wider inventory contains 1,154 records; 210 are in the study suburbs, including 102 grocery records. After correction, these comprise 26 supermarkets, 7 standalone convenience shops, 26 petrol-associated convenience shops and 43 specialist grocery shops.
+> The wider inventory contains 1,154 records; 210 are in the study suburbs, including 99 grocery records. After correction, these comprise 26 supermarkets, 7 standalone convenience shops, 26 petrol-associated convenience records and 40 specialist grocery shops.
 
 ### Limitations paragraph
 
@@ -120,7 +120,7 @@
 
 **After**
 
-> At the location with the greatest additional 800-metre coverage among those tested, the estimate increased to 41.0%. That's roughly 2,885 more residents within walking distance. At 400 metres, the same location increased coverage to 8.0%, about 638 more residents. The same candidate also performed best at 400 metres among those tested.
+> At the location with the greatest additional 800-metre coverage among those tested, the estimate increased to 41.1%. That's roughly 2,892 more residents within walking distance. At 400 metres, the same location increased coverage to 8.2%, about 654 more residents. The same candidate also performed best at 400 metres among those tested.
 
 ## Publication notes
 

@@ -101,7 +101,7 @@ Vicmap records the parent UGZ polygon, not the applied commercial zone, so the "
 ## 5. Validation and known limitations
 
 - **Population:** address points are a dwelling proxy; they include some non-residential properties and do not capture household size variation. ERP is allocated uniformly within SA2s.
-- **Amenity:** Overture is an independent commercial dataset, not ground truth. 26 of 102 grocery records have no evidence beyond a directory listing. Trading status is not field-verified.
+- **Amenity:** Overture is an independent commercial dataset, not ground truth. 26 of 99 grocery records have no evidence beyond a directory listing. Trading status is not field-verified.
 - **Floor area:** OSM building footprints are not leasable floor area; 17 are shopping-centre shells. The standalone convenience median (751 m²) exceeds the statutory 240 m² and should not be read as floor area.
 - **Network:** OSM pedestrian coverage, crossing controls, footpath existence, gradients and traffic exposure are not verified. Distances are lower bounds on effort.
 - **Activity centres:** invalid in UGZ areas, as above.

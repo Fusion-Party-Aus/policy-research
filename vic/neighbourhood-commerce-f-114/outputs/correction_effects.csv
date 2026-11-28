@@ -1,0 +1,14 @@
+measure,before,after,note
+"Established distributed grocery, 800 m",18.9%,18.9%,Distributed subset unaffected by false positives
+"Established standalone convenience, 800 m",31.4%,26.1%,OTR reclassified as petrol convenience
+"Established core grocery, 800 m",42.2%,37.9%,"FoodWorks duplicate, Mercy’s and Woodgrove reclassifications"
+"Contemporary core grocery, 800 m",26.0%,23.1%,Niavigate removal and related corrections
+"Melton South supermarket, 800 m",41.6%,24.7%,FoodWorks duplicate and Mercy’s reclassification
+"Melton South standalone convenience, 800 m",42.7%,26.2%,OTR reclassified as petrol convenience
+"Melton South core grocery, 800 m",60.6%,48.2%,Combined supermarket and standalone corrections
+"Strathtulloh core grocery, 800 m",18.3%,7.9%,Niavigate removal
+"Strathtulloh intervention after, 800 m",46.1%,41.1%,Corrected baseline and public-road candidate
+"Additional residents, 800 m","2,427","2,892","Lower baseline, same order of magnitude"
+"Strathtulloh intervention after, 400 m",8.7%,8.2%,Corrected baseline and public-road candidate
+"Additional residents, 400 m",581,654,Corrected baseline and public-road candidate
+Strathtulloh catchment proxy,"~1,610 households","~1,434 households",Corrected 41.1% after-coverage at 2.5 persons per household

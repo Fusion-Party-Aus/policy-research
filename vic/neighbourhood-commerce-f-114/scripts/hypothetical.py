@@ -51,12 +51,30 @@ def main() -> None:
     cut = gpd.GeoSeries([Point(144.6, south_limit)], crs=4326).to_crs(G.graph["crs"]).iloc[0].y
     nodes = nodes[nodes.geometry.y < cut]
 
-    # Prefer intersections and avoid siting on top of an existing shop.
+    # Prefer public-road intersections, not footpath or service-road nodes.
+    # The study describes the candidate as a public road node; degree alone is
+    # not enough because footpath intersections also have degree 3+.
+    public_roads = {
+        "trunk", "primary", "secondary", "tertiary", "residential",
+        "unclassified", "living_street",
+    }
+
+    def on_public_road(node) -> bool:
+        for _, _, tags in G.edges(node, data=True):
+            hw = tags.get("highway")
+            if isinstance(hw, list):
+                hw = hw[0] if hw else ""
+            if hw in public_roads:
+                return True
+        return False
+
     deg = dict(G.degree())
     shop_pts = gpd.GeoSeries(inv_g.geometry.values, crs=G.graph["crs"])
     cand = []
     for n, row in nodes.iterrows():
         if deg.get(n, 0) < 3:
+            continue
+        if not on_public_road(n):
             continue
         if shop_pts.distance(row.geometry).min() < 500:
             continue
@@ -98,9 +116,20 @@ def main() -> None:
     df = pd.DataFrame(rows).sort_values("additional_residents_800m", ascending=False)
     df.to_csv(os.path.join(OUT, "hypothetical_strathtulloh.csv"), index=False)
     best = df.iloc[0].to_dict()
+    access = pd.read_csv(os.path.join(OUT, "access_by_suburb.csv"))
+    strat_pop = float(access[access.suburb == "STRATHTULLOH"].popB.iloc[0])
+    catchment_residents = best["after_share_800m"] * strat_pop
     with open(os.path.join(OUT, "hypothetical_summary.json"), "w") as fh:
-        json.dump({"best_candidate": best, "candidates_tested": len(shortlist),
-                   "note": "Public road node, indicative only; no landowner intent implied."}, fh, indent=2)
+        json.dump({
+            "best_candidate": best,
+            "candidates_tested": len(shortlist),
+            "catchment_residents_800m": catchment_residents,
+            "catchment_households_800m": catchment_residents / 2.5,
+            "catchment_method": "Modelled population within 800 m after the addition, "
+                                "divided by 2.5 persons per household; a catchment proxy, "
+                                "not a store-specific trade area.",
+            "note": "Public road node, indicative only; no landowner intent implied.",
+        }, fh, indent=2)
 
     # Address-level before/after distances for the best candidate, so the maps
     # and charts can be reproduced without re-running the network solve.

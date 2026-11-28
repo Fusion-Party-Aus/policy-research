@@ -45,7 +45,7 @@
     {
       "check": "hypothetical_gain_positive",
       "pass": true,
-      "value": 2885.3
+      "value": 2892.1
     },
     {
       "check": "feasibility_30_scenarios",
@@ -70,12 +70,12 @@
     {
       "check": "validation_covers_grocery",
       "pass": true,
-      "value": 102
+      "value": 99
     },
     {
       "check": "catchment_proxy_reconciles",
       "pass": true,
-      "value": 1431.1
+      "value": 1433.8
     },
     {
       "check": "catchment_sensitivity_shares",

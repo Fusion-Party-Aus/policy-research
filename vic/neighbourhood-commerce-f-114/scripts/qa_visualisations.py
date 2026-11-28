@@ -117,11 +117,11 @@ def main() -> None:
 
     hyp_checks = [
         ("800 m before", hyp["baseline_share_800m"], 0.07934443288241416),
-        ("800 m after", hyp["after_share_800m"], 0.40998959417273667),
-        ("800 m additional residents", hyp["additional_residents_800m"], 2885.2774841437626),
+        ("800 m after", hyp["after_share_800m"], 0.41077003121748173),
+        ("800 m additional residents", hyp["additional_residents_800m"], 2892.0877378435516),
         ("400 m before", hyp["baseline_share_400m"], 0.006763787721123829),
-        ("400 m after", hyp["after_share_400m"], 0.07986472424557751),
-        ("400 m additional residents", hyp["additional_residents_400m"], 637.8937632135305),
+        ("400 m after", hyp["after_share_400m"], 0.0816857440166493),
+        ("400 m additional residents", hyp["additional_residents_400m"], 653.7843551797039),
     ]
     for label, got, expected in hyp_checks:
         if abs(got - expected) > 1e-6:

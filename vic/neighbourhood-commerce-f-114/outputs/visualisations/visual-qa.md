@@ -1,6 +1,6 @@
 # Visual QA report
 
-Generated 2026-11-28T02:55:53.100992+00:00 · F-114 · `scripts/qa_visualisations.py`
+Generated 2026-11-28T03:39:26.114913+00:00 · F-114 · `scripts/qa_visualisations.py`
 
 > Research — not adopted Fusion policy.
 
@@ -8,14 +8,14 @@ Generated 2026-11-28T02:55:53.100992+00:00 · F-114 · `scripts/qa_visualisation
 
 | Figure | Publication PNG | Web width | Mobile width | Vector masters |
 | --- | ---: | ---: | ---: | --- |
-| fig01_study_area | 3404×2620 | 1458 | 1084 | PDF + SVG |
-| fig02_missing_corner_store | 3370×2206 | 1444 | 1084 | PDF + SVG |
-| fig03_existing_access | 3166×2717 | 1450 | 1084 | PDF + SVG |
+| fig01_study_area | 3404×2620 | 1458 | 941 | PDF + SVG |
+| fig02_missing_corner_store | 3370×2206 | 1444 | 989 | PDF + SVG |
+| fig03_existing_access | 3166×2717 | 1450 | 997 | PDF + SVG |
 | fig03b_access_by_suburb | 3907×2754 | 1558 | 1558 | PDF + SVG |
-| fig04_strathtulloh_intervention | 3381×2380 | 1449 | 1084 | PDF + SVG |
+| fig04_strathtulloh_intervention | 3381×2380 | 1449 | 984 | PDF + SVG |
 | fig04b_strathtulloh_400m | 3381×2380 | 1449 | 1347 | PDF + SVG |
 | fig05_retail_format_comparison | 2857×1703 | 1580 | 1137 | PDF + SVG |
-| fig06_access_by_distance | 3370×1651 | 1573 | 1347 | PDF + SVG |
+| fig06_access_by_distance | 3385×1651 | 1663 | 1375 | PDF + SVG |
 | fig07_suburb_comparison | 2991×1816 | 1557 | 1191 | PDF + SVG |
 | fig08_population_sensitivity | 3631×1592 | 1582 | 1447 | PDF + SVG |
 | fig09_intervention_impact | 3097×1592 | 1582 | 1234 | PDF + SVG |
@@ -36,11 +36,11 @@ The chart data reproduce the population-weighted values in `access_by_suburb.csv
 | Intervention check | Value |
 | --- | ---: |
 | 800 m before | 7.93% |
-| 800 m after | 41.00% |
-| 800 m additional residents | 2,885 |
+| 800 m after | 41.08% |
+| 800 m additional residents | 2,892 |
 | 400 m before | 0.68% |
-| 400 m after | 7.99% |
-| 400 m additional residents | 638 |
+| 400 m after | 8.17% |
+| 400 m additional residents | 654 |
 
 ## 3. Scale and projection
 
@@ -97,7 +97,7 @@ Every figure was rendered at publication, web (1600 px) and mobile (760 px) widt
 
 ## 8. Manifest
 
-The manifest records 77 outputs with SHA-256 checksums, generated at 2026-11-28T02:55:51.382758+00:00.
+The manifest records 77 outputs with SHA-256 checksums, generated at 2026-11-28T03:39:24.079967+00:00.
 
 ## 9. Result
 

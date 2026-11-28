@@ -41,10 +41,10 @@ Method B (dwelling share) is better, but it has its own problems:
 
 The validation table is honest about its limits:
 
-- 18 of 102 grocery records are corroborated by both datasets.
-- 73 are brand/name matches to one dataset.
+- 18 of 99 grocery records are corroborated by both datasets.
+- 70 are brand/name matches to one dataset.
 - 11 are OSM-only.
-- 31 have a website that names the business; 74 have a phone; 3 have opening hours; 26 have no evidence beyond a directory listing.
+- 31 have a website that names the business; 71 have a phone; 3 have opening hours; 26 have no evidence beyond a directory listing.
 - Trading status is not field-verified. A website can outlive a shop.
 - Floor area is not available. OSM footprints are not leasable area; 17 are shopping-centre shells; the standalone convenience median (751 m²) is larger than the statutory 240 m² and should not be read as floor area.
 
@@ -110,7 +110,7 @@ The study is cross-sectional. It cannot show whether neighbourhood commerce has 
 | Snapping | Address median 31 m, p90 72 m; amenity median 14–27 m |
 | Duplicate representations | Clustered by distance and name; different tenants in a centre are not merged |
 | Trading status | 33 website-confirmed, 78 phone, 28 no evidence |
-| Floor area | Footprint coverage 102/102 but 17 are centre shells; not leasable area |
+| Floor area | Footprint coverage 99/99 but 17 are centre shells; not leasable area |
 | Causal language | Public summary and briefing use "consistent with", not "caused by" |
 | Financial formula | Scenario, cash and economic household requirements separated; 80 m² legacy break-even 1,310; 23/23 tests pass (see [review-2.md](review-2.md)) |
 | Owner-occupied capital | Charge on total capital employed (capex + working capital), not rent on land and building only |

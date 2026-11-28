@@ -23,7 +23,7 @@ The effect was material:
 | 80 m² leased, households at refined cash break-even | not reported | **1,661** |
 | 80 m² leased, households at economic break-even | not reported | **1,942** |
 
-The first report concluded that the Strathtulloh catchment (~1,610 households at the time) was "at or below the threshold for the smallest viable format". The corrected accessibility baseline reduces the catchment proxy to about 1,430 households. The corrected legacy figure, 1,310, is **below** that catchment. That changes the interpretation from "not viable" to "cash-viable under the original assumptions", but with a thinner margin than the earlier draft suggested.
+The first report concluded that the Strathtulloh catchment (~1,610 households at the time) was "at or below the threshold for the smallest viable format". The corrected accessibility baseline reduces the catchment proxy to about 1,434 households. The corrected legacy figure, 1,310, is **below** that catchment. That changes the interpretation from "not viable" to "cash-viable under the original assumptions", but with a thinner margin than the earlier draft suggested.
 
 ## 2. Root cause
 
@@ -49,7 +49,7 @@ The first report concluded that the Strathtulloh catchment (~1,610 households at
 
 ## 4. What the corrected numbers mean
 
-The formula correction alone (legacy cost assumptions) produces the figure the human review identified: **1,310 households** for the 80 m² leased store. Against a 1,430-household catchment proxy, that is an 8% margin. Under those assumptions, the store is marginally viable at the catchment.
+The formula correction alone (legacy cost assumptions) produces the figure the human review identified: **1,310 households** for the 80 m² leased store. Against a 1,434-household catchment proxy, that is a 9% margin. Under those assumptions, the store is marginally viable at the catchment.
 
 The refinements change the answer:
 
@@ -62,7 +62,7 @@ So the corrected conclusion is not "viable" or "not viable". It is:
 
 > The site can cover cash operating costs at full maturity if it achieves the assumed basket and capture. It cannot also pay a market owner salary and a commercial return on capital. The margin between cash and economic break-even is the owner's unpaid labour and the cost of capital.
 
-That is a more defensible reading of a marginal small retailer than either the original "below threshold" claim or a simple "1,310 < 1,430, therefore viable" reading.
+That is a more defensible reading of a marginal small retailer than either the original "below threshold" claim or a simple "1,310 < 1,434, therefore viable" reading.
 
 ### 4.1 Staffing coverage
 
@@ -77,7 +77,7 @@ Across 375 scenarios for the 80 m² leased store:
 - cash break-even 753–5,077 households (median 1,757);
 - economic break-even 858–6,158 households (median 2,111);
 - economic profit negative in every scenario (–$89,031 to –$2,561);
-- at about 1,430 households, 31.2% of scenarios are cash-viable and 18.7% economically viable.
+- at about 1,434 households, 31.2% of scenarios are cash-viable and 18.7% economically viable.
 
 This is not a robustly viable format. It is a format whose viability depends on assumptions the study does not observe: actual rent, basket, labour mix and capture. The honest policy conclusion is that a planning reform can remove a barrier, but it cannot manufacture a viable business case in a thin catchment.
 
@@ -113,7 +113,7 @@ Before publication or merge, a human reviewer should:
 
 1. Re-run `scripts/feasibility.py` and `scripts/test_feasibility.py`; confirm 23/23 assertions pass.
 2. Check the 80 m² row: legacy 1,310, cash 1,661, economic 1,942; coverage-consistent cash 2,060 and economic 2,344.
-3. Confirm the catchment figure (about 1,430 households) and the 2.5 persons-per-household assumption.
+3. Confirm the catchment figure (about 1,434 households) and the 2.5 persons-per-household assumption.
 4. Decide whether the $78,000 loaded FTE and $75,000 owner remuneration are appropriate for the policy question.
 5. Confirm the VicSmart correction and the moderated H3/H7 language.
 6. Treat the result as a scenario, not a forecast or a valuation.

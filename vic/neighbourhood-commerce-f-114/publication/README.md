@@ -91,12 +91,12 @@ These are **not** applied. The exact before/after strings are in `publication/co
 
 - Key finding 1: replace "18.9% ... mapped standalone convenience shop" with "18.9% ... mapped **distributed grocery shop** (a standalone convenience shop outside mapped commercial land)"; add that standalone convenience including commercial land is 26.1%.
 - Key finding 2: replace "42.2% ... 26.0%" with **37.9% ... 23.1%**.
-- Key finding 3: replace "18.3% to 46.1% ... 2,427" with **7.9% to 41.0% ... about 2,885**.
-- Body: replace the Strathtulloh 18.3%/2.1% figures with **7.9%/0.7%**; replace 46.1%/8.7% with **41.0%/8.0%**; replace 2,427/581 with **2,885/638**.
+- Key finding 3: replace "18.3% to 46.1% ... 2,427" with **7.9% to 41.1% ... about 2,892**.
+- Body: replace the Strathtulloh 18.3%/2.1% figures with **7.9%/0.7%**; replace 46.1%/8.7% with **41.1%/8.2%**; replace 2,427/581 with **2,892/654**.
 - Body: replace "The position that maximised 400 m coverage was different" with "The same candidate also maximised 400 m coverage among those tested."
 - Body: replace "18.3% ... 78.8% vs 59.4%" with **7.9% ... 67.8% vs 38.2%** if the 2021-Census comparison is retained.
-- Methodology: update the grocery count from 109 to **102**; update the supermarket/standalone/petrol/specialist counts to **26/7/26/43**.
-- Limitations: update "28 of 109" to **26 of 102**; update the 5.3% off-network claim to the current **0.6% over 150 m** and **1.2% unresolved** (network or snap), or remove the 5.3% sentence.
+- Methodology: update the grocery count from 109 to **99**; update the supermarket/standalone/petrol/specialist counts to **26/7/26/40** and describe the petrol count as records, not verified sites.
+- Limitations: update "28 of 109" to **26 of 99**; update the 5.3% off-network claim to the current **0.6% over 150 m** and **1.2% unresolved** (network or snap), or remove the 5.3% sentence.
 - Add a short correction note linking to `corrections.md` and `outputs/correction_log.csv`.
 
 ### Analysis (`d6bb2ae3-2308-4c2a-946d-4bcbf60dbee5`)
@@ -108,7 +108,7 @@ These are **not** applied. The exact before/after strings are in `publication/co
 
 ### Case study (`3edea12c-dc25-4c62-8581-800896c144bd`)
 
-- 18.3% -> **7.9%**; 2.1% -> **0.7%**; 46.1% -> **41.0%**; 2,427 -> **2,885**; 8.7% -> **8.0%**; 581 -> **638**.
+- 18.3% -> **7.9%**; 2.1% -> **0.7%**; 46.1% -> **41.1%**; 2,427 -> **2,892**; 8.7% -> **8.2%**; 581 -> **654**.
 - "A different location performed best at 400 metres" -> **"The same candidate also performed best at 400 metres among those tested."**
 - Keep the caveat that the model assumes a shop exists and is operating; it does not establish a parcel, permit or commercial viability.
 

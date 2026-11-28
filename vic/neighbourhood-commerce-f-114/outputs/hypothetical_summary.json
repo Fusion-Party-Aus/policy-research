@@ -1,17 +1,20 @@
 {
   "best_candidate": {
-    "node": 13723043716.0,
-    "x": 287940.72792839404,
-    "y": 5821898.101440767,
+    "node": 13723043717.0,
+    "x": 287935.30768877163,
+    "y": 5821891.7657590145,
     "baseline_share_400m": 0.006763787721123829,
-    "after_share_400m": 0.07986472424557751,
-    "additional_residents_400m": 637.8937632135305,
-    "additional_pct_400m": 7.310093652445368,
+    "after_share_400m": 0.0816857440166493,
+    "additional_residents_400m": 653.7843551797039,
+    "additional_pct_400m": 7.492195629552548,
     "baseline_share_800m": 0.07934443288241416,
-    "after_share_800m": 0.40998959417273667,
-    "additional_residents_800m": 2885.2774841437626,
-    "additional_pct_800m": 33.06451612903225
+    "after_share_800m": 0.41077003121748173,
+    "additional_residents_800m": 2892.0877378435516,
+    "additional_pct_800m": 33.14255983350676
   },
   "candidates_tested": 12,
+  "catchment_residents_800m": 3584.463530655391,
+  "catchment_households_800m": 1433.7854122621563,
+  "catchment_method": "Modelled population within 800 m after the addition, divided by 2.5 persons per household; a catchment proxy, not a store-specific trade area.",
   "note": "Public road node, indicative only; no landowner intent implied."
 }

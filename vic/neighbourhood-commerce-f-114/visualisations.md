@@ -34,7 +34,7 @@ The palette and typefaces follow the deployed Fusion Victoria theme (`data-theme
 
 Typography is **Newsreader** for titles and **Outfit** for labels, captions and body text, matching the site's display and sans faces. Both are open-source fonts under the SIL Open Font License; the font files and licences are in `assets/fonts/`. Text sizes are set for an approximately 1600 px web render and an approximately 760 px mobile render; the mobile layouts use larger relative type and stacked panels.
 
-The walking-distance ramp is a single-hue purple sequence, so it remains ordered in greyscale and for the common forms of colour blindness. The established/contemporary contrast uses blue and terracotta, not red and green. Retail types are distinguished by shape as well as colour: circle for supermarket, square for convenience, diamond for petrol-associated convenience, star for the hypothetical shop.
+The walking-distance ramp is a single-hue purple sequence, so it remains ordered in greyscale and for the common forms of colour blindness. The intervention figures use a separate categorical encoding rather than that ramp: slate for areas already within the threshold, teal for newly accessible areas, pale grey-lavender for areas still outside, and a hatch for unresolved network access. This prevents a reader from carrying the Figure 3 band meanings across to Figure 4. The established/contemporary contrast uses blue and terracotta, not red and green. Retail types are distinguished by shape as well as colour: circle for supermarket, square for convenience, diamond for petrol-associated convenience, star for the hypothetical shop.
 
 ## 3. Figure inventory
 
@@ -58,11 +58,11 @@ The publication-ready captions and alt text are in `publication/figure-blocks.js
 
 **Figure 1.** The study area: four established and four contemporary suburbs in the City of Melton. Distributed convenience shops are standalone shops outside mapped commercial land.
 
-**Figure 2.** Matched 2.8 km panels. Melton South retains a fine-grained shop layer inside the residential grid; Strathtulloh has a supermarket at the edge but no distributed convenience shop in the panel.
+**Figure 2.** Two 2.8 km panels at the same scale. Melton South retains a fine-grained shop layer inside the residential grid; Strathtulloh has a supermarket at the edge but no distributed convenience shop in the panel.
 
 **Figure 3.** Modelled walking access to a supermarket or convenience shop, measured along the pedestrian network. The unresolved class marks addresses with insufficient network information.
 
-**Figure 4.** One additional shop at the best-performing public road node in southern Strathtulloh. Modelled 800 m access rises from 7.9% to 41.0%, about 2,885 additional residents. The location is indicative, not a proposed parcel.
+**Figure 4.** One additional shop at the best-performing public road node in southern Strathtulloh. Modelled 800 m access rises from 7.9% to 41.1%, about 2,892 additional residents. The location is indicative, not a proposed parcel.
 
 **Figure 5.** Population-weighted access within 800 m by retail format. The contemporary cohort has more supermarket access but effectively no distributed convenience layer.
 
@@ -70,16 +70,16 @@ The publication-ready captions and alt text are in `publication/figure-blocks.js
 
 **Figure 7.** All eight suburbs on a common scale. Core grocery access varies widely within both cohorts; the distributed-shop layer does not.
 
-**Figure 8.** Population allocation changes the level, not the format contrast. These are scenarios, not confidence intervals.
+**Figure 8.** Population allocation moves the level, not the cohort gap. These are scenarios, not confidence intervals.
 
-**Figure 9.** The modelled change from one additional shop. The estimate assumes the store is trading and open.
+**Figure 9.** The modelled change from one additional shop: 7.9% to 41.1% within 800 m (about 2,892 residents), and 0.7% to 8.2% within 400 m (about 654 residents). The estimate assumes the store is trading and open.
 
 ## 5. Cartographic method
 
 - **Projection and scale.** All maps use GDA2020 / MGA zone 55 (EPSG:32755) in metres. Panels that are compared use identical extents: Figure 2 uses 2.8 km squares; Figure 4 uses 3.4 km squares; Figure 3b uses a 5.5 km window for every suburb. The scale bar is drawn in data coordinates.
 - **Suburb boundaries.** ABS ASGS 2021 Suburbs and Localities (CC BY 4.0).
 - **Residential fabric.** OpenStreetMap pedestrian and street network (ODbL 1.0). Residential, tertiary, service, living-street and unclassified edges are drawn as thin lines; primary, secondary and trunk roads are drawn more strongly. No basemap tiles are used.
-- **Rail and stations.** Vicmap `tr_rail` and `vmlite_tr_rail_station` (CC BY 4.0), with the Cobblebank station point from OpenStreetMap (node 5219137783) because it is absent from the current Vicmap extract.
+- **Rail and stations.** Vicmap `tr_rail` and `vmlite_tr_rail_station` (CC BY 4.0), with the Cobblebank station point from OpenStreetMap (node 5219137783) because it is absent from the current Vicmap extract. Rockbank station lies inside the ABS Thornhill Park suburb polygon; that is the ABS boundary, not a plotting error.
 - **Grocery retailers.** Corrected union inventory of OpenStreetMap and Overture Maps Places 2026-11-18.0. Supermarkets, standalone convenience shops and petrol-associated convenience shops are distinguished by symbol and colour. Distributed shops are standalone convenience shops outside mapped commercial land.
 - **Access grid.** Address-level network distances are aggregated to 200 m cells. A cell is assigned the walking-distance band containing the largest share of its residents. Cells with fewer than three addresses or five residents are drawn pale and carry no data. This suppresses household-level information and avoids publishing a misleading single-household cell.
 - **Unresolved access.** Addresses more than 150 m from the mapped network, on a non-largest component, or without a finite route are shown as "unresolved network" with a hatch. This is deliberately distinct from "beyond 1,600 m".
