@@ -28,6 +28,7 @@ A single hypothetical store at a public road node in southern Strathtulloh would
 | [corrections.md](corrections.md) | Data-integrity review, correction decisions and their effect on results |
 | [visualisations.md](visualisations.md) | Figure guide, captions, alternative text, licensing and publication package |
 | [skills.md](skills.md) | Agent skills and open-source tools used for the visualisation work |
+| [review-response.md](review-response.md) | Independent visual review and the changes made in response |
 | [publication/README.md](publication/README.md) | Prepared publication changes: inline figure component, placements and copy corrections (not applied) |
 | [sources.md](sources.md) | Source identity, dates, clauses, URLs and limitations |
 | [protocol.md](protocol.md) | Research protocol written before analysis |
