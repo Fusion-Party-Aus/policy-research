@@ -3,31 +3,22 @@
   "after_share_800m": 0.41077003121748173,
   "residents_with_access_after": 3584.463530655391,
   "persons_per_household": 2.5,
-  "catchment_proxy_households": 1433.7854122621563,
+  "residents_access_proposed_shop": 2892.0877378435516,
+  "proposed_shop_household_equivalents": 1156.8350951374207,
   "sensitivity_scenarios": 375,
-  "cash_viable_share_at_catchment": 0.312,
-  "economic_viable_share_at_catchment": 0.18666666666666668,
+  "cash_break_even_grid_share": 0.04,
+  "economic_break_even_grid_share": 0.010666666666666666,
   "break_even_comparison": [
     {
-      "measure": "Legacy cash break-even",
-      "households": 1310,
-      "difference_from_catchment_pct": -8.63346852349779
+      "measure": "Fully staffed cash break-even",
+      "households": 2059.5002658160556,
+      "difference_from_catchment_pct": 78.02885428293538
     },
     {
-      "measure": "Refined cash break-even",
-      "households": 1661,
-      "difference_from_catchment_pct": 15.847182276694793
-    },
-    {
-      "measure": "Economic break-even",
-      "households": 1942,
-      "difference_from_catchment_pct": 35.445652005623884
-    },
-    {
-      "measure": "Coverage-consistent cash break-even",
-      "households": 2060,
-      "difference_from_catchment_pct": 43.6756143828966
+      "measure": "Fully staffed economic break-even",
+      "households": 2357.5845555422347,
+      "difference_from_catchment_pct": 103.79607823552215
     }
   ],
-  "note": "The catchment proxy is modelled 800 m after-coverage, not a store-specific trade area."
+  "note": "The grid is a set of assumptions, not a probability distribution. Walking reach does not measure customers or sales."
 }

@@ -40,7 +40,7 @@
       "economic_profit": -98808.0,
       "households_at_scenario_revenue": 864.0,
       "households_at_cash_break_even": 1439.0,
-      "households_at_economic_break_even": 1662.0,
+      "households_at_economic_break_even": 1677.0,
       "legacy_households_at_break_even": 1129.0
     },
     {
@@ -50,7 +50,7 @@
       "economic_profit": -44326.0,
       "households_at_scenario_revenue": 1584.0,
       "households_at_cash_break_even": 1661.0,
-      "households_at_economic_break_even": 1942.0,
+      "households_at_economic_break_even": 1949.0,
       "legacy_households_at_break_even": 1310.0
     },
     {
@@ -60,7 +60,7 @@
       "economic_profit": -6546.0,
       "households_at_scenario_revenue": 2912.0,
       "households_at_cash_break_even": 2556.0,
-      "households_at_economic_break_even": 2971.0,
+      "households_at_economic_break_even": 2973.0,
       "legacy_households_at_break_even": 1977.0
     },
     {
@@ -70,7 +70,7 @@
       "economic_profit": 117002.0,
       "households_at_scenario_revenue": 4096.0,
       "households_at_cash_break_even": 2770.0,
-      "households_at_economic_break_even": 3215.0,
+      "households_at_economic_break_even": 3200.0,
       "legacy_households_at_break_even": 2165.0
     },
     {
@@ -80,7 +80,7 @@
       "economic_profit": 141748.0,
       "households_at_scenario_revenue": 6048.0,
       "households_at_cash_break_even": 4150.0,
-      "households_at_economic_break_even": 4813.0,
+      "households_at_economic_break_even": 4788.0,
       "legacy_households_at_break_even": 3208.0
     }
   ]

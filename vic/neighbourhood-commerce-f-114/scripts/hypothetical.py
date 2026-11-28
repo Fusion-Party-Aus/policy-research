@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Before/after accessibility for a hypothetical small shop in southern Strathtulloh.
 
-Candidate sites are public road-network nodes, not private parcels. The exercise
-estimates how many residents would cross a 400 m or 800 m walking threshold if a
-store were placed at each candidate. It does not imply that any landowner intends
-to develop.
+Candidates are mapped network nodes beside roads. The exercise measures changes
+in access at 400 m and 800 m. It does not identify feasible development parcels.
 
 Usage: python scripts/hypothetical.py
 """
@@ -23,6 +21,19 @@ from shapely.geometry import Point
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
 OUT = os.path.join(ROOT, "outputs")
+
+
+def coverage_counts(baseline, proposed, weights, threshold):
+    baseline_hit = np.asarray(baseline) <= threshold
+    proposed_hit = np.asarray(proposed) <= threshold
+    weights = np.asarray(weights)
+    return {
+        'baseline': float(weights[baseline_hit].sum()),
+        'after_any': float(weights[baseline_hit | proposed_hit].sum()),
+        'proposed_only': float(weights[proposed_hit].sum()),
+        'newly_served': float(weights[proposed_hit & ~baseline_hit].sum()),
+        'already_served_reached': float(weights[proposed_hit & baseline_hit].sum()),
+    }
 
 
 def main() -> None:
@@ -116,31 +127,32 @@ def main() -> None:
     df = pd.DataFrame(rows).sort_values("additional_residents_800m", ascending=False)
     df.to_csv(os.path.join(OUT, "hypothetical_strathtulloh.csv"), index=False)
     best = df.iloc[0].to_dict()
+    best_node = int(best["node"])
+    dist = nx.single_source_dijkstra_path_length(G, best_node, weight="length")
+    cand_dist = np.array([dist.get(x, np.inf) + s + 30
+                          for x, s in zip(strat.node, strat.snap_m)])
+    coverage = coverage_counts(base, cand_dist, weights, 800)
     access = pd.read_csv(os.path.join(OUT, "access_by_suburb.csv"))
     strat_pop = float(access[access.suburb == "STRATHTULLOH"].popB.iloc[0])
-    catchment_residents = best["after_share_800m"] * strat_pop
     with open(os.path.join(OUT, "hypothetical_summary.json"), "w") as fh:
         json.dump({
             "best_candidate": best,
             "candidates_tested": len(shortlist),
-            "catchment_residents_800m": catchment_residents,
-            "catchment_households_800m": catchment_residents / 2.5,
-            "catchment_method": "Modelled population within 800 m after the addition, "
-                                "divided by 2.5 persons per household; a catchment proxy, "
-                                "not a store-specific trade area.",
-            "note": "Public road node, indicative only; no landowner intent implied.",
+            "strathtulloh_model_b_population": strat_pop,
+            "residents_access_any_after_800m": coverage["after_any"],
+            "residents_access_proposed_shop_800m": coverage["proposed_only"],
+            "residents_access_proposed_and_existing_800m": coverage["already_served_reached"],
+            "note": "Illustrative node on a mapped road, selected from 12 screened nodes. "
+                    "No parcel or entrance has been identified.",
         }, fh, indent=2)
 
     # Address-level before/after distances for the best candidate, so the maps
     # and charts can be reproduced without re-running the network solve.
-    best_node = int(round(float(best["node"])))
-    dist = nx.single_source_dijkstra_path_length(G, best_node, weight="length")
-    cand_dist = np.array([dist.get(x, np.inf) + s + 30
-                          for x, s in zip(strat.node, strat.snap_m)])
     after = np.minimum(base, cand_dist)
     out = strat[["lon", "lat", "suburb", "wB", "node", "snap_m"]].copy()
     out["d_before"] = base
     out["d_after"] = after
+    out["d_proposed_shop"] = cand_dist
     out["candidate_node"] = best_node
     out["candidate_x"] = float(nodes.loc[best_node].geometry.x)
     out["candidate_y"] = float(nodes.loc[best_node].geometry.y)

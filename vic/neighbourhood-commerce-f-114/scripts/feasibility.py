@@ -127,7 +127,11 @@ def model(m2, tx_day, basket, gm, fte, rent_m2, fitout_m2, tenure="leased", mult
     economic_profit = net_gross - economic_fixed
 
     cash_break_even = cash_fixed / net_margin if net_margin > 0 else None
-    economic_break_even = economic_fixed / net_margin if net_margin > 0 else None
+    stock_per_dollar = (1 - gm) * BASE["opening_stock_weeks"] / 52
+    contribution_after_stock_charge = net_margin - charge_rate * stock_per_dollar
+    fixed_at_break_even = cash_fixed + owner_rem + charge_rate * (capex + cash_buffer)
+    economic_break_even = (fixed_at_break_even / contribution_after_stock_charge
+                           if contribution_after_stock_charge > 0 else None)
 
     hh_scenario = revenue / (spend * capture)
     hh_cash = cash_break_even / (spend * capture) if cash_break_even else None
@@ -210,16 +214,17 @@ def main() -> None:
     df = df[cols]
     df.to_csv(os.path.join(OUT, "feasibility_scenarios.csv"), index=False)
 
-    # Sensitivity grid: 80 m2 leased store.
+    # Staff the same full trading week in every sensitivity case.
+    cov_fte = COVERAGE["80 m2 convenience"][0] * 7 * COVERAGE["80 m2 convenience"][1] / 38
     grid = []
     for capture in (0.15, 0.20, 0.25, 0.30, 0.35):
         for spend in (1200, 1500, 1800, 2100, 2400):
             for gm in (0.25, 0.27, 0.30, 0.32, 0.35):
                 for est in (0.8, 1.0, 1.3):
-                    r = model(80, 180, 11.0, 0.30, 1.8, 380, 1600, "leased", 1.0,
+                    r = model(80, 180, 11.0, 0.30, cov_fte, 380, 1600, "leased", 1.0,
                               capture=capture, spend=spend, gm_override=gm,
                               establishment_mult=est,
-                              coverage_fte=COVERAGE["80 m2 convenience"][0] * 7 * COVERAGE["80 m2 convenience"][1] / 38)
+                              coverage_fte=cov_fte)
                     r.update({"format": "80 m2 convenience", "m2": 80, "tenure": "leased",
                               "scenario": "sensitivity"})
                     grid.append(r)
@@ -227,7 +232,6 @@ def main() -> None:
 
     # Coverage-consistent version of the 80 m2 leased store: staff the full
     # trading week at the assumed average staffing level.
-    cov_fte = COVERAGE["80 m2 convenience"][0] * 7 * COVERAGE["80 m2 convenience"][1] / 38
     cov = model(80, 180, 11.0, 0.30, cov_fte, 380, 1600, "leased", 1.0, coverage_fte=cov_fte)
     cov.update({"format": "80 m2 convenience", "m2": 80, "tenure": "leased", "scenario": "coverage_consistent"})
     pd.DataFrame([cov])[cols].to_csv(os.path.join(OUT, "feasibility_coverage.csv"), index=False)

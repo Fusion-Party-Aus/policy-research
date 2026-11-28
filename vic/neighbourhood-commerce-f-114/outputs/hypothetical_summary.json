@@ -13,8 +13,9 @@
     "additional_pct_800m": 33.14255983350676
   },
   "candidates_tested": 12,
-  "catchment_residents_800m": 3584.463530655391,
-  "catchment_households_800m": 1433.7854122621563,
-  "catchment_method": "Modelled population within 800 m after the addition, divided by 2.5 persons per household; a catchment proxy, not a store-specific trade area.",
-  "note": "Public road node, indicative only; no landowner intent implied."
+  "strathtulloh_model_b_population": 8726.205073995772,
+  "residents_access_any_after_800m": 3584.463530655391,
+  "residents_access_proposed_shop_800m": 2892.0877378435516,
+  "residents_access_proposed_and_existing_800m": 0.0,
+  "note": "Illustrative node on a mapped road, selected from 12 screened nodes. No parcel or entrance has been identified."
 }

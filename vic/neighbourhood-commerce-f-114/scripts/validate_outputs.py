@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 
 import pandas as pd
@@ -59,14 +60,20 @@ def main() -> None:
     checks.append({"check": "validation_covers_grocery", "pass": len(val) == 99, "value": len(val)})
 
     catchment = json.load(open(os.path.join(OUT, "feasibility_catchment.json")))
-    checks.append({"check": "catchment_proxy_reconciles",
-                   "pass": 0.405 < catchment["after_share_800m"] < 0.415
-                           and 1400 < catchment["catchment_proxy_households"] < 1460,
-                   "value": round(catchment["catchment_proxy_households"], 1)})
-    checks.append({"check": "catchment_sensitivity_shares",
-                   "pass": abs(catchment["cash_viable_share_at_catchment"] - 0.312) < 0.002
-                           and abs(catchment["economic_viable_share_at_catchment"] - 0.1867) < 0.002,
-                   "value": catchment["cash_viable_share_at_catchment"]})
+    addresses = pd.read_csv(os.path.join(OUT, "hypothetical_address_access.csv"))
+    shop = float(addresses.loc[addresses.d_proposed_shop <= 800, "wB"].sum())
+    after = float(addresses.loc[addresses.d_after <= 800, "wB"].sum())
+    households = catchment["proposed_shop_household_equivalents"]
+    checks.append({"check": "shop_reach_and_after_union_reconcile",
+                   "pass": math.isclose(shop / catchment["persons_per_household"], households)
+                           and math.isclose(after, catchment["residents_with_access_after"]),
+                   "value": round(households, 1)})
+    checks.append({"check": "staffed_grid_reconciles",
+                   "pass": sens.coverage_gap_hours_per_week.eq(0).all() and all(
+                       math.isclose(float((sens[f"households_at_{kind}_break_even"] <= households).mean()),
+                                    catchment[f"{kind}_break_even_grid_share"])
+                       for kind in ("cash", "economic")),
+                   "value": catchment["cash_break_even_grid_share"]})
 
     for c in checks:
         c["pass"] = bool(c["pass"])

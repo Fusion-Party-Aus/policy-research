@@ -73,14 +73,14 @@
       "value": 99
     },
     {
-      "check": "catchment_proxy_reconciles",
+      "check": "shop_reach_and_after_union_reconcile",
       "pass": true,
-      "value": 1433.8
+      "value": 1156.8
     },
     {
-      "check": "catchment_sensitivity_shares",
+      "check": "staffed_grid_reconciles",
       "pass": true,
-      "value": 0.312
+      "value": 0.04
     }
   ]
 }

@@ -55,7 +55,13 @@ def main() -> None:
     add("cash_break_even_zero_ebitda", max(errs) < 1.0, round(max(errs), 6))
 
     # 4. At economic break-even, economic profit is zero.
-    errs = [abs(r.economic_break_even_revenue * r.net_margin - r.economic_fixed_costs) for _, r in df.iterrows()]
+    errs = []
+    for r in df.itertuples():
+        revenue = r.economic_break_even_revenue
+        capital = r.capex + r.cash_buffer + revenue * (1 - r.gross_margin) * 3 / 52
+        rate = .12 if r.tenure == "leased" else .06
+        errs.append(abs(revenue * r.net_margin - r.cash_fixed_costs
+                        - r.owner_remuneration - rate * capital))
     add("economic_break_even_zero_profit", max(errs) < 1.0, round(max(errs), 6))
 
     # 5. Capital employed reconciles.
