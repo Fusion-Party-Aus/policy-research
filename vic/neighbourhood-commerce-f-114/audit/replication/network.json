@@ -1,0 +1,177 @@
+{
+  "grocery_core": {
+    "shares": {
+      "contemporary": 0.2308898203505029,
+      "established": 0.3794748675357408
+    },
+    "differences_by_threshold": {
+      "200": 0,
+      "400": 0,
+      "800": 0,
+      "1000": 0,
+      "1600": 0
+    }
+  },
+  "standalone_convenience": {
+    "shares": {
+      "contemporary": 0.0001815868780558275,
+      "established": 0.2611025042826408
+    },
+    "differences_by_threshold": {
+      "200": 0,
+      "400": 0,
+      "800": 0,
+      "1000": 0,
+      "1600": 0
+    }
+  },
+  "distributed_grocery": {
+    "shares": {
+      "contemporary": 0.0001815868780558275,
+      "established": 0.18879720403420253
+    },
+    "differences_by_threshold": {
+      "200": 0,
+      "400": 0,
+      "800": 0,
+      "1000": 0,
+      "1600": 0
+    }
+  },
+  "supermarket": {
+    "shares": {
+      "contemporary": 0.2308898203505029,
+      "established": 0.17563522236689968
+    },
+    "differences_by_threshold": {
+      "200": 0,
+      "400": 0,
+      "800": 0,
+      "1000": 0,
+      "1600": 0
+    }
+  },
+  "archive_direction_threshold_disagreement": 0,
+  "core_with_origin_snaps_at_most_150m": {
+    "contemporary": 0.23082929139115096,
+    "established": 0.37922389105599147
+  },
+  "core_without_external_retailers": {
+    "contemporary": 0.23070823347244707,
+    "established": 0.3794748675357408
+  },
+  "core_primary_only": {
+    "contemporary": 0.22513956921206835,
+    "established": 0.3794748675357408
+  },
+  "core_excluding_access_no_or_private": {
+    "contemporary": 0.2308898203505029,
+    "established": 0.3794748675357408
+  },
+  "core_destination_snap_at_most_75m": {
+    "contemporary": 0.2308898203505029,
+    "established": 0.3794748675357408
+  },
+  "core_without_sample_ambiguities": {
+    "contemporary": 0.2308898203505029,
+    "established": 0.37760861557697895
+  },
+  "convenience_if_friendly_grocer_reclassified": {
+    "contemporary": 0.04902845707507344,
+    "established": 0.2611025042826408
+  },
+  "nonreciprocal_arcs": 0,
+  "network_tags": {
+    "access_tagged": 686,
+    "access_no_or_private": 240,
+    "foot_tagged": 0,
+    "foot_no_or_private": 0,
+    "crossing_tagged": 0,
+    "crossing_no_or_private": 0,
+    "surface_tagged": 0,
+    "surface_no_or_private": 0,
+    "sidewalk_tagged": 0,
+    "sidewalk_no_or_private": 0
+  },
+  "candidate": {
+    "node": 13723043717,
+    "mapped_road_neighbours": 2,
+    "results": {
+      "0": {
+        "400": {
+          "share_after": 0.09833506763787718,
+          "additional": 799.0697674418602,
+          "store_population": 799.0697674418602,
+          "existing_only_population": 59.022198731501064,
+          "store_population_full_study": 799.0697674418602
+        },
+        "800": {
+          "share_after": 0.4281997918834547,
+          "additional": 3044.1834038054963,
+          "store_population": 3044.1834038054963,
+          "existing_only_population": 692.3757928118395,
+          "store_population_full_study": 3044.1834038054963
+        }
+      },
+      "30": {
+        "400": {
+          "share_after": 0.0816857440166493,
+          "additional": 653.7843551797039,
+          "store_population": 653.7843551797039,
+          "existing_only_population": 59.022198731501064,
+          "store_population_full_study": 653.7843551797039
+        },
+        "800": {
+          "share_after": 0.41077003121748173,
+          "additional": 2892.0877378435516,
+          "store_population": 2892.0877378435516,
+          "existing_only_population": 692.3757928118395,
+          "store_population_full_study": 2892.0877378435516
+        }
+      },
+      "100": {
+        "400": {
+          "share_after": 0.04812695109261185,
+          "additional": 360.94344608879476,
+          "store_population": 360.94344608879476,
+          "existing_only_population": 59.022198731501064,
+          "store_population_full_study": 360.94344608879476
+        },
+        "800": {
+          "share_after": 0.35978147762747137,
+          "additional": 2447.1511627906975,
+          "store_population": 2447.1511627906975,
+          "existing_only_population": 692.3757928118395,
+          "store_population_full_study": 2447.1511627906975
+        }
+      }
+    },
+    "excluding_access_no_or_private": {
+      "400": {
+        "share_after": 0.0816857440166493,
+        "additional": 653.7843551797039,
+        "store_population": 653.7843551797039,
+        "existing_only_population": 59.022198731501064,
+        "store_population_full_study": 653.7843551797039
+      },
+      "800": {
+        "share_after": 0.41077003121748173,
+        "additional": 2892.0877378435516,
+        "store_population": 2892.0877378435516,
+        "existing_only_population": 692.3757928118395,
+        "store_population_full_study": 2892.0877378435516
+      }
+    },
+    "all_suburb_intersections_tested": 300,
+    "best_800m_under_alternative_rule": {
+      "node": 7705032533,
+      "longitude": 144.5915331,
+      "latitude": -37.7235829,
+      "share_after": 0.41155046826222685,
+      "additional": 2898.89799154334,
+      "store_population": 2907.978329809725,
+      "existing_only_population": 683.2954545454546,
+      "store_population_full_study": 2907.978329809725
+    }
+  }
+}
