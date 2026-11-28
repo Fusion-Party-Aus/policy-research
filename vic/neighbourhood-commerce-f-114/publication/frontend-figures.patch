@@ -1,0 +1,129 @@
+--- a/src/pages/research/[slug].astro
++++ b/src/pages/research/[slug].astro
+@@ -9,6 +9,7 @@
+ import { PortableText } from 'astro-portabletext'
+ import CustomLink from '../../components/portable-text/CustomLink.astro'
+ import TableBlock from '../../components/portable-text/TableBlock.astro'
++import Figure from '../../components/portable-text/Figure.astro'
+ const { getResearchResourceBySlug } = Astro.locals.siteContext.content
+ import { portableTextToPlainText } from '../../lib/portableText'
+ import '../../styles/global.css'
+@@ -272,7 +273,7 @@
+           <article class="prose prose-lg max-w-none">
+             <PortableText
+               value={resource.body}
+-              components={{ mark: { link: CustomLink }, type: { table: TableBlock } }}
++              components={{ mark: { link: CustomLink }, type: { table: TableBlock, image: Figure } }}
+             />
+           </article>
+         ) : null
+--- a/src/pages/blog/[slug].astro
++++ b/src/pages/blog/[slug].astro
+@@ -11,6 +11,7 @@
+ import { PortableText } from 'astro-portabletext'
+ import CustomLink from '../../components/portable-text/CustomLink.astro'
+ import TableBlock from '../../components/portable-text/TableBlock.astro'
++import Figure from '../../components/portable-text/Figure.astro'
+ import { siteOgImage } from '@/lib/site-og-image'
+ import type { PortableTextBlock } from '../../lib/portableText'
+ import '../../styles/global.css'
+@@ -280,7 +281,7 @@
+             value={post.body}
+             components={{
+               mark: { link: CustomLink },
+-              type: { table: TableBlock },
++              type: { table: TableBlock, image: Figure },
+             }}
+           />
+         </div>
+--- a/studio/schemaTypes/researchResource.ts
++++ b/studio/schemaTypes/researchResource.ts
+@@ -223,7 +223,10 @@
+         {
+           type: 'image',
+           options: {hotspot: true},
+-          fields: [{name: 'alt', type: 'string', title: 'Alternative text'}],
++          fields: [
++            {name: 'alt', type: 'string', title: 'Alternative text'},
++            {name: 'caption', type: 'text', title: 'Caption', rows: 2},
++          ],
+         },
+       ],
+     }),
+--- /dev/null
++++ b/src/components/portable-text/Figure.astro
+@@ -0,0 +1,74 @@
++---
++/**
++ * Proposed inline figure component for Fusion Victoria's Astro site.
++ * Not deployed. Add to src/components/portable-text/Figure.astro and pass
++ * `type: { image: Figure }` to the PortableText component.
++ */
++import { urlFor } from '../../lib/sanity'
++
++interface ImageBlock {
++  _type: 'image'
++  asset?: { _ref?: string; _id?: string }
++  alt?: string
++  caption?: string
++  hotspot?: unknown
++  crop?: unknown
++}
++
++const value = Astro.props.node as ImageBlock | undefined
++const alt = value?.alt?.trim() || ''
++const caption = value?.caption?.trim() || ''
++const ref = value?.asset?._ref || value?.asset?._id || ''
++const dimensions = /^image-[a-zA-Z0-9]+-(\d+)x(\d+)-[a-zA-Z0-9]+$/.exec(ref)
++const widths = dimensions ? [...new Set([480, 800, 1200, 1600].map((n) => Math.min(n, Number(dimensions[1]))))] : []
++const imageUrl = (width: number) => urlFor(ref).width(width).fit('max').url()
++const src = widths.length ? imageUrl(widths[widths.length - 1]) : ''
++const srcset = widths.map((width) => `${imageUrl(width)} ${width}w`).join(', ')
++---
++
++{
++  src && alt && (
++    <figure class="research-figure">
++      <img
++        src={src}
++        srcset={srcset}
++        sizes="(max-width: 768px) 100vw, 800px"
++        alt={alt}
++        loading="lazy"
++        decoding="async"
++        class="research-figure__image"
++      />
++      {caption && <figcaption class="research-figure__caption">{caption}</figcaption>}
++    </figure>
++  )
++}
++
++<style>
++  .research-figure {
++    margin: 2.5rem 0;
++    padding: 0;
++  }
++  .research-figure__image {
++    display: block;
++    width: 100%;
++    height: auto;
++    border: 1px solid var(--color-line, #ded6e7);
++    border-radius: 0.25rem;
++    background: #fff;
++  }
++  .research-figure__caption {
++    margin-top: 0.6rem;
++    color: var(--color-muted, #54465f);
++    font-family: var(--font-sans);
++    font-size: 0.8rem;
++    line-height: 1.45;
++  }
++  @media (max-width: 640px) {
++    .research-figure {
++      margin: 1.75rem -0.25rem;
++    }
++    .research-figure__caption {
++      font-size: 0.78rem;
++    }
++  }
++</style>

@@ -1,77 +1,95 @@
---- a/src/pages/blog/[slug].astro
-+++ b/src/pages/blog/[slug].astro
-@@ -1,5 +1,6 @@
- import CustomLink from '../../components/portable-text/CustomLink.astro'
- import TableBlock from '../../components/portable-text/TableBlock.astro'
-+import Figure from '../../components/portable-text/Figure.astro'
-@@
-           <PortableText
-             value={post.body}
-             components={{
-               mark: { link: CustomLink },
--              type: { table: TableBlock },
-+              type: { table: TableBlock, image: Figure },
-             }}
-           />
+--- a/src/lib/sanity.ts
++++ b/src/lib/sanity.ts
+@@ -212,7 +212,7 @@
+       slug,
+       summary
+     },
+-    "relatedResearch": relatedResearch[]->[defined(@)]{
++    "relatedResearch": (relatedResearch[]->)[_type == "researchResource" && slug.current match "*" && title match "*"]{
+       _id,
+       title,
+       slug,
+@@ -237,7 +237,7 @@
+       slug,
+       summary
+     },
+-    "relatedResearch": relatedResearch[]->[defined(@)]{
++    "relatedResearch": (relatedResearch[]->)[_type == "researchResource" && slug.current match "*" && title match "*"]{
+       _id,
+       title,
+       slug,
+@@ -262,7 +262,7 @@
+       slug,
+       summary
+     },
+-    "relatedResearch": relatedResearch[]->[defined(@)]{
++    "relatedResearch": (relatedResearch[]->)[_type == "researchResource" && slug.current match "*" && title match "*"]{
+       _id,
+       title,
+       slug,
+--- a/src/lib/content-service.ts
++++ b/src/lib/content-service.ts
+@@ -199,7 +199,7 @@
+       slug,
+       summary
+     },
+-    "relatedResearch": relatedResearch[]->[defined(@)]{
++    "relatedResearch": (relatedResearch[]->)[_type == "researchResource" && slug.current match "*" && title match "*"]{
+       _id,
+       title,
+       slug,
+@@ -224,7 +224,7 @@
+       slug,
+       summary
+     },
+-    "relatedResearch": relatedResearch[]->[defined(@)]{
++    "relatedResearch": (relatedResearch[]->)[_type == "researchResource" && slug.current match "*" && title match "*"]{
+       _id,
+       title,
+       slug,
+@@ -249,7 +249,7 @@
+       slug,
+       summary
+     },
+-    "relatedResearch": relatedResearch[]->[defined(@)]{
++    "relatedResearch": (relatedResearch[]->)[_type == "researchResource" && slug.current match "*" && title match "*"]{
+       _id,
+       title,
+       slug,
 --- a/src/pages/research/[slug].astro
 +++ b/src/pages/research/[slug].astro
-@@ -7,6 +7,7 @@
- import CustomLink from '../../components/portable-text/CustomLink.astro'
- import TableBlock from '../../components/portable-text/TableBlock.astro'
-+import Figure from '../../components/portable-text/Figure.astro'
-@@
+@@ -19,6 +19,9 @@
+ 
  const resource = await getResearchResourceBySlug(slug)
  if (!resource) return Astro.redirect('/404')
-+const relatedResearch = (resource.relatedResearch || []).filter(Boolean)
-@@
++const relatedResearch = (Array.isArray(resource.relatedResearch) ? resource.relatedResearch : [])
++  .filter((item) => typeof item?.slug?.current === 'string' && item.slug.current.trim()
++    && typeof item.title === 'string' && item.title.trim())
+ 
+ const base = DEPLOYMENT.siteUrl
+ const canonicalUrl = `${base}/research/${resource.slug.current}`
+@@ -75,7 +78,7 @@
+     url: source.url,
+     publisher: source.publisher ? { '@type': 'Organization', name: source.publisher } : undefined,
+   })),
 -  subjectOf: resource.relatedResearch?.map((related) => ({
 +  subjectOf: relatedResearch.map((related) => ({
-@@
+     '@type': 'CreativeWork',
+     '@id': `${base}/research/${related.slug.current}`,
+     url: `${base}/research/${related.slug.current}`,
+@@ -350,13 +353,13 @@
+       }
+ 
+       {
+-        resource.relatedResearch?.length ? (
++        relatedResearch.length ? (
+           <section>
+             <h2 class="text-2xl font-display font-black uppercase text-fg mb-4">
+               Related research
+             </h2>
+             <div class="grid md:grid-cols-2 gap-4">
 -              {resource.relatedResearch.map((related) => (
 +              {relatedResearch.map((related) => (
-@@
-             <PortableText
-               value={resource.body}
--              components={{ mark: { link: CustomLink }, type: { table: TableBlock } }}
-+              components={{ mark: { link: CustomLink }, type: { table: TableBlock, image: Figure } }}
-             />
-@@
-             <PortableText
-               value={resource.methodology}
--              components={{ mark: { link: CustomLink }, type: { table: TableBlock } }}
-+              components={{ mark: { link: CustomLink }, type: { table: TableBlock, image: Figure } }}
-             />
-@@
-             <PortableText
-               value={resource.limitations}
--              components={{ mark: { link: CustomLink }, type: { table: TableBlock } }}
-+              components={{ mark: { link: CustomLink }, type: { table: TableBlock, image: Figure } }}
-             />
---- a/src/lib/portableText.ts
-+++ b/src/lib/portableText.ts
-@@
- export interface PortableTextBlock {
-   _type: string
-   style?: string
-   listItem?: string
-   level?: number
-   children?: Array<{ _type: string; text: string; marks?: string[] }>
-   markDefs?: PortableTextMarkDef[]
-+  asset?: { _ref?: string }
-+  alt?: string
-+  caption?: string
-   rows?: Array<{ _type: string; cells: string[] }> // For @sanity/table blocks
- }
-@@
-     const block = blocks[i]
-
-+    if (block._type === 'image') {
-+      closeAllLists()
-+      // This legacy helper does not have access to the Sanity image URL
-+      // builder. Prefer the Astro Figure component on the pages; if this
-+      // helper is still used elsewhere, return nothing rather than an
-+      // inaccessible image.
-+      continue
-+    }
-+
-     if (block._type === 'table' && block.rows) {
+                 <BrutalCard variant="surface" shadow="mint" padding="md">
+                   <p class="text-xs font-black uppercase tracking-widest text-mint mb-2">
+                     {related.researchArea || 'Research'}

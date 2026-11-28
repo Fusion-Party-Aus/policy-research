@@ -1,0 +1,262 @@
+{
+  "project": "qwl3f8jb",
+  "dataset": "production",
+  "documents": [
+    {
+      "id": "79d48571-5811-4f53-b5c7-ce16f777bd82",
+      "revision": "5pLvwi2yPqpiy1Q65IWLyT",
+      "type": "researchResource",
+      "fields": [
+        {
+          "key": "abstract",
+          "before": "Preliminary F-114 findings from eight Melton suburbs. A pedestrian network model finds a substantial difference in access to standalone convenience shops between established and newer neighbourhoods. A hypothetical additional grocery shop in Strathtulloh illustrates the potential accessibility gain. The study does not establish why the difference arose or whether a particular shop would be commercially viable.",
+          "after": "This working paper compares modelled walking access to groceries in eight Melton study areas. It finds higher access to the combined set of supermarkets and convenience shops in the established group. A Strathtulloh example estimates how much access could improve if a grocery shop opened at one illustrative location."
+        },
+        {
+          "key": "keyFindings",
+          "before": [
+            "In the primary population model, 18.9% of residents in the four established study suburbs were within 800 m of a mapped standalone convenience shop, compared with 0.0% in the four contemporary suburbs.",
+            "Modelled access to core grocery retailers within 800 m was 42.2% in the established cohort and 26.0% in the contemporary cohort.",
+            "One hypothetical additional grocery retailer in Strathtulloh increased modelled 800 m access from 18.3% to 46.1%, equivalent to approximately 2,427 additional residents.",
+            "The format contrast persists across five population allocation methods, but the exact figures depend on amenity classification, population and network assumptions.",
+            "The research has not established a causal explanation or independently verified all businesses and pedestrian routes."
+          ],
+          "after": [
+            "Across the selected areas, about 38% of modelled residents in the established group and 19% in the newer group were within an 800-metre walk of a mapped supermarket or eligible non-fuel convenience shop.",
+            "The established group also had higher access to mapped convenience shops. The size of that gap depends on how small independent grocers are classified.",
+            "At one illustrative point in Strathtulloh, 800-metre access to mapped groceries rose from 7.5% to 40.7%, equivalent to about 2,900 additional residents.",
+            "The comparison depends on assumed population, mapped walking routes and recorded shops. It cannot explain what caused the observed pattern."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "field": "body",
+          "key": "b0",
+          "before": "Preliminary research. Not adopted Fusion policy. This release covers the spatial investigation and the hypothetical accessibility scenario from F-114. The financial model and conclusions about the causes of the pattern remain under review.",
+          "after": "Exploratory research from Fusion Victoria. The working paper is substantially AI-assisted and is not adopted Fusion policy."
+        },
+        {
+          "field": "body",
+          "key": "b2",
+          "before": "The four established study suburbs had a combined modelled population of about 42,500 in 2025. Around 18.9% lived within an 800 m walk of a mapped standalone convenience shop. The equivalent estimate in the four newer suburbs, with about 31,500 residents, was 0.0% using the inventory and classification in this study.",
+          "after": "Among the four established study areas, about 26% of modelled residents were within 800 metres of a shop coded as non-fuel convenience retail. The archived category gives less than 1% across the four newer areas. Recoding one small grocer in Thornhill Park raises the newer estimate to about 5%. A store's label does not establish its floor area or grocery range."
+        },
+        {
+          "field": "body",
+          "key": "b3",
+          "before": "The contrast is less pronounced for supermarkets. In Cobblebank, 44.9% of residents had modelled access to a supermarket within 800 m; in Weir Views, 35.4%; in Strathtulloh, 18.3%; and in Thornhill Park, 16.9%. The corresponding standalone convenience estimates were 0.0% for all four. Among the established suburbs, standalone convenience access was 2.8% in Melton, 26.2% in Melton South, 28.0% in Melton West and 13.8% in Brookfield.",
+          "after": "Supermarkets were mapped in newer areas. About 19% of modelled residents in the newer group had access within 800 metres, compared with about 18% in the established group. Some records in this category are small independent grocers."
+        },
+        {
+          "field": "body",
+          "key": "b4",
+          "before": "Access to core grocery retailers, including supermarkets and eligible convenience shops, was estimated at 42.2% across the established cohort and 26.0% across the contemporary cohort. These measures overlap; supermarket and convenience percentages should not be added together.",
+          "after": "Across the combined set of supermarkets and eligible non-fuel convenience shops, about 38% of modelled established-area residents and 19% of newer-area residents were within 800 metres. The same residents can reach more than one type of shop."
+        },
+        {
+          "field": "body",
+          "key": "b6",
+          "before": "Under the primary population model, about 18.3% of Strathtulloh residents could reach a mapped core grocery retailer within 800 m, and 2.1% within 400 m. The study tested twelve candidate positions for an additional retailer on the public walking network.",
+          "after": "Under the primary population model, 7.5% of Strathtulloh residents could reach a mapped supermarket or eligible convenience shop within 800 metres. At 400 metres the estimate was 0.7%."
+        },
+        {
+          "field": "body",
+          "key": "b7",
+          "before": "For the candidate with the greatest additional 800 m coverage among those tested, the estimate rose to 46.1%, or approximately 2,427 additional residents. Coverage within 400 m rose to 8.7%, equivalent to about 581 additional residents. The position that maximised 400 m coverage was different.",
+          "after": "An illustrative mapped road node increased the estimate from 7.5% to 40.7% within 800 metres, adding about 2,900 residents. At the same point about 650 more residents came within 400 metres, raising access to about 8%. A different screened node gave the largest 400-metre gain."
+        },
+        {
+          "field": "body",
+          "key": "b8",
+          "before": "The scenario measures the effect of adding a destination to the network. It does not identify a suitable parcel or assume that a business will actually open.",
+          "after": "The study screened 12 nodes in southern Strathtulloh. The example assumes a shop entrance 30 metres from the mapped node. It does not select a parcel or establish that the routes are safe, that a shop can be approved or that it could trade sustainably."
+        },
+        {
+          "field": "body",
+          "key": "b9",
+          "before": "Why the data needed a second pass",
+          "after": "What the inputs can and cannot show"
+        },
+        {
+          "field": "body",
+          "key": "b10",
+          "before": "OSM alone matched only 16.3% of grocery and fuel records in Overture within the study suburbs. The match rate was 12.5% in newer areas and 17.1% in established areas. Neither database is ground truth, and the combined inventory still needs local verification.",
+          "after": "OpenStreetMap and Overture provide different views of the local shop inventory. The records were combined and checked for some false listings and duplicates. The combined inventory remains incomplete and several classifications are uncertain."
+        },
+        {
+          "field": "body",
+          "key": "b11",
+          "before": "Population estimates also matter. Scaling the 2021 Census without relocating growth within SA2s gave Strathtulloh 78.8% grocery coverage within 1,600 m; the address-based estimate was 59.4%. At 800 m, the estimates were 41.4% and 18.3% respectively. The revised model is intended to better represent where dwellings have been added. It is still an estimate.",
+          "after": "All five population models put the established group ahead for mapped core groceries within 800 metres. Within Strathtulloh, holding the 2021 population distribution gives about 17% existing access at that distance, whereas allocating 2025 population by address points gives about 8%. These are alternative allocations."
+        },
+        {
+          "field": "body",
+          "key": "b14",
+          "before": "The Toolern Precinct Structure Plan and Melton Planning Scheme are part of the ongoing regulatory investigation. Specific land-use and approval pathways depend on the parcel and the proposed use.",
+          "after": "The Toolern precinct plan envisages small local convenience centres. Whether an individual shop could open depends on the parcel and approval pathway. The study has no permit history with which to measure the effect of that pathway on new shops."
+        },
+        {
+          "field": "methodology",
+          "key": "m0",
+          "before": "The study compares Melton, Melton South, Melton West and Brookfield with Cobblebank, Weir Views, Strathtulloh and Thornhill Park. Address creation dates and zoning patterns support the development-era grouping, although each suburb contains some internal variation.",
+          "after": "The study compares Melton, Melton South, Melton West and Brookfield with Cobblebank, Weir Views, Strathtulloh and Thornhill Park. For calculations, small Census areas approximate each suburb. Some modelled addresses fall outside their labelled suburb boundary."
+        },
+        {
+          "field": "methodology",
+          "key": "m1",
+          "before": "OpenStreetMap and Overture Maps Places (release 2026-11-18.0) were combined and deduplicated. The wider inventory contains 1,154 records; 210 are in the study suburbs, including 109 grocery and fuel records. Petrol-associated retailers are treated separately from standalone convenience shops. Businesses outside suburb boundaries can contribute to access.",
+          "after": "The study combined OpenStreetMap and Overture Maps Places (release 2026-11-18.0), then applied documented corrections. Petrol-associated shops are counted separately. Shops outside the study area can contribute to access."
+        },
+        {
+          "field": "methodology",
+          "key": "m2",
+          "before": "The primary population estimate allocates June 2025 ABS SA2 estimated resident population using approved Vicmap address points as a dwelling proxy. Four alternative allocations test the effect of historical population distribution, blending Census and address shares, and changing the weights on newer addresses.",
+          "after": "The primary model allocates June 2025 ABS Statistical Area Level 2 population to approved Vicmap address records. Other allocations explore the effect of older population distributions and different weights. An address is a proxy for a dwelling and has no observed occupancy."
+        },
+        {
+          "field": "limitations",
+          "key": "lim2",
+          "before": "Address points are a proxy for occupied dwellings. Occupancy and household size vary, and newer streets and paths may be incompletely mapped. Walking distance does not measure safe crossings, footpath condition, gradients or personal comfort. 5.3% of address points are more than 150 m from the mapped network.",
+          "after": "Address points proxy for occupied dwellings. A distance along the map does not establish a safe crossing, continuous footpath or usable route. About 0.6% of address points were more than 150 metres from a mapped node."
+        },
+        {
+          "field": "limitations",
+          "key": "lim4",
+          "before": "Permit records, title covenants, section 173 agreements, food-premises registrations and a comprehensive field audit were not obtained. The commercial feasibility model is excluded from this release while it undergoes correction.",
+          "after": "Permit histories, parcel restrictions, comprehensive food-premises records and route inspections were unavailable. The commercial example estimates break-even under stated assumptions and cannot establish trade at the hypothetical location."
+        }
+      ],
+      "insert": {
+        "field": "body",
+        "beforeKey": "b0",
+        "block": {
+          "_type": "block",
+          "_key": "f114-audit-correction",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f114-audit-correction-text",
+              "text": "Correction, 28 November 2026. Earlier versions included records that were not grocery shops and counted a duplicate location. We have corrected the inventory and clarified the shop categories. In the original publication, an estimated 18.3% of Strathtulloh residents were within an 800-metre walk of groceries. The corrected model puts that figure at 7.5%. With the hypothetical shop, the estimate changes from 46.1% in the earlier version to 40.7%. The scenario measures walking access to shops on a map. It does not identify a development site.",
+              "marks": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d6bb2ae3-2308-4c2a-946d-4bcbf60dbee5",
+      "revision": "W3UGpnQFGVaVYQalPkDhyX",
+      "type": "blogPost",
+      "fields": [
+        {
+          "key": "excerpt",
+          "before": "A preliminary study of eight Melton suburbs finds a marked difference in walking access to small convenience shops between established and newer neighbourhoods.",
+          "after": "In a study of eight Melton areas, more residents in the established group could walk to a mapped convenience shop. Some newer areas also have small grocers listed as supermarkets."
+        }
+      ],
+      "changes": [
+        {
+          "field": "body",
+          "key": "b2",
+          "before": "In the established group (Melton, Melton South, Melton West and Brookfield), about 19% of residents were within 800 metres of a mapped standalone convenience shop. In Cobblebank, Weir Views, Strathtulloh and Thornhill Park, the model found effectively no equivalent access. Supermarkets were present in the newer suburbs, with coverage ranging from about 17% in Thornhill Park to 45% in Cobblebank.",
+          "after": "In the four established study areas, about one in four modelled residents lived within an 800-metre walk of a shop listed as non-fuel convenience retail. The estimate was under 1% in the four newer areas with that classification. Treating the Friendly Grocer in Thornhill Park as a convenience shop lifts the newer estimate to about 5%. Supermarkets and other grocers already trade in the newer areas."
+        },
+        {
+          "field": "body",
+          "key": "b3",
+          "before": "The inventory isn't a complete census of shops. Small independent grocers can be missing from online maps or listed as supermarkets, and some listings may be out of date. We combined two datasets and tested five population estimates, which consistently showed a difference in access to the small-shop format. A field audit is still needed.",
+          "after": "The study uses maps and address-based population estimates. Some businesses are missing or mislabelled, and the network does not show whether a route has a safe crossing or a usable footpath. The broad difference persisted across five ways of allocating population."
+        },
+        {
+          "field": "body",
+          "key": "b5",
+          "before": "Small convenience shops can be permitted in residential zones under Victoria's planning rules. Whether a particular shop can open depends on the site, the proposed use and the approvals required. The Toolern precinct plan also envisages local convenience centres outside the designated shopping centres.",
+          "after": "Victorian planning rules allow permit applications for small convenience shops in some residential zones. The Toolern precinct plan also envisages small local convenience centres. For an individual shop, the approval pathway depends on the site and its proposed use."
+        }
+      ],
+      "insert": {
+        "field": "body",
+        "beforeKey": "b0",
+        "block": {
+          "_type": "block",
+          "_key": "f114-audit-correction",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f114-audit-correction-text",
+              "text": "Correction, 28 November 2026. The earlier version called the 19% estimate access to standalone convenience shops. It applied to a narrower group defined by mapped commercial zones. The updated comparison uses the broader mapped convenience category and explains how recoding one shop affects the result.",
+              "marks": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3edea12c-dc25-4c62-8581-800896c144bd",
+      "revision": "W3UGpnQFGVaVYQalPkDhyX",
+      "type": "blogPost",
+      "fields": [
+        {
+          "key": "excerpt",
+          "before": "A hypothetical additional grocery shop could bring about 2,400 more Strathtulloh residents within an 800-metre walk of groceries, according to preliminary modelling.",
+          "after": "At one illustrative Strathtulloh location, an extra grocery shop could put about 2,900 more residents within an 800-metre walk of groceries, according to preliminary modelling."
+        }
+      ],
+      "changes": [
+        {
+          "field": "body",
+          "key": "b1",
+          "before": "The starting point was a model of existing grocery retailers and the local walking network. Using 2025 population estimates distributed across address points, about 18.3% of Strathtulloh residents lived within 800 metres of a mapped grocery retailer. Only 2.1% were within 400 metres.",
+          "after": "The model puts 7.5% of Strathtulloh residents within an 800-metre walk of an existing mapped supermarket or eligible convenience shop. The 400-metre estimate is about 0.7%."
+        },
+        {
+          "field": "body",
+          "key": "b2",
+          "before": "We then tested twelve hypothetical locations for an additional grocery retailer. At the location with the greatest additional 800-metre coverage among those tested, the estimate increased to 46.1%. That's roughly 2,427 more residents within walking distance. At 400 metres, the same location increased coverage to 8.7%, about 581 more residents.",
+          "after": "We screened 12 points in southern Strathtulloh. At the point used in this example, access rose to 40.7% at 800 metres, equivalent to about 2,900 more residents. At 400 metres, coverage rose to about 8%, equivalent to about 650 more residents."
+        },
+        {
+          "field": "body",
+          "key": "b3",
+          "before": "A different location performed best at 400 metres. The choice of site depends in part on how far people are expected to walk.",
+          "after": "A different point in the shortlist had the largest gain within 400 metres. Small changes in the assumed position of the entrance also changed the results."
+        },
+        {
+          "field": "body",
+          "key": "b5",
+          "before": "The model assumes a grocery shop exists at the candidate point and is operating. It doesn't establish that a parcel is available, that a permit would be granted or that a store could make enough money to stay open. Nor does it predict how many residents would choose to walk rather than drive.",
+          "after": "The point is on the mapped walking network. A shop would still need a suitable parcel, an entrance people could reach safely, any required approvals and enough customers to cover its costs."
+        },
+        {
+          "field": "body",
+          "key": "b6",
+          "before": "Those questions need separate work. In particular, the pedestrian network and business inventory need field verification. The figures are estimates and should be read in that context.",
+          "after": "Walking distance does not indicate how often people would use the shop. The estimated number within reach includes households that may shop elsewhere."
+        }
+      ],
+      "insert": {
+        "field": "body",
+        "beforeKey": "b0",
+        "block": {
+          "_type": "block",
+          "_key": "f114-audit-correction",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f114-audit-correction-text",
+              "text": "Correction, 28 November 2026. An earlier version reported 18.3% existing access and 46.1% with the hypothetical shop within an 800-metre walk. The corrected estimates are 7.5% and 40.7%. The original inventory included a non-grocery business. A further check found a grocery listing at a dwelling with no evidenced walk-in shop. A separate audit reproduced the corrected route calculation.",
+              "marks": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
