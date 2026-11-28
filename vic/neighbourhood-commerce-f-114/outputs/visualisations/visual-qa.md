@@ -1,6 +1,6 @@
 # Visual QA report
 
-Generated 2026-11-28T03:39:26.114913+00:00 · F-114 · `scripts/qa_visualisations.py`
+Generated 2026-11-28T03:42:43.856198+00:00 · F-114 · `scripts/qa_visualisations.py`
 
 > Research — not adopted Fusion policy.
 
@@ -97,7 +97,7 @@ Every figure was rendered at publication, web (1600 px) and mobile (760 px) widt
 
 ## 8. Manifest
 
-The manifest records 77 outputs with SHA-256 checksums, generated at 2026-11-28T03:39:24.079967+00:00.
+The manifest records 77 outputs with SHA-256 checksums, generated at 2026-11-28T03:42:42.331531+00:00.
 
 ## 9. Result
 

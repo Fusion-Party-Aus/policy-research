@@ -1202,7 +1202,7 @@ def fig09_intervention_impact():
         s = df[df.threshold == threshold]
         x = np.arange(2)
         vals = s.share.values
-        bars = ax.bar(x, vals, width=0.55, color=[BAND_COLORS["800_1600m"], NEW_ACCESS],
+        bars = ax.bar(x, vals, width=0.55, color=["#A8A8AD", NEW_ACCESS],
                       edgecolor=WHITE, linewidth=1.0, zorder=3)
         for bar, v in zip(bars, vals):
             ax.text(bar.get_x() + bar.get_width() / 2, v + 0.012,
